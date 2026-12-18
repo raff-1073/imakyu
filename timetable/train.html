@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="今坂急行電鉄 列車情報（停車駅と時刻）。">
+<title>列車情報｜今坂急行電鉄</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="tt.css">
+</head>
+<body>
+<header>
+<div class="logo"><h1><img src="../images/imakyulogo.png" alt="今急電鉄 ロゴ" class="logo-img"></h1></div>
+<nav>
+<a href="../index.html">ホーム</a>
+<a href="../route.html">路線・駅</a>
+<a href="../timetable.html">時刻表</a>
+<a href="../search/index.html">乗換案内</a>
+<a href="https://raff-1073.github.io/Imakyu-ticket/">I-net</a>
+<a href="../celeste.html" class="nav-celeste"><img src="../images/celeste-logo.png" alt="セレストクラス" class="nav-celeste-logo"></a>
+</nav>
+</header>
+<main>
+<section class="tt-page tr-page">
+<p class="tt-crumb"><a href="../timetable.html">時刻表</a> ＞ 列車情報</p>
+<a class="tr-back" id="trBack" href="../timetable.html">＜ 時刻表に戻る</a>
+<div id="trBody"><p class="tr-sub">読み込み中…</p></div>
+<p class="tt-note">※駅名をタップするとその駅の時刻表へ移動します。</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand"><h2>今急電鉄</h2><p>IMAKYU RAILWAY</p></div>
+<div class="footer-links">
+<div><h3>ご利用案内</h3><a href="../timetable.html">時刻表</a><a href="../route.html">駅情報</a></div>
+<div><h3>サイトについて</h3><a href="../contact.html">お問い合わせ</a></div>
+</div>
+</div>
+<div class="footer-bottom"><p>© 2026 Imakyu Railway. All Rights Reserved.</p></div>
+</footer>
+<script>// 列車情報ページ：停車駅と着/発時刻、駅名タップでその駅の時刻表へ
+"use strict";
+(function () {
+  var DATASETS = ["中央高速線", "今宮高速線", "中倉線", "黒崎小岩ライン", "今宮本線", "松代線", "吉田線", "吉野線", "大川線", "大野線", "朝日線・小出線", "横倉空港線・河合本線・横倉スカイアクセス線", "水上線・西田線", "青山線", "秋川本線", "北倉線", "多田本線", "山北線", "新沢線", "河田線", "和阪線", "浜田本線", "扶桑本線", "浜見線", "森浜線", "赤倉本線", "赤倉港線", "新拠点線", "小岩線・小阪線", "拠点本線", "都心環状線", "吹雪環状線", "赤津線", "河津高速線・拠点高速線", "横倉空港線（横倉）", "磯電線・技輪ドーム線・拠点小岩ライン", "臨海線"];
+  var q = new URLSearchParams(location.search);
+  var dataset = DATASETS[parseInt(q.get("d"), 10)] || "";
+  var trainIdx = q.get("t") || "";
+  var pageStation = q.get("s") || "";
+  var depMin = parseInt(q.get("m"), 10);
+  var color = q.get("c") || "#004A99";
+  var body = document.getElementById("trBody");
+  var back = document.getElementById("trBack");
+  if (back) back.addEventListener("click", function (e) {
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  function fmt(m) {
+    m = ((m % 1440) + 1440) % 1440;
+    return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2);
+  }
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
+               "'": "&#39;" }[c];
+    });
+  }
+  function fail(msg) { body.innerHTML = '<p class="tr-sub">' + msg + "</p>"; }
+  if (!dataset) { fail("列車が指定されていません。"); return; }
+  var sc = document.createElement("script");
+  sc.src = "tt-detail/" + encodeURIComponent(dataset) + ".js";
+  sc.onload = function () {
+    var data = (window.__ttDetail || {})[dataset];
+    var entry = data && data.trains[trainIdx];
+    if (!entry) { fail("この列車の情報はありません。"); return; }
+    var label = entry[0], stops = entry[1];
+    var cur = -1;
+    stops.forEach(function (s, i) {
+      if (data.stations[s[0]] === pageStation && s[2] >= 0 &&
+          !isNaN(depMin) && s[2] % 1440 === depMin % 1440) cur = i;
+    });
+    if (cur < 0) stops.forEach(function (s, i) {
+      if (cur < 0 && data.stations[s[0]] === pageStation) cur = i;
+    });
+    var dest = data.stations[stops[stops.length - 1][0]];
+    document.title = label + " " + dest + "行 列車情報｜今坂急行電鉄";
+    var html = '<p class="tr-title">' + escHtml(label) + " " + escHtml(dest) +
+      '行</p><p class="tr-sub">' + escHtml(pageStation) + "駅 " +
+      (isNaN(depMin) ? "" : fmt(depMin) + "発") +
+      '</p><div class="tr-list" style="--line-color:' + escHtml(color) + '">';
+    stops.forEach(function (s, i) {
+      var cls = "tr-stop" + (i < cur ? " past" : "") +
+        (i === cur ? " current" : "");
+      var arr = s[1], dep = s[2];
+      // 着時刻が無い中間停車駅は発時刻と同じ時刻で表示
+      if (arr < 0 && dep >= 0 && i > 0 && i < stops.length - 1) arr = dep;
+      var times = "";
+      if (arr >= 0) times += fmt(arr) + "<small>着</small>";
+      if (dep >= 0) times += (times ? "<br>" : "") + fmt(dep) +
+        "<small>発</small>";
+      var marker = i === stops.length - 1
+        ? '<span class="tr-term">着</span>' : '<span class="tr-dot"></span>';
+      var name = escHtml(data.stations[s[0]]);
+      var href = (data.links && s[3] >= 0) ? data.links[s[3]] : "";
+      if (href) name = '<a href="' + escHtml(href) + '">' + name + "</a>";
+      html += '<div class="' + cls + '"><div class="tr-times">' + times +
+        '</div><div class="tr-rail">' + marker +
+        '</div><div class="tr-name">' + name + "</div></div>";
+    });
+    body.innerHTML = html + "</div>";
+    var curEl = body.querySelector(".tr-stop.current");
+    if (curEl) curEl.scrollIntoView({ block: "center" });
+  };
+  sc.onerror = function () { fail("列車情報を読み込めませんでした。"); };
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>

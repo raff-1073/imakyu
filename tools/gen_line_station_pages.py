@@ -14,6 +14,9 @@ def load(name):
 km = load("km.json")
 stations_master = load("stations.json")
 station_lines = {s["name"]: s["lines"] for s in stations_master}
+# 西吉田は大川線と水上線・西田線で別駅（乗り換え不可、2026-12-18悠征指摘）。
+# stations.jsonに同名2件あり辞書化で水上線側が勝ってしまうため、駅ページは大川線側に固定する。
+station_lines["西吉田"] = ["大川線"]
 
 LINE_SLUGS = {
  "黒崎小岩ライン":"kurosakikoiwa","中倉線":"nakakura","松代線":"matsushiro","大野線":"ono",
@@ -340,206 +343,273 @@ AUTO_STATION_SLUGS = {
  "北上田": "kitakamita",
 }
 AUTO_READINGS = {
- "赤倉パーク": "あかくらぱーく / Akakurapaku（読みは仮置き）",
- "赤井山": "あかいやま / Akaiyama（読みは仮置き）",
- "畑が丘": "はたけがおか / Hatakegaoka（読みは仮置き）",
- "西赤倉": "にしあかくら / Nishiakakura（読みは仮置き）",
- "赤倉市": "あかくらし / Akakurashi（読みは仮置き）",
- "大赤村西": "おおあかむらにし / Oakamuranishi（読みは仮置き）",
- "大赤村": "おおあかむら / Oakamura（読みは仮置き）",
- "砂漠山": "さばくやま / Sabakuyama（読みは仮置き）",
- "砂漠中央": "さばくちゅうおう / Sabakuchuo（読みは仮置き）",
- "公園前": "こうえんまえ / Koenmae（読みは仮置き）",
- "観光都市": "かんこうとし / Kankotoshi（読みは仮置き）",
- "寺": "てら / Tera（読みは仮置き）",
- "城下町": "じょうかまち / Jokamachi（読みは仮置き）",
- "商店街": "しょうてんがい / Shotengai（読みは仮置き）",
- "適が丘": "てきがおか / Tekigaoka（読みは仮置き）",
- "平原境": "へいげんさかい / Heigensakai（読みは仮置き）",
- "砂漠平": "さばくたいら / Sabakutaira（読みは仮置き）",
- "砂界": "すなかい / Sunakai（読みは仮置き）",
- "新小林": "しんこばやし / Shinkobayashi（読みは仮置き）",
- "国分": "こくぶ / Kokubu（読みは仮置き）",
- "山中": "やまなか / Yamanaka（読みは仮置き）",
- "大畑公園": "おこばこうえん / Okobakoen（読みは仮置き）",
- "蓮ヶ池": "はすがいけ / Hasugaike（読みは仮置き）",
- "美咲ヶ丘": "みさきがおか / Misakigaoka（読みは仮置き）",
- "新沼川": "しんぬまかわ / Shinnumakawa（読みは仮置き）",
- "梅ヶ谷": "うめがや / Umegaya（読みは仮置き）",
- "沼川": "ぬまかわ / Numakawa（読みは仮置き）",
- "中澤": "なかざわ / Nakazawa（読みは仮置き）",
- "今急平田": "いまきゅうひらた / Imakyuhirata（読みは仮置き）",
- "西木戸": "にしきど / Nishikido（読みは仮置き）",
- "中央学園前": "ちゅうおうがくえんまえ / Chuogakuenmae（読みは仮置き）",
- "大西": "おおにし / Onishi（読みは仮置き）",
- "北島町": "きたじまちょう / Kitajimacho（読みは仮置き）",
- "白根": "しらね / Shirane（読みは仮置き）",
- "新白根": "しんしらね / Shinshirane（読みは仮置き）",
- "上山田": "かみやまだ / Kamiyamada（読みは仮置き）",
- "下山田": "しもやまだ / Shimoyamada（読みは仮置き）",
- "朝日ヶ丘": "あさひがおか / Asahigaoka（読みは仮置き）",
- "本田ヶ谷": "ほんだがや / Hondagaya（読みは仮置き）",
- "上崎": "かみざき / Kamizaki（読みは仮置き）",
- "細見": "ほそみ / Hosomi（読みは仮置き）",
- "東小岩": "ひがしこいわ / Higashikoiwa（読みは仮置き）",
- "西小岩": "にしこいわ / Nishikoiwa（読みは仮置き）",
- "市ヶ原": "いちがはら / Ichigahara（読みは仮置き）",
- "砂川資料館前": "すながわしりょうかんまえ / Sunagawashiryokanmae（読みは仮置き）",
- "砂原": "すなばら / Sunabara（読みは仮置き）",
- "今急山口": "いまきゅうやまぐち / Imakyuyamaguchi（読みは仮置き）",
- "東大和": "ひがしやまと / Higashiyamato（読みは仮置き）",
- "白糸": "しらいと / Shiraito（読みは仮置き）",
- "新小室": "しんこむろ / Shinkomuro（読みは仮置き）",
- "黒本": "くろもと / Kuromoto（読みは仮置き）",
- "あゆみ野": "あゆみの / Ayumino（読みは仮置き）",
- "鶴原": "つるはら / Tsuruhara（読みは仮置き）",
- "黒平": "くろたい / Kurotai（読みは仮置き）",
- "村和": "むらわ / Murawa（読みは仮置き）",
- "柴崎中央": "しばさきちゅうおう / Shibasakichuo（読みは仮置き）",
- "東柴崎": "ひがししばさき / Higashishibasaki（読みは仮置き）",
- "新松原": "しんまつばら / Shinmatsubara（読みは仮置き）",
- "南台": "みなみだい / Minamidai（読みは仮置き）",
- "ゆめが丘": "ゆめがおか / Yumegaoka（読みは仮置き）",
- "村神": "むらかみ / Murakami（読みは仮置き）",
- "平方": "へいほう / Heiho（読みは仮置き）",
- "今急八柱": "いまきゅうやはしら / Imakyuyahashira（読みは仮置き）",
- "今急五香": "いまきゅうごこう / Imakyugoko（読みは仮置き）",
- "今急元山": "いまきゅうもとやま / Imakyumotoyama（読みは仮置き）",
- "赤井大学前": "あかいだいがくまえ / Akaidaigakumae（読みは仮置き）",
- "白山": "はくさん / Hakusan（読みは仮置き）",
- "新竹橋": "しんちくはし / Shinchikuhashi（読みは仮置き）",
- "上田": "うえだ / Ueda（読みは仮置き）",
- "小台": "おだい / Odai（読みは仮置き）",
- "栄町": "さかえまち / Sakaemachi（読みは仮置き）",
- "大杉": "おおすぎ / Osugi（読みは仮置き）",
- "伊豆美": "いずみ / Izumi（読みは仮置き）",
- "清瀬": "きよせ / Kiyose（読みは仮置き）",
- "東清瀬": "とうしんせ / Toshinse（読みは仮置き）",
- "今急中島": "いまきゅうなかじま / Imakyunakajima（読みは仮置き）",
- "新正丸": "しんしょうまる / Shinshomaru（読みは仮置き）",
- "山川": "やまかわ / Yamakawa（読みは仮置き）",
- "船町": "ふなまち / Funamachi（読みは仮置き）",
- "今急北川": "いまきゅうきたがわ / Imakyukitagawa（読みは仮置き）",
- "池山": "いけやま / Ikeyama（読みは仮置き）",
- "和泉": "いずみ / Izumi2（読みは仮置き）",
- "柴崎学園前": "しばさきがくえんまえ / Shibasakigakuenmae（読みは仮置き）",
- "松代": "まつしろ / Matsushiro（読みは仮置き）",
- "有田": "ありた / Arita（読みは仮置き）",
- "高田": "たかだ / Takada（読みは仮置き）",
- "梅本": "うめもと / Umemoto（読みは仮置き）",
- "松草": "まつくさ / Matsukusa（読みは仮置き）",
- "両石": "りょういし / Ryoishi（読みは仮置き）",
- "八田": "はった / Hatta（読みは仮置き）",
- "平城山": "ならやま / Narayama（読みは仮置き）",
- "高白野": "たかしろの / Takashirono（読みは仮置き）",
- "北小岩": "きたこいわ / Kitakoiwa（読みは仮置き）",
- "筒枝": "つつえだ / Tsutsueda（読みは仮置き）",
- "藪境": "やぶさかい / Yabusakai（読みは仮置き）",
- "笹谷ダム": "ささやだむ / Sasayadamu（読みは仮置き）",
- "奥陽湖": "おくようみずうみ / Okuyomizumi（読みは仮置き）",
- "坂倉台瑞穂峠": "さかくらだいみずほとうげ / Sakakuradaimizuhotoge（読みは仮置き）",
- "南北倉": "なんぼくくら / Nanbokukura（読みは仮置き）",
- "瑞矢通": "ずいやとおり / Zuiyatori（読みは仮置き）",
- "笹沢": "ささざわ / Sasazawa（読みは仮置き）",
- "北吉野": "きたよしの / Kitayoshino（読みは仮置き）",
- "西平田": "にしひらた / Nishihirata（読みは仮置き）",
- "黒浜台": "くろはまだい / Kurohamadai（読みは仮置き）",
- "石川": "いしかわ / Ishikawa（読みは仮置き）",
- "新田辺": "しんたなべ / Shintanabe（読みは仮置き）",
- "牧田": "まきた / Makita（読みは仮置き）",
- "西吉下": "せいきちした / Seikichishita（読みは仮置き）",
- "永野": "ながの / Nagano（読みは仮置き）",
- "東田原": "ひがしだはら / Higashidahara（読みは仮置き）",
- "平田": "ひらた / Hirata（読みは仮置き）",
- "外山市": "とやまし / Toyamashi（読みは仮置き）",
- "志摩村": "しまむら / Shimamura（読みは仮置き）",
- "水無川": "みながわ / Minagawa（読みは仮置き）",
- "篠白": "しのしろ / Shinoshiro（読みは仮置き）",
- "個佐塚": "こさづか / Kosazuka（読みは仮置き）",
- "岐蔵寺": "しくらてら / Shikuratera（読みは仮置き）",
- "大崎": "おおさき / Osaki（読みは仮置き）",
- "鈴賀": "すずが / Suzuga（読みは仮置き）",
- "城村": "しろむら / Shiromura（読みは仮置き）",
- "西田町": "にしだまち / Nishidamachi（読みは仮置き）",
- "原川": "はらかわ / Harakawa（読みは仮置き）",
- "西中田": "にしなかた / Nishinakata（読みは仮置き）",
- "中田市": "なかだし / Nakadashi（読みは仮置き）",
- "中谷": "なかたに / Nakatani（読みは仮置き）",
- "富士街": "ふじまち / Fujimachi（読みは仮置き）",
- "松根": "しょうこん / Shokon（読みは仮置き）",
- "吉川くつろぎの郷": "よしかわくつろぎのさと / Yoshikawakutsuroginosato（読みは仮置き）",
- "今急坂戸": "いまきゅうさかこ / Imakyusakako（読みは仮置き）",
- "畔川": "あぜかわ / Azekawa（読みは仮置き）",
- "道見台": "みちみだい / Michimidai（読みは仮置き）",
- "西大泉": "にしおおいずみ / Nishioizumi（読みは仮置き）",
- "山谷": "やまたに / Yamatani（読みは仮置き）",
- "和内": "わない / Wanai（読みは仮置き）",
- "南池谷": "みなみいけたに / Minamiketani（読みは仮置き）",
- "大袋": "おおぶくろ / Obukuro（読みは仮置き）",
- "小橋": "こばし / Kobashi（読みは仮置き）",
- "三輪山": "みわやま / Miwayama（読みは仮置き）",
- "真橋": "まことはし / Makotohashi（読みは仮置き）",
- "白州": "しらす / Shirasu（読みは仮置き）",
- "白宮市": "しろみやし / Shiromiyashi（読みは仮置き）",
- "丸川": "まるかわ / Marukawa（読みは仮置き）",
- "湊屋": "みなとや / Minatoya（読みは仮置き）",
- "大口公園": "おおぐちこうえん / Oguchikoen（読みは仮置き）",
- "東一宮": "とういちみや / Toichimiya（読みは仮置き）",
- "今急黒磯": "いまきゅうくろいそ / Imakyukuroiso（読みは仮置き）",
- "水森": "みずもり / Mizumori（読みは仮置き）",
- "土川": "つちかわ / Tsuchikawa（読みは仮置き）",
- "今急小杉": "いまきゅうこすぎ / Imakyukosugi（読みは仮置き）",
- "布林": "ぬのはやし / Nunohayashi（読みは仮置き）",
- "石崎": "いしざき / Ishizaki（読みは仮置き）",
- "上岡": "かみおか / Kamioka（読みは仮置き）",
- "杵築": "きつき / Kitsuki（読みは仮置き）",
- "山岳寺": "さんがくてら / Sangakutera（読みは仮置き）",
- "谷津ヶ丘": "やつけおか / Yatsukeoka（読みは仮置き）",
- "今急吉田": "いまきゅうよしだ / Imakyuyoshida（読みは仮置き）",
- "西吉田": "せいきちた / Seikichita（読みは仮置き）",
- "西岡境": "にしおかさかい / Nishiokasakai（読みは仮置き）",
- "中山滝": "なかやまたき / Nakayamataki（読みは仮置き）",
- "霧谷": "きりたに / Kiritani（読みは仮置き）",
- "南霧谷": "みなみきりたに / Minamikiritani（読みは仮置き）",
- "古谷": "ふるや / Furuya（読みは仮置き）",
- "新古谷": "しんこたに / Shinkotani（読みは仮置き）",
- "十六夜": "いざよい / Izayoi（読みは仮置き）",
- "博雨": "ひろしあめ / Hiroshiame（読みは仮置き）",
- "須賀橋": "すがはし / Sugahashi（読みは仮置き）",
- "南須賀": "みなみすが / Minamisuga（読みは仮置き）",
- "北飛鳥": "きたあすか / Kitasuka（読みは仮置き）",
- "明日香高校前": "あすかこうこうまえ / Asukakokomae（読みは仮置き）",
- "郡原": "ぐんはら / Gunhara（読みは仮置き）",
- "新郡原": "しんぐんはら / Shingunhara（読みは仮置き）",
- "井川仙石": "いかわせんごく / Ikawasengoku（読みは仮置き）",
- "井川公園前": "いかわこうえんまえ / Ikawakoenmae（読みは仮置き）",
- "木籠": "きかご / Kikago（読みは仮置き）",
- "雫石": "しずくいし / Shizukuishi（読みは仮置き）",
- "井川富崎": "いかわとみさき / Ikawatomisaki（読みは仮置き）",
- "畑川": "はたけかわ / Hatakekawa（読みは仮置き）",
- "井川瀬川": "いかわせがわ / Ikawasegawa（読みは仮置き）",
- "井川倉山": "いかわくらやま / Ikawakurayama（読みは仮置き）",
- "新鶴巻": "にいつるかん / Nitsurukan（読みは仮置き）",
- "井川鶴巻": "いかわつるまき / Ikawatsurumaki（読みは仮置き）",
- "瀬潮谷": "せしおたに / Seshiotani（読みは仮置き）",
- "花園": "はなぞの / Hanazono（読みは仮置き）",
- "大川": "おおかわ / Okawa（読みは仮置き）",
- "龍ケ崎": "りゅうけさき / Ryukesaki（読みは仮置き）",
- "北赤羽": "きたあかばね / Kitakabane（読みは仮置き）",
- "赤羽根": "あかばね / Akabane（読みは仮置き）",
- "飯山赤羽根": "いいやまあかばね / Iyamakabane（読みは仮置き）",
- "北新城": "きたしんしろ / Kitashinshiro（読みは仮置き）",
- "飯山新城": "いいやましんじょう / Iyamashinjo（読みは仮置き）",
- "飯山有原": "いいやまありはら / Iyamarihara（読みは仮置き）",
- "土気台": "つちけだい / Tsuchikedai（読みは仮置き）",
- "南橋": "なんきょう / Nankyo（読みは仮置き）",
- "門星": "もんほし / Monhoshi（読みは仮置き）",
- "赤川": "あかがわ / Akagawa（読みは仮置き）",
- "今急新田": "いまきゅうにった / Imakyunitta（読みは仮置き）",
- "南赤堀": "みなみあかほり / Minamiakahori（読みは仮置き）",
- "新町": "しんまち / Shinmachi（読みは仮置き）",
- "北上田": "きたかみた / Kitakamita（読みは仮置き）",
+ "赤倉パーク": "あかくらぱーく / Akakurapaku",
+ "赤井山": "あかいやま / Akaiyama",
+ "畑が丘": "はたけがおか / Hatakegaoka",
+ "西赤倉": "にしあかくら / Nishiakakura",
+ "赤倉市": "あかくらし / Akakurashi",
+ "大赤村西": "おおあかむらにし / Oakamuranishi",
+ "大赤村": "おおあかむら / Oakamura",
+ "砂漠山": "さばくやま / Sabakuyama",
+ "砂漠中央": "さばくちゅうおう / Sabakuchuo",
+ "公園前": "こうえんまえ / Koenmae",
+ "観光都市": "かんこうとし / Kankotoshi",
+ "寺": "てら / Tera",
+ "城下町": "じょうかまち / Jokamachi",
+ "商店街": "しょうてんがい / Shotengai",
+ "適が丘": "てきがおか / Tekigaoka",
+ "平原境": "へいげんさかい / Heigensakai",
+ "砂漠平": "さばくたいら / Sabakutaira",
+ "砂界": "すなかい / Sunakai",
+ "新小林": "しんこばやし / Shinkobayashi",
+ "国分": "こくぶ / Kokubu",
+ "山中": "やまなか / Yamanaka",
+ "大畑公園": "おこばこうえん / Okobakoen",
+ "蓮ヶ池": "はすがいけ / Hasugaike",
+ "美咲ヶ丘": "みさきがおか / Misakigaoka",
+ "新沼川": "しんぬまかわ / Shinnumakawa",
+ "梅ヶ谷": "うめがや / Umegaya",
+ "沼川": "ぬまかわ / Numakawa",
+ "中澤": "なかざわ / Nakazawa",
+ "今急平田": "いまきゅうひらた / Imakyuhirata",
+ "西木戸": "にしきど / Nishikido",
+ "中央学園前": "ちゅうおうがくえんまえ / Chuogakuenmae",
+ "大西": "おおにし / Onishi",
+ "北島町": "きたじまちょう / Kitajimacho",
+ "白根": "しらね / Shirane",
+ "新白根": "しんしらね / Shinshirane",
+ "上山田": "かみやまだ / Kamiyamada",
+ "下山田": "しもやまだ / Shimoyamada",
+ "朝日ヶ丘": "あさひがおか / Asahigaoka",
+ "本田ヶ谷": "ほんだがや / Hondagaya",
+ "上崎": "かみざき / Kamizaki",
+ "細見": "ほそみ / Hosomi",
+ "東小岩": "ひがしこいわ / Higashikoiwa",
+ "西小岩": "にしこいわ / Nishikoiwa",
+ "市ヶ原": "いちがはら / Ichigahara",
+ "砂川資料館前": "すながわしりょうかんまえ / Sunagawashiryokanmae",
+ "砂原": "すなばら / Sunabara",
+ "今急山口": "いまきゅうやまぐち / Imakyuyamaguchi",
+ "東大和": "ひがしやまと / Higashiyamato",
+ "白糸": "しらいと / Shiraito",
+ "新小室": "しんこむろ / Shinkomuro",
+ "黒本": "くろもと / Kuromoto",
+ "あゆみ野": "あゆみの / Ayumino",
+ "鶴原": "つるはら / Tsuruhara",
+ "黒平": "くろたい / Kurotai",
+ "村和": "むらわ / Murawa",
+ "柴崎中央": "しばさきちゅうおう / Shibasakichuo",
+ "東柴崎": "ひがししばさき / Higashishibasaki",
+ "新松原": "しんまつばら / Shinmatsubara",
+ "南台": "みなみだい / Minamidai",
+ "ゆめが丘": "ゆめがおか / Yumegaoka",
+ "村神": "むらかみ / Murakami",
+ "平方": "へいほう / Heiho",
+ "今急八柱": "いまきゅうやはしら / Imakyuyahashira",
+ "今急五香": "いまきゅうごこう / Imakyugoko",
+ "今急元山": "いまきゅうもとやま / Imakyumotoyama",
+ "赤井大学前": "あかいだいがくまえ / Akaidaigakumae",
+ "白山": "はくさん / Hakusan",
+ "新竹橋": "しんちくはし / Shinchikuhashi",
+ "上田": "うえだ / Ueda",
+ "小台": "おだい / Odai",
+ "栄町": "さかえまち / Sakaemachi",
+ "大杉": "おおすぎ / Osugi",
+ "伊豆美": "いずみ / Izumi",
+ "清瀬": "きよせ / Kiyose",
+ "東清瀬": "とうしんせ / Toshinse",
+ "今急中島": "いまきゅうなかじま / Imakyunakajima",
+ "新正丸": "しんしょうまる / Shinshomaru",
+ "山川": "やまかわ / Yamakawa",
+ "船町": "ふなまち / Funamachi",
+ "今急北川": "いまきゅうきたがわ / Imakyukitagawa",
+ "池山": "いけやま / Ikeyama",
+ "和泉": "いずみ / Izumi2",
+ "柴崎学園前": "しばさきがくえんまえ / Shibasakigakuenmae",
+ "松代": "まつしろ / Matsushiro",
+ "有田": "ありた / Arita",
+ "高田": "たかだ / Takada",
+ "梅本": "うめもと / Umemoto",
+ "松草": "まつくさ / Matsukusa",
+ "両石": "りょういし / Ryoishi",
+ "八田": "はった / Hatta",
+ "平城山": "ならやま / Narayama",
+ "高白野": "たかしろの / Takashirono",
+ "北小岩": "きたこいわ / Kitakoiwa",
+ "筒枝": "つつえだ / Tsutsueda",
+ "藪境": "やぶさかい / Yabusakai",
+ "笹谷ダム": "ささやだむ / Sasayadamu",
+ "奥陽湖": "おくようみずうみ / Okuyomizumi",
+ "坂倉台瑞穂峠": "さかくらだいみずほとうげ / Sakakuradaimizuhotoge",
+ "南北倉": "なんぼくくら / Nanbokukura",
+ "瑞矢通": "ずいやとおり / Zuiyatori",
+ "笹沢": "ささざわ / Sasazawa",
+ "北吉野": "きたよしの / Kitayoshino",
+ "西平田": "にしひらた / Nishihirata",
+ "黒浜台": "くろはまだい / Kurohamadai",
+ "石川": "いしかわ / Ishikawa",
+ "新田辺": "しんたなべ / Shintanabe",
+ "牧田": "まきた / Makita",
+ "西吉下": "せいきちした / Seikichishita",
+ "永野": "ながの / Nagano",
+ "東田原": "ひがしだはら / Higashidahara",
+ "平田": "ひらた / Hirata",
+ "外山市": "とやまし / Toyamashi",
+ "志摩村": "しまむら / Shimamura",
+ "水無川": "みながわ / Minagawa",
+ "篠白": "しのしろ / Shinoshiro",
+ "個佐塚": "こさづか / Kosazuka",
+ "岐蔵寺": "しくらてら / Shikuratera",
+ "大崎": "おおさき / Osaki",
+ "鈴賀": "すずが / Suzuga",
+ "城村": "しろむら / Shiromura",
+ "西田町": "にしだまち / Nishidamachi",
+ "原川": "はらかわ / Harakawa",
+ "西中田": "にしなかた / Nishinakata",
+ "中田市": "なかだし / Nakadashi",
+ "中谷": "なかたに / Nakatani",
+ "富士街": "ふじまち / Fujimachi",
+ "松根": "しょうこん / Shokon",
+ "吉川くつろぎの郷": "よしかわくつろぎのさと / Yoshikawakutsuroginosato",
+ "今急坂戸": "いまきゅうさかこ / Imakyusakako",
+ "畔川": "あぜかわ / Azekawa",
+ "道見台": "みちみだい / Michimidai",
+ "西大泉": "にしおおいずみ / Nishioizumi",
+ "山谷": "やまたに / Yamatani",
+ "和内": "わない / Wanai",
+ "南池谷": "みなみいけたに / Minamiketani",
+ "大袋": "おおぶくろ / Obukuro",
+ "小橋": "こばし / Kobashi",
+ "三輪山": "みわやま / Miwayama",
+ "真橋": "まことはし / Makotohashi",
+ "白州": "しらす / Shirasu",
+ "白宮市": "しろみやし / Shiromiyashi",
+ "丸川": "まるかわ / Marukawa",
+ "湊屋": "みなとや / Minatoya",
+ "大口公園": "おおぐちこうえん / Oguchikoen",
+ "東一宮": "とういちみや / Toichimiya",
+ "今急黒磯": "いまきゅうくろいそ / Imakyukuroiso",
+ "水森": "みずもり / Mizumori",
+ "土川": "つちかわ / Tsuchikawa",
+ "今急小杉": "いまきゅうこすぎ / Imakyukosugi",
+ "布林": "ぬのはやし / Nunohayashi",
+ "石崎": "いしざき / Ishizaki",
+ "上岡": "かみおか / Kamioka",
+ "杵築": "きつき / Kitsuki",
+ "山岳寺": "さんがくてら / Sangakutera",
+ "谷津ヶ丘": "やつけおか / Yatsukeoka",
+ "今急吉田": "いまきゅうよしだ / Imakyuyoshida",
+ "西吉田": "せいきちた / Seikichita",
+ "西岡境": "にしおかさかい / Nishiokasakai",
+ "中山滝": "なかやまたき / Nakayamataki",
+ "霧谷": "きりたに / Kiritani",
+ "南霧谷": "みなみきりたに / Minamikiritani",
+ "古谷": "ふるや / Furuya",
+ "新古谷": "しんこたに / Shinkotani",
+ "十六夜": "いざよい / Izayoi",
+ "博雨": "ひろしあめ / Hiroshiame",
+ "須賀橋": "すがはし / Sugahashi",
+ "南須賀": "みなみすが / Minamisuga",
+ "北飛鳥": "きたあすか / Kitasuka",
+ "明日香高校前": "あすかこうこうまえ / Asukakokomae",
+ "郡原": "ぐんはら / Gunhara",
+ "新郡原": "しんぐんはら / Shingunhara",
+ "井川仙石": "いかわせんごく / Ikawasengoku",
+ "井川公園前": "いかわこうえんまえ / Ikawakoenmae",
+ "木籠": "きかご / Kikago",
+ "雫石": "しずくいし / Shizukuishi",
+ "井川富崎": "いかわとみさき / Ikawatomisaki",
+ "畑川": "はたけかわ / Hatakekawa",
+ "井川瀬川": "いかわせがわ / Ikawasegawa",
+ "井川倉山": "いかわくらやま / Ikawakurayama",
+ "新鶴巻": "にいつるかん / Nitsurukan",
+ "井川鶴巻": "いかわつるまき / Ikawatsurumaki",
+ "瀬潮谷": "せしおたに / Seshiotani",
+ "花園": "はなぞの / Hanazono",
+ "大川": "おおかわ / Okawa",
+ "龍ケ崎": "りゅうけさき / Ryukesaki",
+ "北赤羽": "きたあかばね / Kitakabane",
+ "赤羽根": "あかばね / Akabane",
+ "飯山赤羽根": "いいやまあかばね / Iyamakabane",
+ "北新城": "きたしんしろ / Kitashinshiro",
+ "飯山新城": "いいやましんじょう / Iyamashinjo",
+ "飯山有原": "いいやまありはら / Iyamarihara",
+ "土気台": "つちけだい / Tsuchikedai",
+ "南橋": "なんきょう / Nankyo",
+ "門星": "もんほし / Monhoshi",
+ "赤川": "あかがわ / Akagawa",
+ "今急新田": "いまきゅうにった / Imakyunitta",
+ "南赤堀": "みなみあかほり / Minamiakahori",
+ "新町": "しんまち / Shinmachi",
+ "北上田": "きたかみた / Kitakamita",
 }
+# 読み確定分（2026-12-18悠征提示）。機械推測のAUTO_READINGSを上書きする。
+# 瑞谷通はデータ上の駅名「瑞矢通」に適用（駅名自体の変更は未確認）。
+CONFIRMED_READINGS = {
+ "今急坂戸": "いまきゅうさかど / Imakyu-sakado",
+ "真橋": "しんばし / Shinbashi",
+ "道見台": "どうけんだい / Dokendai",
+ "中田市": "なかたいち / Nakataichi",
+ "西田町": "にしだちょう / Nishi-dacho",
+ "松根": "まつね / Matsune",
+ "東一宮": "ひがしいちみや / Higashi-ichinomiya",
+ "和内": "わうち / Wauchi",
+ "東清瀬": "ひがしきよせ / Higashi-kiyose",
+ "和泉": "かずみ / Kazumi",
+ "東田原": "ひがしたはら / Higashi-tahara",
+ "西吉下": "にしよしした / Nishi-yoshishita",
+ "岐蔵寺": "きぞうじ / Kizoji",
+ "畑川": "はたかわ / Hatakawa",
+ "博雨": "はくさめ / Hakusame",
+ "北上田": "きたうえだ / Kita-ueda",
+ "北新城": "きたしんじょう / Kita-shinjo",
+ "門星": "もんぼし / Monboshi",
+ "南橋": "みなみばし / Minami-bashi",
+ "新鶴巻": "しんつるまき / Shin-tsurumaki",
+ "龍ケ崎": "りゅうがさき / Ryugasaki",
+ "山岳寺": "さんがくじ / Sangakuji",
+ "新古谷": "しんふるや / Shin-furuya",
+ "土気台": "とけだい / Tokedai",
+ "谷津ヶ丘": "やつがおか / Yatsugaoka",
+ "砂界": "さかい / Sakai",
+ "西吉田": "にしきった / Nishi-kitta",
+ "南北倉": "みなみきたくら / Minami-kitakura",
+ "奥陽湖": "おくようこ / Okuyoko",
+ "笹谷ダム": "ささたにだむ / Sasatanidamu",
+ "高白野": "たかしらの / Takashirano",
+ "瑞矢通": "みずやどおり / Mizuyadori",
+ "平方": "ひらかた / Hirakata",
+ "今急八柱": "いまきゅうやばしら / Imakyu-yabashira",
+ "新竹橋": "しんたけはし / Shin-takehashi",
+}
+AUTO_READINGS.update(CONFIRMED_READINGS)
+# ハイフン化で誤分割になるローマ字の補正（読みの母音が落ちていた分）
+AUTO_READINGS.update({
+ "北飛鳥": "きたあすか / Kita-asuka",
+ "北赤羽": "きたあかばね / Kita-akabane",
+ "南池谷": "みなみいけたに / Minami-iketani",
+})
+
+# ローマ字ハイフンルール（2026-12-18悠征指示）:
+# 今急〇〇は Imakyu-〇〇、南〇〇・北〇〇など2つに分かれる駅名は間にハイフン。
+# 既存手書きページの表記（Minami-mizube等）に合わせ、ハイフン後は小文字。
+ROMAJI_PREFIXES = [("今急", "Imakyu"), ("南", "Minami"), ("北", "Kita"),
+                   ("東", "Higashi"), ("西", "Nishi"), ("新", "Shin")]
+def hyphenate_reading(name, reading):
+    if " / " not in reading:
+        return reading
+    kana_part, romaji = reading.split(" / ", 1)
+    if "-" not in romaji:
+        for kanji, prefix in ROMAJI_PREFIXES:
+            if name.startswith(kanji) and len(name) > len(kanji) \
+                    and romaji.startswith(prefix) and len(romaji) > len(prefix):
+                romaji = prefix + "-" + romaji[len(prefix):].lower()
+                break
+    return kana_part + " / " + romaji
+
+for _name in list(AUTO_READINGS):
+    AUTO_READINGS[_name] = hyphenate_reading(_name, AUTO_READINGS[_name])
+
 STATION_SLUGS.update(AUTO_STATION_SLUGS)
 
 # のりば案内をplatforms.jsonから生成する駅（新規15駅）。既存13駅は手書き保持
@@ -581,6 +651,9 @@ for line, slug in EXISTING_LINE_FILE.items():
         if kn: kana.setdefault(name, kn)
     for name, kn in re.findall(r'station-kanji">([^<]+)</span>\s*<span class="station-kana">([^<]*)</span>', h):
         kana.setdefault(name, kn)
+# 確定読みは既存ページ抽出分より優先（路線ページ・隣駅ナビのかなに反映）
+for _name, _reading in CONFIRMED_READINGS.items():
+    kana[_name] = _reading.split(" / ")[0]
 
 station_blocks = {}   # station -> [info-block html]
 station_reading = {}
@@ -601,7 +674,8 @@ for name, slug in STATION_SLUGS.items():
     if name in GENERATED_PLATFORM_STATIONS or name in AUTO_STATION_SLUGS:
         blocks = [b for b in blocks if "のりば案内" not in b]
     # 設備表のクラス食い違い・括弧の全角/半角混在を正規化（2026-12-17）
-    blocks = [b.replace('class="available">×', 'class="unavailable">×')
+    blocks = [b.replace('（仮）', '').replace('（上下線とも）', '')
+                .replace('class="available">×', 'class="unavailable">×')
                 .replace('class="unavailable">改札内', 'class="available">改札内')
                 .replace('(緩行線)', '（緩行線）').replace('(急行線)', '（急行線）')
               for b in blocks]
@@ -655,15 +729,21 @@ _assign("河津高速線・拠点高速線", "WK",
 _assign("赤倉都市線", "AT",
         _kurosaki_names[_kurosaki_names.index("新赤倉"):_kurosaki_names.index("有坂")+1])
 # 黒崎小岩ラインIK: 新松原IK-65の続き（南台IK-66〜東秋津IK-79）。
-# 新小林（IK-23相当）とIK-53の欠番は既存のまま触らない
+# IK-53の欠番は既存のまま触らない（新小林IK-23は2026-12-18に復旧）
 _assign("黒崎小岩ライン", "IK",
         _kurosaki_names[_kurosaki_names.index("南台"):_kurosaki_names.index("東秋津")+1],
         start=66)
+# 東小林IK-22・新小林IK-23（2026-12-18悠征指摘「東小林のナンバリングが消えてる」。
+# 実際は隣の新小林がIK-23欠番だったので両方明示して復旧）
+numbers[("黒崎小岩ライン", "東小林")] = "IK-22"
+numbers[("黒崎小岩ライン", "新小林")] = "IK-23"
 # 横倉スカイアクセス線IS（松川橋〜横倉空港）: 延伸新駅6駅をIS-11〜IS-16、
-# 横倉空港はIS-17。松川橋はIK-35表示のまま（IS-01相当）
+# 横倉空港はIS-17。松川橋はIS-01（2026-12-18悠征指摘でIK表示から修正。
+# 駅ページでは黒崎小岩ラインIK-35と併記）
 _assign("横倉スカイアクセス線", "IS",
         ["国分新田","梅の木台","南小林","檜持","薬膳","臨空ウィングパーク"], start=11)
 numbers[("横倉スカイアクセス線", "横倉空港")] = "IS-17"
+numbers[("横倉スカイアクセス線", "松川橋")] = "IS-01"
 # 横倉空港線YK（横倉空港〜第一拠点、横倉空港を起点に付番。2026-12-17悠征決定）
 _yk_names = list(km["横倉空港線（横倉）"])
 _assign("横倉空港線（横倉）", "YK",
@@ -803,7 +883,10 @@ window.addEventListener("scroll", function () {
 </html>
 """
 
-def station_link(name):
+def station_link(name, line=None):
+    # 西吉田は大川線と水上線・西田線で別駅のため、水上線側からはリンクしない
+    if name == "西吉田" and line not in (None, "大川線"):
+        return f'<span class="station-name"><span class="station-kanji">{esc(name)}</span></span>'
     if name in STATION_SLUGS:
         return f'<a href="../station/{STATION_SLUGS[name]}-sta.html" class="station-name"><span class="station-kanji">{esc(name)}</span>' + \
                (f'<span class="station-kana">{esc(kana[name])}</span>' if name in kana else '') + '</a>'
@@ -813,6 +896,8 @@ def station_link(name):
 def transfer_text(line, station, self_label=None):
     """乗換欄。黒崎系統は正式区分で表示し、自路線（self_label）は出さない"""
     self_label = self_label or line
+    if station == "西吉田":  # 大川線と水上線・西田線で別駅、乗り換えなし
+        return ""
     # 黒崎系統の正式区分ページでは、データセット自体が黒崎小岩ラインでも
     # 境界駅で他区分への乗換を表示する
     others = [l for l in station_lines.get(station, [])
@@ -972,7 +1057,7 @@ def line_page(line, stations_km, title=None, desc=None, code=None, note=None,
         num_html = f'<span class="station-number number-{num_cls}">{esc(num)}</span>' if num else ''
         rows.append(f"""                <tr>
                     <td class="col-station-number">{num_html}</td>
-                    <td class="col-station-name">{station_link(st)}</td>
+                    <td class="col-station-name">{station_link(st, dataset_line or line)}</td>
                     <td class="col-transfer">{transfer_text(dataset_line or line, st, self_label or title)}</td>
                 </tr>""")
     first, last = stations_km[0][0], stations_km[-1][0]
@@ -1136,6 +1221,8 @@ READINGS = {
 }
 for _name, _reading in AUTO_READINGS.items():
     READINGS.setdefault(_name, _reading)
+for _name in list(READINGS):
+    READINGS[_name] = hyphenate_reading(_name, READINGS[_name])
 for _name, _reading in READINGS.items():
     kana.setdefault(_name, _reading.split(" / ")[0])
 
@@ -1158,7 +1245,7 @@ PLATFORM_SOURCE_LABELS = {"yoshida": "吉田線", "nakakura": "中倉線", "okaw
 # 大川線の1面1線駅（2026-12-18悠征指摘）: 大崎〜南霧谷と北新城〜上田の区間、
 # および中間区間（南霧谷〜北新城）の交換駅以外は1面1線で、OuDiaファイル上の
 # 1・2番線は実在しない。platforms.jsonはOuDia集計としてそのまま残し、
-# 表示側で1番線（上下線とも）に統合する。
+# 表示側で1番線に統合する。
 # 交換駅はOuDia（okawa_line_numbered_v1.oud2）で上下列車が同駅に同時刻に
 # 居る（停車区間が重なる／通過推定時刻が停車区間に重なる）駅を機械判定した。
 OKAWA_STATION_ORDER = [
@@ -1203,12 +1290,12 @@ def platform_guide_rows(name):
         label = segment_names_for(name)[0] if key == "kurosaki" \
             else PLATFORM_SOURCE_LABELS[key]
         if key == "okawa" and name in OKAWA_SINGLE_PLATFORM_STATIONS:
-            # 1面1線駅: OuDia上の1・2番線を1番線（上下線とも）に統合
+            # 1面1線駅: OuDia上の1・2番線を1番線に統合
             summaries = [_platform_dest_summary(td) for _, td in
                          sorted(src_data[key].items(),
                                 key=lambda kv: int(kv[0]))]
             rows.append(((0, 1, order), "1番線",
-                         f"{label}\u3000{'／'.join(summaries)}（上下線とも）"))
+                         f"{label}\u3000{'／'.join(summaries)}"))
             continue
         for trk, track_data in sorted(src_data[key].items(), key=lambda kv: int(kv[0])):
             rows.append(((0, int(trk), order), f"{trk}番線",
@@ -1248,7 +1335,7 @@ def platform_block(name):
 # 駅設備・周辺情報の生成分（2026-12-18悠征指示「駅ページを完成させたい」）。
 # 既存13駅の手書きブロックは保持し、欠けている分だけここから補う。
 # 設備は駅規模で段階付け（主要駅=充実／空港線新駅=最小限）。
-# 周辺施設は駅名・地名から推測した仮置きで、施設名に（仮）を付ける。
+# 周辺施設は駅名・地名から推測した仮置き（表示上の仮表記は2026-12-18悠征指示で廃止）。
 # 悠征が確定したらこの辞書を直す（生成ブロックは class に generated-block が
 # 付くため次回生成時に引き継がれず、常にここから再生成される）。
 # 値の順: トイレ, バリアフリートイレ, エレベーター, エスカレーター,
@@ -1287,72 +1374,72 @@ def facility_block(name):
             '        <h3>駅設備</h3>\n\n<table class="facility-check-table">\n'
             + "\n".join(rows) + '\n</table>\n    </section>')
 
-# 周辺情報の生成分（施設名に（仮）付き。Celeste Loungeのみ悠征決定事項で（仮）なし）
+# 周辺情報の生成分
 # 命名ルール（2026-12-18悠征提示）: 都市部ビジホ=今急シティホテル〇〇（駅名、大きな駅は2つ。出口名は駅ごとに変える）、
 # 観光・温泉地ビジホ=ホテルビュー今急〇〇（地名）、百貨店=今急百貨店〇〇、
 # モール=プレジール〇〇（地域名）、〇〇公園/ホール/アリーナの地名は駅名でなくてよい。
 # Celeste Loungeはセレステクラス搭載列車（中央高速線・今宮高速線）停車駅全てに設置。
 GENERATED_SURROUNDING = {
- "新赤倉": [("赤倉市役所（仮）","北口","徒歩8分"),("バスターミナル（仮）","北口","徒歩1分"),
-            ("新赤倉駅前商店街（仮）","南口","徒歩2分"),("今急百貨店新赤倉（仮）","北口","駅直結"),
-            ("今急シティホテル新赤倉北口（仮）","北口","駅直結"),("今急シティホテル新赤倉南口（仮）","南口","徒歩2分"),
-            ("プレジール赤倉（仮）","南口","バス5分"),("赤倉アリーナ（仮）","北口","バス10分")],
- "本小岩": [("本小岩駅前商店街（仮）","北口","徒歩1分"),("バスターミナル（仮）","南口","徒歩1分"),
-            ("小岩市役所（仮）","北口","徒歩10分"),("本小岩公園（仮）","南口","徒歩5分"),
-            ("今急シティホテル本小岩北口（仮）","北口","駅直結"),
-            ("小岩ホール（仮）","北口","徒歩7分")],
- "東秋津": [("秋津市役所（仮）","東口","徒歩7分"),("バスターミナル（仮）","東口","徒歩1分"),
-            ("東秋津商店街（仮）","西口","徒歩2分"),("今急シティホテル東秋津西口（仮）","西口","駅直結"),
-            ("秋津アリーナ（仮）","東口","バス8分"),("Celeste Lounge","東口","駅構内")],
- "今宮": [("今宮市役所（仮）","中央口","徒歩6分"),("今宮駅前商店街（仮）","中央口","徒歩1分"),
-          ("バスターミナル（仮）","中央口","徒歩1分"),
-          ("今急シティホテル今宮中央口（仮）","中央口","駅直結"),("今急シティホテル今宮南口（仮）","南口","徒歩2分"),
-          ("プレジール今宮（仮）","中央口","徒歩5分"),("今宮ホール（仮）","中央口","徒歩6分"),
+ "新赤倉": [("赤倉市役所","北口","徒歩8分"),("バスターミナル","北口","徒歩1分"),
+            ("新赤倉駅前商店街","南口","徒歩2分"),("今急百貨店新赤倉","北口","駅直結"),
+            ("今急シティホテル新赤倉北口","北口","駅直結"),("今急シティホテル新赤倉南口","南口","徒歩2分"),
+            ("プレジール赤倉","南口","バス5分"),("赤倉アリーナ","北口","バス10分")],
+ "本小岩": [("本小岩駅前商店街","北口","徒歩1分"),("バスターミナル","南口","徒歩1分"),
+            ("小岩市役所","北口","徒歩10分"),("本小岩公園","南口","徒歩5分"),
+            ("今急シティホテル本小岩北口","北口","駅直結"),
+            ("小岩ホール","北口","徒歩7分")],
+ "東秋津": [("秋津市役所","東口","徒歩7分"),("バスターミナル","東口","徒歩1分"),
+            ("東秋津商店街","西口","徒歩2分"),("今急シティホテル東秋津西口","西口","駅直結"),
+            ("秋津アリーナ","東口","バス8分"),("Celeste Lounge","東口","駅構内")],
+ "今宮": [("今宮市役所","中央口","徒歩6分"),("今宮駅前商店街","中央口","徒歩1分"),
+          ("バスターミナル","中央口","徒歩1分"),
+          ("今急シティホテル今宮中央口","中央口","駅直結"),("今急シティホテル今宮南口","南口","徒歩2分"),
+          ("プレジール今宮","中央口","徒歩5分"),("今宮ホール","中央口","徒歩6分"),
           ("Celeste Lounge","中央口","駅構内")],
- "吉野": [("吉野駅前商店街（仮）","駅前口","徒歩1分"),("バスターミナル（仮）","駅前口","徒歩1分"),
-          ("吉野公園（仮）","駅前口","徒歩6分"),("今急シティホテル吉野（仮）","駅前口","駅直結"),
-          ("吉野ホール（仮）","駅前口","徒歩5分"),("Celeste Lounge","駅前口","駅構内")],
- "田原市": [("田原市役所（仮）","北口","徒歩5分"),("田原駅前商店街（仮）","北口","徒歩1分"),
-            ("バスターミナル（仮）","南口","徒歩1分"),("今急シティホテル田原市南口（仮）","南口","駅直結"),
-            ("田原ホール（仮）","北口","徒歩6分"),
+ "吉野": [("吉野駅前商店街","駅前口","徒歩1分"),("バスターミナル","駅前口","徒歩1分"),
+          ("吉野公園","駅前口","徒歩6分"),("今急シティホテル吉野","駅前口","駅直結"),
+          ("吉野ホール","駅前口","徒歩5分"),("Celeste Lounge","駅前口","駅構内")],
+ "田原市": [("田原市役所","北口","徒歩5分"),("田原駅前商店街","北口","徒歩1分"),
+            ("バスターミナル","南口","徒歩1分"),("今急シティホテル田原市南口","南口","駅直結"),
+            ("田原ホール","北口","徒歩6分"),
             ("Celeste Lounge","北口","駅構内")],
- "水谷": [("水谷駅前商店街（仮）","駅前口","徒歩1分"),("水谷公園（仮）","駅前口","徒歩4分"),
-          ("バス停（仮）","駅前口","徒歩1分"),("今急シティホテル水谷（仮）","駅前口","駅直結"),
-          ("水谷ホール（仮）","駅前口","徒歩5分"),("Celeste Lounge","駅前口","駅構内")],
- "新熱川": [("新熱川温泉街（仮）","温泉口","徒歩3分"),("観光案内所（仮）","温泉口","徒歩1分"),
-            ("バスターミナル（仮）","温泉口","徒歩1分"),("ホテルビュー今急新熱川（仮）","温泉口","徒歩4分"),
-            ("熱川ホール（仮）","温泉口","徒歩6分"),("新熱川公園（仮）","温泉口","徒歩5分")],
- "第一拠点": [("第一拠点オフィス街（仮）","中央口","徒歩2分"),("バスターミナル（仮）","中央口","徒歩1分"),
-              ("今急百貨店第一拠点（仮）","中央口","駅直結"),("今急シティホテル第一拠点北口（仮）","北口","駅直結"),
-              ("今急シティホテル第一拠点南口（仮）","南口","徒歩2分"),("プレジール拠点（仮）","中央口","徒歩4分"),
-              ("拠点アリーナ（仮）","中央口","徒歩8分"),("Celeste Lounge","中央口","駅構内")],
- "国分新田": [("国分新田小学校（仮）","駅前口","徒歩5分"),("あけぼの公園（仮）","駅前口","徒歩3分"),
-              ("バス停（仮）","駅前口","徒歩1分")],
- "梅の木台": [("梅香公園（仮）","駅前口","徒歩2分"),("梅の木台商店街（仮）","駅前口","徒歩3分"),
-              ("バス停（仮）","駅前口","徒歩1分")],
- "南小林": [("南小林小学校（仮）","駅前口","徒歩6分"),("小林みどり公園（仮）","駅前口","徒歩4分"),
-            ("バス停（仮）","駅前口","徒歩1分")],
- "檜持": [("檜持神社（仮）","駅前口","徒歩7分"),("檜の森公園（仮）","駅前口","徒歩3分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
- "薬膳": [("薬膳料理店街（仮）","駅前口","徒歩2分"),("薬膳公園（仮）","駅前口","徒歩4分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
- "臨空ウィングパーク": [("臨空ウィングパーク（仮）","パーク口","徒歩2分"),
-                        ("物流・産業施設（仮）","パーク口","徒歩5分"),
-                        ("空港連絡バスのりば（仮）","パーク口","徒歩1分"),
+ "水谷": [("水谷駅前商店街","駅前口","徒歩1分"),("水谷公園","駅前口","徒歩4分"),
+          ("バス停","駅前口","徒歩1分"),("今急シティホテル水谷","駅前口","駅直結"),
+          ("水谷ホール","駅前口","徒歩5分"),("Celeste Lounge","駅前口","駅構内")],
+ "新熱川": [("新熱川温泉街","温泉口","徒歩3分"),("観光案内所","温泉口","徒歩1分"),
+            ("バスターミナル","温泉口","徒歩1分"),("ホテルビュー今急新熱川","温泉口","徒歩4分"),
+            ("熱川ホール","温泉口","徒歩6分"),("新熱川公園","温泉口","徒歩5分")],
+ "第一拠点": [("第一拠点オフィス街","中央口","徒歩2分"),("バスターミナル","中央口","徒歩1分"),
+              ("今急百貨店第一拠点","中央口","駅直結"),("今急シティホテル第一拠点北口","北口","駅直結"),
+              ("今急シティホテル第一拠点南口","南口","徒歩2分"),("プレジール拠点","中央口","徒歩4分"),
+              ("拠点アリーナ","中央口","徒歩8分"),("Celeste Lounge","中央口","駅構内")],
+ "国分新田": [("国分新田小学校","駅前口","徒歩5分"),("あけぼの公園","駅前口","徒歩3分"),
+              ("バス停","駅前口","徒歩1分")],
+ "梅の木台": [("梅香公園","駅前口","徒歩2分"),("梅の木台公民館","駅前口","徒歩3分"),
+              ("バス停","駅前口","徒歩1分")],
+ "南小林": [("南小林小学校","駅前口","徒歩6分"),("小林みどり公園","駅前口","徒歩4分"),
+            ("バス停","駅前口","徒歩1分")],
+ "檜持": [("檜持神社","駅前口","徒歩7分"),("檜の森公園","駅前口","徒歩3分"),
+          ("バス停","駅前口","徒歩1分")],
+ "薬膳": [("薬膳料理店街","駅前口","徒歩2分"),("薬膳公園","駅前口","徒歩4分"),
+          ("バス停","駅前口","徒歩1分")],
+ "臨空ウィングパーク": [("臨空ウィングパーク","パーク口","徒歩2分"),
+                        ("物流・産業施設","パーク口","徒歩5分"),
+                        ("空港連絡バスのりば","パーク口","徒歩1分"),
                         ],
  # 既存駅のうち周辺情報が無かった6駅
- "築佐": [("築佐商店街（仮）","駅前口","徒歩2分"),("築佐小学校（仮）","駅前口","徒歩6分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
- "東小林": [("東小林公園（仮）","駅前口","徒歩3分"),("東小林公民館（仮）","駅前口","徒歩5分"),
-            ("バス停（仮）","駅前口","徒歩1分")],
- "五ヶ岡": [("五ヶ岡公園（仮）","駅前口","徒歩4分"),("五ヶ岡商店街（仮）","駅前口","徒歩2分"),
-            ("バス停（仮）","駅前口","徒歩1分")],
- "新田": [("新田小学校（仮）","駅前口","徒歩5分"),("新田川公園（仮）","駅前口","徒歩3分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
- "酒川": [("酒川商店街（仮）","駅前口","徒歩2分"),("酒川公園（仮）","駅前口","徒歩5分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
- "横坂": [("横坂公園（仮）","駅前口","徒歩3分"),("横坂公民館（仮）","駅前口","徒歩4分"),
-          ("バス停（仮）","駅前口","徒歩1分")],
+ "築佐": [("築佐公民館","駅前口","徒歩2分"),("築佐小学校","駅前口","徒歩6分"),
+          ("バス停","駅前口","徒歩1分")],
+ "東小林": [("東小林公園","駅前口","徒歩3分"),("東小林公民館","駅前口","徒歩5分"),
+            ("バス停","駅前口","徒歩1分")],
+ "五ヶ岡": [("五ヶ岡公園","駅前口","徒歩4分"),("五ヶ岡公民館","駅前口","徒歩2分"),
+            ("バス停","駅前口","徒歩1分")],
+ "新田": [("新田小学校","駅前口","徒歩5分"),("新田川公園","駅前口","徒歩3分"),
+          ("バス停","駅前口","徒歩1分")],
+ "酒川": [("酒川公民館","駅前口","徒歩2分"),("酒川公園","駅前口","徒歩5分"),
+          ("バス停","駅前口","徒歩1分")],
+ "横坂": [("横坂公園","駅前口","徒歩3分"),("横坂公民館","駅前口","徒歩4分"),
+          ("バス停","駅前口","徒歩1分")],
 }
 # 手書き周辺情報がある駅への追加分（命名ルール適用・Celeste Lounge等）。
 # 既存行は保持し、不足分だけ周辺情報テーブルの末尾に足す（重複は名前で判定）。
@@ -1361,11 +1448,11 @@ SURROUNDING_ADDITIONS = {
  "有坂": [("Celeste Lounge","中央口","駅構内")],
  "松川橋": [("Celeste Lounge","市役所口","駅構内")],
  # 小駅の周辺施設の厚み付け（仮置き）
- "南水戸": [("南水戸公園（仮）","南口","徒歩4分"),("バス停（仮）","南口","徒歩1分")],
- "桜台": [("バス停（仮）","北口","徒歩1分")],
- "千住水戸": [("千住水戸公園（仮）","南口","徒歩4分"),
-              ("バス停（仮）","南口","徒歩1分")],
- "新桜台": [("新桜台公園（仮）","東口","徒歩3分"),("バス停（仮）","東口","徒歩1分")],
+ "南水戸": [("南水戸公園","南口","徒歩4分"),("バス停","南口","徒歩1分")],
+ "桜台": [("バス停","北口","徒歩1分")],
+ "千住水戸": [("千住水戸公園","南口","徒歩4分"),
+              ("バス停","南口","徒歩1分")],
+ "新桜台": [("新桜台公園","東口","徒歩3分"),("バス停","東口","徒歩1分")],
  "横倉空港": [
               ],
 }
@@ -1469,7 +1556,13 @@ def auto_facility_block(name):
             '        <h3>駅設備</h3>\n\n<table class="facility-check-table">\n'
             + "\n".join(rows) + '\n</table>\n    </section>')
 
+# 畑川〜北新城は特に何も無い山間区間（商店街すらない、2026-12-18悠征指摘）
+OKAWA_MOUNTAIN_STATIONS = set(OKAWA_STATION_ORDER[
+    OKAWA_STATION_ORDER.index("畑川"):OKAWA_STATION_ORDER.index("北新城") + 1])
+
 def _auto_surrounding(name):
+    if name in OKAWA_MOUNTAIN_STATIONS:
+        return [("バス停", "駅前", "徒歩1分")]
     tier = _auto_tier(name)
     h = sum(name.encode())
     exits = ["北口","南口","東口","西口","中央口","駅前口"]
@@ -1478,40 +1571,41 @@ def _auto_surrounding(name):
     items = []
     if "温泉" in name or "くつろぎの郷" in name:
         place = base.replace("くつろぎの郷", "") or base
-        items += [(f"{place}温泉街（仮）", exit_, "徒歩3分"),
-                  ("観光案内所（仮）", exit_, "徒歩1分"),
-                  (f"ホテルビュー今急{place}（仮）", exit_, "徒歩4分")]
+        items += [(f"{place}温泉街", exit_, "徒歩3分"),
+                  ("観光案内所", exit_, "徒歩1分"),
+                  (f"ホテルビュー今急{place}", exit_, "徒歩4分")]
     if "高校" in name:
-        items.append((f"{base}（仮）", exit_, "徒歩5分"))
+        items.append((f"{base}", exit_, "徒歩5分"))
     if "公園" in name:
-        items.append((f"{base}（仮）", exit_, "徒歩2分"))
+        items.append((f"{base}", exit_, "徒歩2分"))
     if name.endswith("市"):
-        items.append((f"{name}役所（仮）", exit_, "徒歩7分"))
+        items.append((f"{name}役所", exit_, "徒歩7分"))
     if tier in ("major", "mid"):
-        items.append(("バスターミナル（仮）", exit_, "徒歩1分"))
-        items.append((f"{base}駅前商店街（仮）", exit_, "徒歩2分"))
+        items.append(("バスターミナル", exit_, "徒歩1分"))
+        items.append((f"{base}駅前商店街", exit_, "徒歩2分"))
         if "温泉" not in name and "くつろぎの郷" not in name:
             hotel_exit = exits[(h // 7) % len(exits)]
-            items.append((f"今急シティホテル{name}{hotel_exit}（仮）", hotel_exit, "駅直結"))
-        items.append((f"{base}公園（仮）", exit_, "徒歩6分"))
+            items.append((f"今急シティホテル{name}{hotel_exit}", hotel_exit, "駅直結"))
+        items.append((f"{base}公園", exit_, "徒歩6分"))
     elif tier == "small_staffed":
-        items.append((f"{base}商店街（仮）", exit_, "徒歩2分"))
-        items.append(("バス停（仮）", exit_, "徒歩1分"))
-        items.append((f"{base}公園（仮）", exit_, "徒歩5分"))
+        # 商店街は主要駅中心に減らす（2026-12-18悠征指示）
+        items.append((f"{base}公民館", exit_, "徒歩3分"))
+        items.append(("バス停", exit_, "徒歩1分"))
+        items.append((f"{base}公園", exit_, "徒歩5分"))
     elif tier == "okawa_staffed":
-        items.append(("バス停（仮）", exit_, "徒歩1分"))
-        items.append((f"{base}商店街（仮）", exit_, "徒歩3分"))
+        items.append(("バス停", exit_, "徒歩1分"))
+        items.append((f"{base}公民館", exit_, "徒歩4分"))
     elif tier == "unmanned":
         # 無人駅の周辺は少なめ（バス停＋α、無い駅もあってよい）
-        items.append(("バス停（仮）", "駅前", "徒歩1分"))
+        items.append(("バス停", "駅前", "徒歩1分"))
         if h % 4:
             kind = ["公園","神社","小学校"][h % 3]
-            items.append((f"{base}{kind}（仮）", "駅前", f"徒歩{3 + h % 5}分"))
+            items.append((f"{base}{kind}", "駅前", f"徒歩{3 + h % 5}分"))
     else:  # small
-        pool = [f"{base}商店街（仮）", f"{base}公園（仮）",
-                f"{base}小学校（仮）", f"{base}公民館（仮）"]
+        pool = [f"{base}公園", f"{base}小学校",
+                f"{base}公民館", f"{base}神社"]
         items.append((pool[h % len(pool)], exit_, f"徒歩{2 + h % 4}分"))
-        items.append(("バス停（仮）", exit_, "徒歩1分"))
+        items.append(("バス停", exit_, "徒歩1分"))
         if h % 2:
             items.append((pool[(h // 5) % len(pool)], exit_, f"徒歩{4 + h % 4}分"))
     # Celeste Lounge: セレステクラス搭載列車（中央高速線・今宮高速線）停車駅
@@ -1585,7 +1679,8 @@ def station_page(name):
                                           and name in KY_STATIONS) else LINE_SLUGS[line]
                 line_links.append(f'<a href="../line/{slug}.html" class="station-line-name line-{cls}">{esc(label)}</a>')
         types |= stop_types.get((line,name),set())
-    reading = READINGS.get(name) or station_reading.get(name) or kana.get(name,"")
+    reading = hyphenate_reading(name, (READINGS.get(name) or station_reading.get(name) or kana.get(name,""))\
+        .replace("（読みは仮置き）", ""))
     reading_html = f'\n            <p class="station-reading">{esc(reading)}</p>' if reading else ''
     blocks_list = list(station_blocks.get(name, []))
     if name in PLATFORM_GUIDE_STATIONS and not any("のりば案内" in b for b in blocks_list):
