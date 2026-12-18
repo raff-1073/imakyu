@@ -24866,510 +24866,6 @@
    "direction": "下り"
   },
   {
-   "id": "201A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "東秋津",
-     "kind": "発",
-     "time": "02:35"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "02:43"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "02:51"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "02:59"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "03:07"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "03:15"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "03:23"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "03:31"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "03:39"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "03:47"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "03:55"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "04:03"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "04:11"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "04:15"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "04:23"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "04:31"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "04:39"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "04:47"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "04:55"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "05:03"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "05:11"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "05:19"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "05:27"
-    },
-    {
-     "station": "朝日",
-     "kind": "着",
-     "time": "05:35"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
-   "id": "303A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "東秋津",
-     "kind": "発",
-     "time": "03:05"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "03:13"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "03:21"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "03:29"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "03:37"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "03:45"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "03:53"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "04:01"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "04:09"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "04:17"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "04:25"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "04:33"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "04:41"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "04:45"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "04:53"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "05:01"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "05:09"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "05:17"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "05:25"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "05:33"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "05:41"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "05:49"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "05:57"
-    },
-    {
-     "station": "朝日",
-     "kind": "着",
-     "time": "06:05"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
-   "id": "305A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "東秋津",
-     "kind": "発",
-     "time": "03:35"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "03:43"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "03:51"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "03:59"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "04:07"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "04:15"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "04:23"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "04:31"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "04:39"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "04:47"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "04:55"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "05:03"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "05:11"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "05:15"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "05:23"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "05:31"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "05:39"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "05:47"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "05:55"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "06:03"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "06:11"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "06:19"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "06:27"
-    },
-    {
-     "station": "朝日",
-     "kind": "着",
-     "time": "06:35"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
    "id": "412T",
    "type": "各停",
    "name": "",
@@ -49562,174 +49058,6 @@
    "direction": "上り"
   },
   {
-   "id": "2202A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "朝日",
-     "kind": "発",
-     "time": "22:05"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "22:13"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "22:21"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "22:29"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "22:37"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "22:45"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "22:53"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "23:01"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "23:09"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "23:17"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "23:25"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "23:25"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "23:33"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "23:41"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "23:49"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "23:57"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "00:05"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "00:13"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "00:21"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "00:29"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "00:37"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "00:45"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "00:53"
-    },
-    {
-     "station": "東秋津",
-     "kind": "着",
-     "time": "01:01"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
    "id": "102",
    "type": "寝特",
    "name": "銀鳥",
@@ -50061,174 +49389,6 @@
      "station": "東秋津",
      "kind": "発",
      "time": "||"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
-   "id": "2204A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "朝日",
-     "kind": "発",
-     "time": "22:35"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "22:43"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "22:51"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "22:59"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "23:07"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "23:15"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "23:23"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "23:31"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "23:39"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "23:47"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "23:55"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "23:55"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "00:03"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "00:11"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "00:19"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "00:27"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "00:35"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "00:43"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "00:51"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "00:59"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "01:07"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "01:15"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "01:23"
-    },
-    {
-     "station": "東秋津",
-     "kind": "着",
-     "time": "01:31"
     }
    ],
    "direction": "上り"
@@ -50570,174 +49730,6 @@
    "direction": "上り"
   },
   {
-   "id": "2306A",
-   "type": "各停",
-   "name": "ナイトライナー朝日",
-   "stops": [
-    {
-     "station": "朝日",
-     "kind": "発",
-     "time": "23:05"
-    },
-    {
-     "station": "松山",
-     "kind": "発",
-     "time": "23:13"
-    },
-    {
-     "station": "新津",
-     "kind": "発",
-     "time": "23:21"
-    },
-    {
-     "station": "松木市",
-     "kind": "発",
-     "time": "23:29"
-    },
-    {
-     "station": "多加橋",
-     "kind": "発",
-     "time": "23:37"
-    },
-    {
-     "station": "高木",
-     "kind": "発",
-     "time": "23:45"
-    },
-    {
-     "station": "佐川高岡",
-     "kind": "発",
-     "time": "23:53"
-    },
-    {
-     "station": "高見台",
-     "kind": "発",
-     "time": "00:01"
-    },
-    {
-     "station": "今野",
-     "kind": "発",
-     "time": "00:09"
-    },
-    {
-     "station": "青木",
-     "kind": "発",
-     "time": "00:17"
-    },
-    {
-     "station": "小出",
-     "kind": "着",
-     "time": "00:25"
-    },
-    {
-     "station": "岩島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "古井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "川口",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石津",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鶴野",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "枚岡",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新長井",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "小出",
-     "kind": "発",
-     "time": "00:25"
-    },
-    {
-     "station": "岩本",
-     "kind": "発",
-     "time": "00:33"
-    },
-    {
-     "station": "石井",
-     "kind": "発",
-     "time": "00:41"
-    },
-    {
-     "station": "江口",
-     "kind": "発",
-     "time": "00:49"
-    },
-    {
-     "station": "吉浦",
-     "kind": "発",
-     "time": "00:57"
-    },
-    {
-     "station": "思川",
-     "kind": "発",
-     "time": "01:05"
-    },
-    {
-     "station": "小島",
-     "kind": "発",
-     "time": "01:13"
-    },
-    {
-     "station": "横川",
-     "kind": "発",
-     "time": "01:21"
-    },
-    {
-     "station": "黒板",
-     "kind": "発",
-     "time": "01:29"
-    },
-    {
-     "station": "本宮",
-     "kind": "発",
-     "time": "01:37"
-    },
-    {
-     "station": "大金",
-     "kind": "発",
-     "time": "01:45"
-    },
-    {
-     "station": "秋津",
-     "kind": "発",
-     "time": "01:53"
-    },
-    {
-     "station": "東秋津",
-     "kind": "着",
-     "time": "02:01"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
    "id": "2320T",
    "type": "各停",
    "name": "",
@@ -50904,6 +49896,342 @@
     }
    ],
    "direction": "上り"
+  },
+  {
+   "id": "343A",
+   "type": "各停",
+   "name": "ナイトライナー朝日",
+   "direction": "下り",
+   "stops": [
+    {
+     "station": "東秋津",
+     "kind": "発",
+     "time": "03:43"
+    },
+    {
+     "station": "秋津",
+     "kind": "発",
+     "time": "03:51"
+    },
+    {
+     "station": "大金",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "本宮",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "黒板",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "横川",
+     "kind": "発",
+     "time": "04:20"
+    },
+    {
+     "station": "小島",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "思川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "吉浦",
+     "kind": "発",
+     "time": "04:42"
+    },
+    {
+     "station": "江口",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "石井",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "岩本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "小出",
+     "kind": "着",
+     "time": "05:11"
+    },
+    {
+     "station": "新長井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "長井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "枚岡",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "鶴野",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "石津",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "川口",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "古井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "岩島",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "小出",
+     "kind": "発",
+     "time": "05:11"
+    },
+    {
+     "station": "青木",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "今野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "高見台",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "佐川高岡",
+     "kind": "発",
+     "time": "05:40"
+    },
+    {
+     "station": "高木",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "多加橋",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "松木市",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "新津",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "松山",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "朝日",
+     "kind": "着",
+     "time": "06:23"
+    }
+   ]
+  },
+  {
+   "id": "2355A",
+   "type": "各停",
+   "name": "ナイトライナー朝日",
+   "direction": "上り",
+   "stops": [
+    {
+     "station": "朝日",
+     "kind": "発",
+     "time": "23:55"
+    },
+    {
+     "station": "松山",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "新津",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "松木市",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "多加橋",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "高木",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "佐川高岡",
+     "kind": "発",
+     "time": "00:38"
+    },
+    {
+     "station": "高見台",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "今野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "青木",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "小出",
+     "kind": "着",
+     "time": "01:07"
+    },
+    {
+     "station": "岩島",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "古井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "川口",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "石津",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "鶴野",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "枚岡",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "長井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "新長井",
+     "kind": "発",
+     "time": "||"
+    },
+    {
+     "station": "小出",
+     "kind": "発",
+     "time": "01:07"
+    },
+    {
+     "station": "岩本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "石井",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "江口",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "吉浦",
+     "kind": "発",
+     "time": "01:36"
+    },
+    {
+     "station": "思川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "小島",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "横川",
+     "kind": "発",
+     "time": "01:58"
+    },
+    {
+     "station": "黒板",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "本宮",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "大金",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "秋津",
+     "kind": "発",
+     "time": "02:27"
+    },
+    {
+     "station": "東秋津",
+     "kind": "着",
+     "time": "02:35"
+    }
+   ]
   }
  ]
 }

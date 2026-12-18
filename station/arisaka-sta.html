@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>今急公式サイト</title>
+    <title>有坂駅｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -33,46 +33,113 @@
 
 <section class="station-page">
 
-    <div class="station-hero">
-        <div class="station-code-box number-ik">
-          <span class="station-code-line">IK</span>
-          <span class="station-code-number">21</span>
-        </div>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../line/kurosakikoiwa.html">黒崎小岩ライン</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">有坂駅</span>
+    </nav>
+
+    <div class="station-hero station-hero--many-codes">
         <div class="station-code-box number-ic">
           <span class="station-code-line">IC</span>
+          <span class="station-code-number">01</span>
+        </div>
+        <div class="station-code-box number-ck">
+          <span class="station-code-line">CK</span>
+          <span class="station-code-number">02</span>
+        </div>
+        <div class="station-code-box number-mk">
+          <span class="station-code-line">MK</span>
           <span class="station-code-number">01</span>
         </div>
         <div class="station-code-box number-ky">
           <span class="station-code-line">KY</span>
           <span class="station-code-number">07</span>
         </div>
+        <div class="station-code-box number-ik">
+          <span class="station-code-line">IK</span>
+          <span class="station-code-number">21</span>
+        </div>
+        <div class="station-code-box number-at">
+          <span class="station-code-line">AT</span>
+          <span class="station-code-number">21</span>
+        </div>
         <div>
             <div class="station-line-links">
-              <a href="../line/kurosakikoiwa.html" class="station-line-name line-ik">黒崎小岩ライン</a>
-              <a href="../line/chuo.html" class="station-line-name line-ic">中央線</a>
-              <a href="../line/kyotenkoiwa.html" class="station-line-name line-ky">拠点小岩ライン</a>
-　　　　　　 </div>
+              <a href="../line/chuo.html" class="station-line-name line-ic">中央線</a> <a href="../line/chuo-kosoku.html" class="station-line-name line-ck">中央高速線</a> <a href="../line/imamiya-kosoku.html" class="station-line-name line-mk">今宮高速線</a> <a href="../line/kyotenkoiwa.html" class="station-line-name line-default">拠点小岩ライン</a> <a href="../line/kurosakikoiwa.html" class="station-line-name line-ik">黒崎小岩ライン</a> <a href="../line/akakura-toshisen.html" class="station-line-name line-default">赤倉都市線</a>
+            </div>
             <h2>有坂</h2>
             <p class="station-reading">ありさか / Arisaka</p>
 
             <div class="station-stop-types">
-                <span class="train-type local">各停</span>
-                <span class="train-type semi-express">準急</span>
-                <span class="train-type express">急行</span>
-                <span class="train-type airport-rapid">快速急行</span>
-                <span class="train-type special-rapid">特別快速</span>
-                <span class="train-type commuter-rapid">通勤快速</span>
+                <span class="train-type local">各停</span><span class="train-type semi-express">準急</span><span class="train-type express">急行</span><span class="train-type airport-rapid">快速急行</span><span class="train-type commuter-rapid">通勤快速</span><span class="train-type special-rapid">特別快速</span><span class="train-type limited-express">特急</span><span class="train-type liner">ライナー</span><span class="train-type sleeper">寝台特急</span><span class="train-type sleeper">臨時寝台特急</span>
             </div>
         </div>
     </div>
 
     <div class="station-action-buttons">
         <a href="../timetable.html?station=%E6%9C%89%E5%9D%82">時刻表</a>
-        <a href="#">駅構内図</a>
-        <a href="#">バリアフリー情報</a>
     </div>
 
-    <section class="station-info-block">
+    <section class="station-neighbor-nav station-neighbor-nav--compact">
+        <h3>隣の駅</h3>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/chuo.html">中央線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-none" aria-label="終点">—</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><span>狭山</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/chuo-kosoku.html">中央高速線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/daiichikyoten-sta.html">第一拠点</a><span class="neighbor-kana">だいいちきょてん</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><span>新高山</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/imamiya-kosoku.html">今宮高速線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-none" aria-label="終点">—</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><a href="../station/matsukawabashi-sta.html">松川橋</a><span class="neighbor-kana">まつかわばし</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/kyotenkoiwa.html">拠点小岩ライン</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/sunakai-sta.html">砂界</a><span class="neighbor-kana">すなかい</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><a href="../station/yamanaka-sta.html">山中</a><span class="neighbor-kana">やまなか</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/isoden-girin-kyotenkoiwa.html">磯電線・技輪ドーム線・拠点小岩ライン</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/yamanaka-sta.html">山中</a><span class="neighbor-kana">やまなか</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><a href="../station/sunakai-sta.html">砂界</a><span class="neighbor-kana">すなかい</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/kurosakikoiwa.html">黒崎小岩ライン</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-none" aria-label="終点">—</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><a href="../station/higashikobayashi-sta.html">東小林</a><span class="neighbor-kana">ひがしこばやし</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/akakura-toshisen.html">赤倉都市線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/sunakai-sta.html">砂界</a><span class="neighbor-kana">すなかい</span></span>
+                <span class="neighbor-current">有坂</span>
+                <span class="neighbor-next"><span class="neighbor-none" aria-label="終点">—</span></span>
+            </div>
+        </div>
+    </section>
+
+<section class="station-info-block">
         <h3>のりば案内</h3>
 
 <div class="platform-floor">
@@ -112,11 +179,11 @@
     <table class="platform-table">
         <tr>
             <th>1番線</th>
-            <td>中央線　南大野・高山方面</td>
+            <td>中倉線　南大野・高山方面</td>
         </tr>
         <tr>
             <th>2番線</th>
-            <td>中央線　南大野・高山方面</td>
+            <td>中倉線　南大野・高山方面</td>
         </tr>
         <tr>
             <th>3番線</th>
@@ -151,17 +218,16 @@
         </tr>
         <tr>
             <th>9番線</th>
-            <td>黒崎小岩ライン(緩行線)　松川橋・本小岩方面</td>
+            <td>黒崎小岩ライン（緩行線）　松川橋・本小岩方面</td>
         </tr>
         <tr>
             <th>10番線</th>
-            <td>黒崎小岩ライン(急行線)　松川橋・本小岩方面</td>
+            <td>黒崎小岩ライン（急行線）　松川橋・本小岩方面</td>
         </tr>
     </table>
 </div>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>駅設備</h3>
 
 <table class="facility-check-table">
@@ -201,8 +267,7 @@
     </tr>
 </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>周辺情報</h3>
 <table class="nearby-table">
     <thead>
@@ -234,10 +299,14 @@
             <td>売谷口</td>
             <td>駅直結</td>
         </tr>
+        <tr>
+            <td>Celeste Lounge</td>
+            <td>中央口</td>
+            <td>駅構内</td>
+        </tr>
     </tbody>
 </table>
     </section>
-
 </section>
 
 <footer class="site-footer">
@@ -251,23 +320,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="../timetable.html?station=%E6%9C%89%E5%9D%82">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -283,7 +342,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -291,3 +349,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>今急公式サイト</title>
+    <title>桜台駅｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -33,30 +33,45 @@
 
 <section class="station-page">
 
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../line/yokokurakuko.html">横倉スカイアクセス線</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">桜台駅</span>
+    </nav>
+
     <div class="station-hero">
         <div class="station-code-box number-is">
           <span class="station-code-line">IS</span>
           <span class="station-code-number">07</span>
         </div>
         <div>
-            <a href="../line/yokokurakuko.html" class="station-line-name">横倉空港線</a>
+            <div class="station-line-links">
+              <a href="../line/yokokurakuko.html" class="station-line-name line-is">横倉スカイアクセス線</a>
+            </div>
             <h2>桜台</h2>
             <p class="station-reading">さくらだい / Sakuradai</p>
 
             <div class="station-stop-types">
-                <span class="train-type local">各停</span>
-                <span class="train-type airport-rapid">空港快速</span>
+                <span class="train-type local">各停</span><span class="train-type airport-rapid">空港快速✈</span>
             </div>
         </div>
     </div>
 
     <div class="station-action-buttons">
         <a href="../timetable.html?station=%E6%A1%9C%E5%8F%B0">時刻表</a>
-        <a href="#">駅構内図</a>
-        <a href="#">バリアフリー情報</a>
     </div>
 
-    <section class="station-info-block">
+    <section class="station-neighbor-nav">
+        <h3>隣の駅</h3>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/yokokurakuko.html">横倉スカイアクセス線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/minamimizube-sta.html">南水戸</a><span class="neighbor-kana">みなみみずべ</span></span>
+                <span class="neighbor-current">桜台</span>
+                <span class="neighbor-next"><a href="../station/shinsakuradai-sta.html">新桜台</a><span class="neighbor-kana">しんさくらだい</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+    </section>
+
+<section class="station-info-block">
         <h3>のりば案内</h3>
 
         <table>
@@ -78,8 +93,7 @@
             </tr>
         </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>駅設備</h3>
 
 <table class="facility-check-table">
@@ -119,8 +133,7 @@
     </tr>
 </table>
     </section>
-
- <section class="station-info-block">
+<section class="station-info-block">
         <h3>周辺情報</h3>
 <table class="nearby-table">
     <thead>
@@ -142,7 +155,12 @@
             <td>南口</td>
             <td>徒歩4分</td>
         </tr>
-        </tbody>
+        <tr>
+            <td>バス停（仮）</td>
+            <td>北口</td>
+            <td>徒歩1分</td>
+        </tr>
+    </tbody>
 </table>
     </section>
 </section>
@@ -158,23 +176,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="../timetable.html?station=%E6%A1%9C%E5%8F%B0">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -190,7 +198,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -198,3 +205,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>今急公式サイト</title>
+    <title>東小林駅｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -33,30 +33,45 @@
 
 <section class="station-page">
 
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../line/kurosakikoiwa.html">黒崎小岩ライン</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">東小林駅</span>
+    </nav>
+
     <div class="station-hero">
         <div class="station-code-box number-ik">
           <span class="station-code-line">IK</span>
           <span class="station-code-number">22</span>
         </div>
         <div>
-            <a href="../line/yokokurakuko.html" class="station-line-name">黒崎小岩ライン</a>
+            <div class="station-line-links">
+              <a href="../line/kurosakikoiwa.html" class="station-line-name line-ik">黒崎小岩ライン</a>
+            </div>
             <h2>東小林</h2>
             <p class="station-reading">ひがしこばやし / Higashi-kobayashi</p>
 
             <div class="station-stop-types">
-                <span class="train-type local">各停</span>
-                <span class="train-type semi-express">準急</span>
+                <span class="train-type local">各停</span><span class="train-type semi-express">準急</span>
             </div>
         </div>
     </div>
 
     <div class="station-action-buttons">
         <a href="../timetable.html?station=%E6%9D%B1%E5%B0%8F%E6%9E%97">時刻表</a>
-        <a href="#">駅構内図</a>
-        <a href="#">バリアフリー情報</a>
     </div>
 
-    <section class="station-info-block">
+    <section class="station-neighbor-nav">
+        <h3>隣の駅</h3>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/kurosakikoiwa.html">黒崎小岩ライン</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/arisaka-sta.html">有坂</a><span class="neighbor-kana">ありさか</span></span>
+                <span class="neighbor-current">東小林</span>
+                <span class="neighbor-next"><a href="../station/shinkobayashi-sta.html">新小林</a><span class="neighbor-kana">しんこばやし</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+    </section>
+
+<section class="station-info-block">
         <h3>のりば案内</h3>
 
         <table>
@@ -70,8 +85,7 @@
             </tr>
         </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>駅設備</h3>
 
 <table class="facility-check-table">
@@ -81,7 +95,7 @@
     </tr>
     <tr>
         <td><span class="available">改札内</span></td>
-        <td><span class="unavailable">改札内</span></td>
+        <td><span class="available">改札内</span></td>
     </tr>
 
     <tr>
@@ -111,7 +125,38 @@
     </tr>
 </table>
     </section>
+<section class="station-info-block generated-block">
+        <h3>周辺情報</h3>
+<table class="nearby-table">
+    <thead>
+        <tr>
+            <th>施設・方面</th>
+            <th>出口</th>
+            <th>所要時間目安</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>東小林公園（仮）</td>
+            <td>駅前口</td>
+            <td>徒歩3分</td>
+        </tr>
+        <tr>
+            <td>東小林公民館（仮）</td>
+            <td>駅前口</td>
+            <td>徒歩5分</td>
+        </tr>
+        <tr>
+            <td>バス停（仮）</td>
+            <td>駅前口</td>
+            <td>徒歩1分</td>
+        </tr>
+    </tbody>
+</table>
+    </section>
 </section>
+
 <footer class="site-footer">
 
     <div class="footer-inner">
@@ -123,23 +168,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="../timetable.html?station=%E6%9D%B1%E5%B0%8F%E6%9E%97">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -155,7 +190,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -163,3 +197,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

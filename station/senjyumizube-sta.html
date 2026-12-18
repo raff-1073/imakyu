@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>今急公式サイト</title>
+    <title>千住水戸駅｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -30,9 +30,12 @@
 </nav>
 
 </header>
-<main>
 
 <section class="station-page">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../line/yokokurakuko.html">横倉スカイアクセス線</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">千住水戸駅</span>
+    </nav>
 
     <div class="station-hero">
         <div class="station-code-box number-is">
@@ -40,7 +43,9 @@
           <span class="station-code-number">05</span>
         </div>
         <div>
-            <a href="../line/yokokurakuko.html" class="station-line-name">横倉空港線</a>
+            <div class="station-line-links">
+              <a href="../line/yokokurakuko.html" class="station-line-name line-is">横倉スカイアクセス線</a>
+            </div>
             <h2>千住水戸</h2>
             <p class="station-reading">せんじゅうみずべ / Senjyu-mizube</p>
 
@@ -52,11 +57,21 @@
 
     <div class="station-action-buttons">
         <a href="../timetable.html?station=%E5%8D%83%E4%BD%8F%E6%B0%B4%E6%88%B8">時刻表</a>
-        <a href="#">駅構内図</a>
-        <a href="#">バリアフリー情報</a>
     </div>
 
-    <section class="station-info-block">
+    <section class="station-neighbor-nav">
+        <h3>隣の駅</h3>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/yokokurakuko.html">横倉スカイアクセス線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/sakawa-sta.html">酒川</a><span class="neighbor-kana">さかわ</span></span>
+                <span class="neighbor-current">千住水戸</span>
+                <span class="neighbor-next"><a href="../station/minamimizube-sta.html">南水戸</a><span class="neighbor-kana">みなみみずべ</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+    </section>
+
+<section class="station-info-block">
         <h3>のりば案内</h3>
 
         <table>
@@ -70,8 +85,7 @@
             </tr>
         </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>駅設備</h3>
 
 <table class="facility-check-table">
@@ -111,8 +125,7 @@
     </tr>
 </table>
     </section>
-
- <section class="station-info-block">
+<section class="station-info-block">
         <h3>周辺情報</h3>
 <table class="nearby-table">
     <thead>
@@ -129,11 +142,19 @@
             <td>南口</td>
             <td>徒歩2分　新田川沿い</td>
         </tr>
-        </tbody>
+        <tr>
+            <td>千住水戸公園（仮）</td>
+            <td>南口</td>
+            <td>徒歩4分</td>
+        </tr>
+        <tr>
+            <td>バス停（仮）</td>
+            <td>南口</td>
+            <td>徒歩1分</td>
+        </tr>
+    </tbody>
 </table>
 </section>
-</main>
-
 </section>
 
 <footer class="site-footer">
@@ -147,23 +168,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="../timetable.html?station=%E5%8D%83%E4%BD%8F%E6%B0%B4%E6%88%B8">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -179,7 +190,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -187,3 +197,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

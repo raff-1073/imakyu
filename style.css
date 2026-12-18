@@ -2423,3 +2423,303 @@ html, body{ overflow-x:hidden; overflow-x:clip; }
     .celeste-cta{ padding:26px 18px; margin-top:40px; }
     .celeste-cta h2{ font-size:24px; }
 }
+
+/* 2026-12-17 画像適正化・ピクトグラム */
+img{ max-width:100%; height:auto; }
+main img{ max-width:min(720px,100%); }
+.press-wrap figure img, figure img{ max-width:min(640px,100%); height:auto; }
+.pictogram{ display:inline-block; width:1.2em; height:1.2em; vertical-align:-0.2em; margin-right:0.35em; }
+.pictogram svg{ width:100%; height:100%; display:block; }
+
+/* === 路線・駅ページ自動生成 2026-12-17 === */
+.train-type.rapid{ background:#f97316; }
+.train-type.limited-express{ background:#dc2626; }
+.train-type.liner{ background:#38bdf8; }
+.train-type.sleeper{ background:#3730a3; }
+.line-header.route-default > span{
+    display:flex; align-items:center; justify-content:center;
+    width:70px; height:70px; background:#004A99; color:white;
+    border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0;
+}
+.line-header.route-ck > span,.line-header.route-mk > span,
+.line-header.route-iy > span,.line-header.route-ao > span{
+    display:flex; align-items:center; justify-content:center;
+    width:70px; height:70px; background:#004A99; color:white;
+    border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0;
+}
+.number-ck,.number-mk,.number-iy,.number-ao{ border-color:#004A99; color:#004A99; }
+.station-code-box.number-ms{ background:#00e007; }
+.station-code-box.number-io{ background:#ff00dd; }
+.line-note{ color:#666; font-size:14px; margin:0 0 16px; }
+.table-scroll{ overflow-x:auto; }
+.line-station-list table{ min-width:640px; }
+.branch-divider td{ background:#eef4fb; font-weight:bold; color:#004A99; }
+.station-hero{ flex-wrap:wrap; }
+.station-line-links{ display:flex; flex-wrap:wrap; gap:6px 14px; }
+@media (max-width: 768px){
+    .line-summary{ grid-template-columns:1fr; }
+    .station-hero{ padding:24px; }
+    .station-action-buttons{ grid-template-columns:1fr; }
+}
+
+/* === パンくず・隣の駅ナビ 2026-12-17 === */
+.breadcrumb{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px;
+    font-size:14px; color:#666; margin:0 0 16px;
+}
+.breadcrumb a{ color:#004A99; text-decoration:none; }
+.breadcrumb a:hover{ text-decoration:underline; }
+.breadcrumb-sep{ color:#999; }
+.station-neighbor-nav{
+    background:white; padding:30px; border-radius:12px;
+    margin-bottom:24px; box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+.station-neighbor-nav h3{ margin-top:0; }
+.neighbor-row{
+    display:grid; grid-template-columns:180px 1fr; align-items:center;
+    gap:8px 20px; padding:12px 0; border-top:1px solid #e5e9f0;
+}
+.neighbor-row:first-of-type{ border-top:none; }
+.neighbor-line{
+    color:#004A99; font-weight:bold; text-decoration:none; font-size:15px;
+    overflow-wrap:anywhere;
+}
+.neighbor-line:hover{ text-decoration:underline; }
+.neighbor-stations{
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+    gap:8px; min-width:0;
+}
+.neighbor-prev{ text-align:left; min-width:0; overflow-wrap:anywhere; }
+.neighbor-next{ text-align:right; min-width:0; overflow-wrap:anywhere; }
+.neighbor-current{
+    font-weight:bold; font-size:18px; text-align:center;
+    background:#eef4fb; color:#004A99; border-radius:8px; padding:6px 14px;
+    overflow-wrap:anywhere;
+}
+.neighbor-prev a,.neighbor-next a{ color:#333; text-decoration:none; }
+.neighbor-prev a:hover,.neighbor-next a:hover{
+    color:#004A99; text-decoration:underline;
+}
+.neighbor-arrow{ color:#004A99; font-weight:bold; margin:0 4px; }
+.neighbor-kana{ display:block; font-size:12px; color:#888; }
+.neighbor-next .neighbor-kana{ text-align:right; }
+.neighbor-none{ color:#bbb; }
+@media (max-width: 768px){
+    .breadcrumb{ font-size:13px; }
+    .station-neighbor-nav{ padding:20px; }
+    .neighbor-row{ grid-template-columns:1fr; gap:6px; }
+    .neighbor-current{ font-size:16px; padding:5px 10px; }
+    .neighbor-prev,.neighbor-next{ font-size:14px; }
+}
+
+/* === 路線ページ駅一覧3列化 2026-12-17 === */
+.line-station-list table{ min-width:0; table-layout:fixed; }
+.line-station-list th.col-station-number,
+.line-station-list td.col-station-number{ width:120px; }
+.line-station-list th.col-station-name,
+.line-station-list td.col-station-name{ width:34%; }
+.line-station-list td{ overflow-wrap:anywhere; }
+.line-station-list td.col-transfer{ line-height:1.7; }
+@media (max-width: 768px){
+    .line-station-list{ padding:20px; }
+    .line-station-list th{ padding:10px 8px; }
+    .line-station-list td{ padding:10px 8px; }
+    .line-station-list th.col-station-number,
+    .line-station-list td.col-station-number{ width:88px; }
+    .line-station-list th.col-station-name,
+    .line-station-list td.col-station-name{ width:38%; }
+}
+
+/* === 隣の駅ナビ コンパクト 2026-12-17 === */
+.station-neighbor-nav--compact{ padding:20px 24px; }
+.station-neighbor-nav--compact h3{ font-size:20px; margin-bottom:8px; }
+.station-neighbor-nav--compact .neighbor-row{
+    grid-template-columns:150px 1fr; gap:4px 16px; padding:6px 0;
+}
+.station-neighbor-nav--compact .neighbor-line{ font-size:13px; }
+.station-neighbor-nav--compact .neighbor-prev,
+.station-neighbor-nav--compact .neighbor-next{ font-size:14px; }
+.station-neighbor-nav--compact .neighbor-current{
+    font-size:14px; padding:3px 10px;
+}
+.station-neighbor-nav--compact .neighbor-kana{
+    display:inline; font-size:11px; margin-left:6px;
+}
+@media (max-width: 768px){
+    .station-neighbor-nav--compact{ padding:16px; }
+    .station-neighbor-nav--compact .neighbor-row{
+        grid-template-columns:1fr; gap:2px; padding:5px 0;
+    }
+    .station-neighbor-nav--compact .neighbor-prev,
+    .station-neighbor-nav--compact .neighbor-next{ font-size:13px; }
+    .station-neighbor-nav--compact .neighbor-current{
+        font-size:13px; padding:2px 8px;
+    }
+}
+
+/* === 駅ナンバリング新規コード色（仮置き） 2026-12-17 === */
+.number-at{ border-color:#e60012; color:#e60012; }
+.route-at span{ background:#e60012; }
+.line-header.route-at > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#e60012; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-at{ background:#e60012; }
+.number-yn{ border-color:#00a0a0; color:#00a0a0; }
+.route-yn span{ background:#00a0a0; }
+.line-header.route-yn > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#00a0a0; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-yn{ background:#00a0a0; }
+.number-mz{ border-color:#00a9ce; color:#00a9ce; }
+.route-mz span{ background:#00a9ce; }
+.line-header.route-mz > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#00a9ce; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-mz{ background:#00a9ce; }
+.number-aw{ border-color:#e87722; color:#e87722; }
+.route-aw span{ background:#e87722; }
+.line-header.route-aw > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#e87722; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-aw{ background:#e87722; }
+.number-ki{ border-color:#6a4c93; color:#6a4c93; }
+.route-ki span{ background:#6a4c93; }
+.line-header.route-ki > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#6a4c93; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ki{ background:#6a4c93; }
+.number-ws{ border-color:#c2185b; color:#c2185b; }
+.route-ws span{ background:#c2185b; }
+.line-header.route-ws > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#c2185b; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ws{ background:#c2185b; }
+.number-hh{ border-color:#1565c0; color:#1565c0; }
+.route-hh span{ background:#1565c0; }
+.line-header.route-hh > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#1565c0; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-hh{ background:#1565c0; }
+.number-fs{ border-color:#2e7d32; color:#2e7d32; }
+.route-fs span{ background:#2e7d32; }
+.line-header.route-fs > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#2e7d32; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-fs{ background:#2e7d32; }
+.number-hm{ border-color:#00838f; color:#00838f; }
+.route-hm span{ background:#00838f; }
+.line-header.route-hm > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#00838f; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-hm{ background:#00838f; }
+.number-mh{ border-color:#558b2f; color:#558b2f; }
+.route-mh span{ background:#558b2f; }
+.line-header.route-mh > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#558b2f; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-mh{ background:#558b2f; }
+.number-ah{ border-color:#ad1457; color:#ad1457; }
+.route-ah span{ background:#ad1457; }
+.line-header.route-ah > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#ad1457; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ah{ background:#ad1457; }
+.number-ak{ border-color:#0277bd; color:#0277bd; }
+.route-ak span{ background:#0277bd; }
+.line-header.route-ak > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#0277bd; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ak{ background:#0277bd; }
+.number-sy{ border-color:#4527a0; color:#4527a0; }
+.route-sy span{ background:#4527a0; }
+.line-header.route-sy > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#4527a0; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-sy{ background:#4527a0; }
+.number-kw{ border-color:#00897b; color:#00897b; }
+.route-kw span{ background:#00897b; }
+.line-header.route-kw > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#00897b; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-kw{ background:#00897b; }
+.number-ks{ border-color:#7cb342; color:#7cb342; }
+.route-ks span{ background:#7cb342; }
+.line-header.route-ks > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#7cb342; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ks{ background:#7cb342; }
+.number-kh{ border-color:#283593; color:#283593; }
+.route-kh span{ background:#283593; }
+.line-header.route-kh > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#283593; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-kh{ background:#283593; }
+.number-tl{ border-color:#ef6c00; color:#ef6c00; }
+.route-tl span{ background:#ef6c00; }
+.line-header.route-tl > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#ef6c00; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-tl{ background:#ef6c00; }
+.number-fl{ border-color:#039be5; color:#039be5; }
+.route-fl span{ background:#039be5; }
+.line-header.route-fl > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#039be5; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-fl{ background:#039be5; }
+.number-kt{ border-color:#d84315; color:#d84315; }
+.route-kt span{ background:#d84315; }
+.line-header.route-kt > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#d84315; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-kt{ background:#d84315; }
+.number-wk{ border-color:#b71c1c; color:#b71c1c; }
+.route-wk span{ background:#b71c1c; }
+.line-header.route-wk > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#b71c1c; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-wk{ background:#b71c1c; }
+.number-kk{ border-color:#004d40; color:#004d40; }
+.route-kk span{ background:#004d40; }
+.line-header.route-kk > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#004d40; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-kk{ background:#004d40; }
+
+.station-hero--many-codes{ gap:14px; }
+.station-hero--many-codes .station-code-box{ width:64px; height:64px; }
+.station-hero--many-codes .station-code-line{ font-size:19px; }
+.station-hero--many-codes .station-code-number{ font-size:24px; margin-top:3px; }
+@media (max-width: 768px){
+    .station-hero--many-codes .station-code-box{ width:56px; height:56px; }
+    .station-hero--many-codes .station-code-line{ font-size:16px; }
+    .station-hero--many-codes .station-code-number{ font-size:20px; }
+}
+
+/* === 駅ナンバリング追加コード色 2026-12-17 === */
+.number-im{ border-color:#004A99; color:#004A99; }
+.route-im span{ background:#004A99; }
+.line-header.route-im > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#004A99; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-im{ background:#004A99; }
+.number-ky{ border-color:#8e00d4; color:#8e00d4; }
+.route-ky span{ background:#8e00d4; }
+.line-header.route-ky > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#8e00d4; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ky{ background:#8e00d4; }
+.number-mm{ border-color:#6d4c41; color:#6d4c41; }
+.route-mm span{ background:#6d4c41; }
+.line-header.route-mm > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#6d4c41; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-mm{ background:#6d4c41; }
+.number-ss{ border-color:#00838f; color:#00838f; }
+.route-ss span{ background:#00838f; }
+.line-header.route-ss > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#00838f; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ss{ background:#00838f; }
+.number-ok{ border-color:#33691e; color:#33691e; }
+.route-ok span{ background:#33691e; }
+.line-header.route-ok > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#33691e; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-ok{ background:#33691e; }
+.number-yk{ border-color:#1565c0; color:#1565c0; }
+.route-yk span{ background:#1565c0; }
+.line-header.route-yk > span{ display:flex; align-items:center; justify-content:center; width:70px; height:70px; background:#1565c0; color:white; border-radius:8px; font-size:26px; font-weight:bold; flex-shrink:0; }
+.station-code-box.number-yk{ background:#1565c0; }
+
+/* === デザインルール v88（design.md）2026-12-18 === */
+:root{
+    --color-primary:#004A99;
+    --color-primary-2:#0066CC;
+    --color-ink:#07111F;
+    --color-ink-2:#10243E;
+    --color-gold:#C9A24D;
+    --color-gold-text:#8A6D1F;
+    --color-bg:#F5F5F5;
+    --color-surface:#FFFFFF;
+    --color-text:#222222;
+    --color-text-muted:#555555;
+    --color-text-faint:#666666;
+    --color-border:#DDDDDD;
+    --color-cream:#F7F1E5;
+}
+body{ color:var(--color-text); line-height:1.7; }
+img{ max-width:100%; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:3px solid var(--color-primary-2); outline-offset:2px;
+}
+.pictogram{ display:inline-block; width:1.2em; height:1.2em; vertical-align:-0.2em; margin-right:0.35em; flex-shrink:0; }
+.pictogram svg{ width:100%; height:100%; display:block; }
+/* ナンバリングボックスは白文字が原則（.number-xxの文字色指定に負けないよう詳細度を上げる） */
+.station-code-box[class*="number-"]{ color:#FFFFFF; }
+/* 明るい路線カラーのバッジは濃紺文字（白文字だと4.5:1未満。design.md §5） */
+.line-header.route-is > span, .line-header.route-io > span,
+.line-header.route-ms > span, .line-header.route-yn > span,
+.line-header.route-mz > span, .line-header.route-aw > span,
+.line-header.route-mh > span, .line-header.route-ks > span,
+.line-header.route-tl > span, .line-header.route-fl > span{
+    color:var(--color-ink);
+}
+.station-code-box.number-is, .station-code-box.number-io,
+.station-code-box.number-ms, .station-code-box.number-ic,
+.station-code-box.number-yn, .station-code-box.number-mz,
+.station-code-box.number-aw, .station-code-box.number-mh,
+.station-code-box.number-ks, .station-code-box.number-tl,
+.station-code-box.number-fl{
+    color:var(--color-ink);
+}
+.station-line-name{ color:var(--color-text-faint); }
+.seat.reserved, .select-train-button.disabled{ color:#E8E8E8; }
+.room.reserved{ color:#E8E8E8; }

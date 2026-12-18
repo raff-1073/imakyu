@@ -4150,3 +4150,52 @@ img{
    横はみ出しは clip で完全に抑える（stickyヘッダーは hidden だと効かなくなるため clip を使用） */
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 html, body{ overflow-x:hidden; overflow-x:clip; }
+
+/* === デザインルール v88（design.md）2026-12-18 === */
+:root{
+    --color-primary:#004A99;
+    --color-primary-2:#0066CC;
+    --color-ink:#07111F;
+    --color-ink-2:#10243E;
+    --color-gold:#C9A24D;
+    --color-gold-text:#8A6D1F;
+    --color-bg:#F5F5F5;
+    --color-surface:#FFFFFF;
+    --color-text:#222222;
+    --color-text-muted:#555555;
+    --color-text-faint:#666666;
+    --color-border:#DDDDDD;
+    --color-cream:#F7F1E5;
+}
+body{ color:var(--color-text); line-height:1.7; }
+img{ max-width:100%; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:3px solid var(--color-primary-2); outline-offset:2px;
+}
+.pictogram{ display:inline-block; width:1.2em; height:1.2em; vertical-align:-0.2em; margin-right:0.35em; flex-shrink:0; }
+.pictogram svg{ width:100%; height:100%; display:block; }
+/* ナンバリングボックスは白文字が原則（.number-xxの文字色指定に負けないよう詳細度を上げる） */
+.station-code-box[class*="number-"]{ color:#FFFFFF; }
+/* 明るい路線カラーのバッジは濃紺文字（白文字だと4.5:1未満。design.md §5） */
+.line-header.route-is > span, .line-header.route-io > span,
+.line-header.route-ms > span, .line-header.route-yn > span,
+.line-header.route-mz > span, .line-header.route-aw > span,
+.line-header.route-mh > span, .line-header.route-ks > span,
+.line-header.route-tl > span, .line-header.route-fl > span{
+    color:var(--color-ink);
+}
+.station-code-box.number-is, .station-code-box.number-io,
+.station-code-box.number-ms, .station-code-box.number-ic,
+.station-code-box.number-yn, .station-code-box.number-mz,
+.station-code-box.number-aw, .station-code-box.number-mh,
+.station-code-box.number-ks, .station-code-box.number-tl,
+.station-code-box.number-fl{
+    color:var(--color-ink);
+}
+.station-line-name{ color:var(--color-text-faint); }
+.seat.reserved, .select-train-button.disabled{ color:#E8E8E8; }
+.room.reserved{ color:#E8E8E8; }
+
+/* 乗換アイコン（橙地）は濃紺文字、停車タグは一段濃く（design.md §5） */
+.transfer-icon{ color:var(--color-ink); }
+.rc-stop-tag{ color:#4A5A6D; }

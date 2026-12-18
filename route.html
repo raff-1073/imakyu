@@ -41,43 +41,21 @@
     </div>
 
     <div class="station-search">
-        <input type="text" placeholder="駅名を入力してください">
-        <button type="button">検索</button>
+        <input type="text" id="station-search-input" placeholder="駅名を入力してください">
+        <button type="button" id="station-search-button">検索</button>
     </div>
 
     <div class="route-search">
         <h3>路線から探す</h3>
 
         <div class="route-buttons">
-            <a href="line/kurosakikoiwa.html" class="route-button route-ik">
-                <span>IK</span>
-                黒崎小岩ライン
-            </a>
-
-            <a href="line/yokokurakuko.html" class="route-button route-is">
-                <span>IS</span>
-                横倉空港線
-            </a>
-
-            <a href="#" class="route-button route-im">
-                <span>IM</span>
-                今宮線
-            </a>
-
-            <a href="line/chuo.html" class="route-button route-ic">
-                <span>IC</span>
-                中央近郊線
-            </a>
-
-            <a href="line/ono.html" class="route-button route-io">
-                <span>IO</span>
-                大野線
-            </a>
-
-            <a href="line/matsushiro.html" class="route-button route-ms">
-                <span>MS</span>
-                松代線
-            </a>
+            <a href="line/chuo-kosoku.html" class="route-button route-ck"><span>CK</span>中央高速線</a>
+            <a href="line/imamiya-kosoku.html" class="route-button route-mk"><span>MK</span>今宮高速線</a>
+            <a href="line/kawazu-kyoten-kosoku.html" class="route-button route-default">河津高速線・拠点高速線</a>
+            <a href="line/kurosakikoiwa.html" class="route-button route-ik"><span>IK</span>黒崎小岩ライン</a>
+            <a href="line/yokokurakuko.html" class="route-button route-is"><span>IS</span>横倉スカイアクセス線</a>
+            <a href="line/yokokura-kuko-yokokura.html" class="route-button route-yk"><span>YK</span>横倉空港線</a>
+            <a href="line/akakura-toshisen.html" class="route-button route-at"><span>AT</span>赤倉都市線</a>
         </div>
     </div>
 
@@ -95,54 +73,65 @@
 
             <tbody>
                 <tr>
-                    <td>
-                     <div class="station-number-list">
-                       <span class="station-number number-ik">IK-21</span>
-                       <span class="station-number number-ic">IC-01</span>
-                       <span class="station-number number-ky">KY-07</span>
-                     </div>
-                    </td>
+                    <td><div class="station-number-list"><span class="station-number number-ws">WS-01</span> <span class="station-number number-kk">KK-04</span> <span class="station-number number-ak">AK-01</span> <span class="station-number number-at">AT-01</span></div></td>
+                    <td><a href="station/shinakakura-sta.html">新赤倉</a></td>
+                    <td>和阪線・河津高速線・拠点高速線・浜田本線・赤倉港線・赤倉都市線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ck">CK-01</span> <span class="station-number number-kw">KW-01</span> <span class="station-number number-kh">KH-01</span> <span class="station-number number-yk">YK-15</span> <span class="station-number number-kk">KK-06</span> <span class="station-number number-ky">KY-04</span> <span class="station-number number-ah">AH-13</span> <span class="station-number number-tl">TL-01</span> <span class="station-number number-at">AT-11</span></div></td>
+                    <td><a href="station/daiichikyoten-sta.html">第一拠点</a></td>
+                    <td>中央高速線・小岩線・小阪線・拠点本線・横倉空港線・河津高速線・拠点高速線・拠点小岩ライン・赤倉本線・都心環状線・赤倉都市線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ic">IC-01</span> <span class="station-number number-ck">CK-02</span> <span class="station-number number-mk">MK-01</span> <span class="station-number number-ky">KY-07</span> <span class="station-number number-ik">IK-21</span> <span class="station-number number-at">AT-21</span></div></td>
                     <td><a href="station/arisaka-sta.html">有坂</a></td>
-                    <td>黒崎小岩ライン・中央線・拠点小岩ライン・高速線</td>
+                    <td>中央線・中央高速線・今宮高速線・拠点小岩ライン・黒崎小岩ライン・赤倉都市線</td>
                 </tr>
-
                 <tr>
-                    <td>
-                     <div class="station-number-list">
-                       <span class="station-number number-ik">IK-35</span>
-                       <span class="station-number number-is">IS-01</span>
-                       <span class="station-number number-ky">KY-09</span>
-                     </div>
-                    </td>
+                    <td><div class="station-number-list"><span class="station-number number-mk">MK-02</span> <span class="station-number number-ky">KY-09</span> <span class="station-number number-ik">IK-35</span></div></td>
                     <td><a href="station/matsukawabashi-sta.html">松川橋</a></td>
-                    <td>黒崎小岩ライン・横倉空港線・拠点小岩ライン・高速線</td>
+                    <td>今宮高速線・横倉スカイアクセス線・拠点小岩ライン・黒崎小岩ライン</td>
                 </tr>
-
                 <tr>
-                    <td>
-                     <div class="station-number-list">
-                       <span class="station-number number-ik">IK-47</span>
-                       <span class="station-number number-io">IO-01</span>
-                       <span class="station-number number-ky">KY-12</span>
-                     </div>
-                    </td>
-                    <td><a href="#">本小岩</a></td>
-                    <td>黒崎小岩ライン・大野線・拠点小岩ライン・高速線</td>
+                    <td><div class="station-number-list"><span class="station-number number-yk">YK-01</span> <span class="station-number number-wk">WK-03</span> <span class="station-number number-is">IS-17</span></div></td>
+                    <td><a href="station/yokokurakuko-sta.html">横倉空港</a></td>
+                    <td>横倉スカイアクセス線・横倉空港線・河津高速線・拠点高速線</td>
                 </tr>
-
                 <tr>
-                    <td>
-                     <div class="station-number-list">
-                       <span class="station-number number-ik">IK-78</span>
-                       <span class="station-number number-im">IM-01</span>
-                       <span class="station-number number-ia">IA-01</span>
-                     </div>
-                    </td>
-                    <td><a href="#">東秋津</a></td>
-                    <td>黒崎小岩ライン・今宮線・朝日線・高速線</td>
+                    <td><div class="station-number-list"><span class="station-number number-ky">KY-12</span> <span class="station-number number-ik">IK-47</span></div></td>
+                    <td><a href="station/honkoiwa-sta.html">本小岩</a></td>
+                    <td>拠点小岩ライン・黒崎小岩ライン</td>
                 </tr>
-
-               
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-mk">MK-03</span> <span class="station-number number-wk">WK-07</span> <span class="station-number number-ik">IK-79</span> <span class="station-number number-im">IM-01</span></div></td>
+                    <td><a href="station/higashiakitsu-sta.html">東秋津</a></td>
+                    <td>今宮高速線・朝日線・小出線・河津高速線・拠点高速線・黒崎小岩ライン・今宮線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-mm">MM-01</span> <span class="station-number number-mk">MK-04</span> <span class="station-number number-im">IM-13</span></div></td>
+                    <td><a href="station/imamiya-sta.html">今宮</a></td>
+                    <td>今宮本線・今宮高速線・今宮線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ic">IC-67</span> <span class="station-number number-ic">NK-01</span> <span class="station-number number-ck">CK-07</span> <span class="station-number number-iy">IY-01</span> <span class="station-number number-yn">YN-01</span></div></td>
+                    <td><a href="station/yoshino-sta.html">吉野</a></td>
+                    <td>中央線・中倉線・中央高速線・吉田線・吉野線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ck">CK-09</span> <span class="station-number number-ki">KI-01</span> <span class="station-number number-iy">IY-12</span></div></td>
+                    <td><a href="station/taharashi-sta.html">田原市</a></td>
+                    <td>中央高速線・北倉線・吉田線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ck">CK-10</span> <span class="station-number number-iy">IY-20</span></div></td>
+                    <td><a href="station/mizutani-sta.html">水谷</a></td>
+                    <td>中央高速線・吉田線</td>
+                </tr>
+                <tr>
+                    <td><div class="station-number-list"><span class="station-number number-ic">NK-35</span> <span class="station-number number-mm">MM-46</span> <span class="station-number number-aw">AW-01</span></div></td>
+                    <td><a href="station/shinatagawa-sta.html">新熱川</a></td>
+                    <td>中倉線・今宮本線・秋川本線</td>
+                </tr>
             </tbody>
         </table>
     </div>
@@ -158,24 +147,15 @@
         </div>
 
         <div class="footer-links">
-            <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
 
             <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="timetable.html">時刻表</a>
+                <a href="route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -200,3 +180,18 @@ window.addEventListener("scroll", function () {
 });
 </script>
 </main>
+<script>
+(function(){
+  var MAP = {"有坂": "station/arisaka-sta.html", "築佐": "station/chikusa-sta.html", "東小林": "station/higashikobayashi-sta.html", "五ヶ岡": "station/itsugaoka-sta.html", "松川橋": "station/matsukawabashi-sta.html", "南水戸": "station/minamimizube-sta.html", "新田": "station/nitta-sta.html", "酒川": "station/sakawa-sta.html", "桜台": "station/sakuradai-sta.html", "千住水戸": "station/senjyumizube-sta.html", "新桜台": "station/shinsakuradai-sta.html", "横倉空港": "station/yokokurakuko-sta.html", "横坂": "station/yokosaka-sta.html", "新赤倉": "station/shinakakura-sta.html", "本小岩": "station/honkoiwa-sta.html", "東秋津": "station/higashiakitsu-sta.html", "今宮": "station/imamiya-sta.html", "吉野": "station/yoshino-sta.html", "田原市": "station/taharashi-sta.html", "水谷": "station/mizutani-sta.html", "新熱川": "station/shinatagawa-sta.html", "第一拠点": "station/daiichikyoten-sta.html", "国分新田": "station/kunibunshinden-sta.html", "梅の木台": "station/umenokidai-sta.html", "南小林": "station/minamikobayashi-sta.html", "檜持": "station/hiwamochi-sta.html", "薬膳": "station/yakuzen-sta.html", "臨空ウィングパーク": "station/rinku-wingpark-sta.html", "赤倉パーク": "station/akakurapaku-sta.html", "赤井山": "station/akaiyama-sta.html", "畑が丘": "station/hatakegaoka-sta.html", "西赤倉": "station/nishiakakura-sta.html", "赤倉市": "station/akakurashi-sta.html", "大赤村西": "station/oakamuranishi-sta.html", "大赤村": "station/oakamura-sta.html", "砂漠山": "station/sabakuyama-sta.html", "砂漠中央": "station/sabakuchuo-sta.html", "公園前": "station/koenmae-sta.html", "観光都市": "station/kankotoshi-sta.html", "寺": "station/tera-sta.html", "城下町": "station/jokamachi-sta.html", "商店街": "station/shotengai-sta.html", "適が丘": "station/tekigaoka-sta.html", "平原境": "station/heigensakai-sta.html", "砂漠平": "station/sabakutaira-sta.html", "砂界": "station/sunakai-sta.html", "新小林": "station/shinkobayashi-sta.html", "国分": "station/kokubu-sta.html", "山中": "station/yamanaka-sta.html", "大畑公園": "station/okobakoen-sta.html", "蓮ヶ池": "station/hasugaike-sta.html", "美咲ヶ丘": "station/misakigaoka-sta.html", "新沼川": "station/shinnumakawa-sta.html", "梅ヶ谷": "station/umegaya-sta.html", "沼川": "station/numakawa-sta.html", "中澤": "station/nakazawa-sta.html", "今急平田": "station/imakyuhirata-sta.html", "西木戸": "station/nishikido-sta.html", "中央学園前": "station/chuogakuenmae-sta.html", "大西": "station/onishi-sta.html", "北島町": "station/kitajimacho-sta.html", "白根": "station/shirane-sta.html", "新白根": "station/shinshirane-sta.html", "上山田": "station/kamiyamada-sta.html", "下山田": "station/shimoyamada-sta.html", "朝日ヶ丘": "station/asahigaoka-sta.html", "本田ヶ谷": "station/hondagaya-sta.html", "上崎": "station/kamizaki-sta.html", "細見": "station/hosomi-sta.html", "東小岩": "station/higashikoiwa-sta.html", "西小岩": "station/nishikoiwa-sta.html", "市ヶ原": "station/ichigahara-sta.html", "砂川資料館前": "station/sunagawashiryokanmae-sta.html", "砂原": "station/sunabara-sta.html", "今急山口": "station/imakyuyamaguchi-sta.html", "東大和": "station/higashiyamato-sta.html", "白糸": "station/shiraito-sta.html", "新小室": "station/shinkomuro-sta.html", "黒本": "station/kuromoto-sta.html", "あゆみ野": "station/ayumino-sta.html", "鶴原": "station/tsuruhara-sta.html", "黒平": "station/kurotai-sta.html", "村和": "station/murawa-sta.html", "柴崎中央": "station/shibasakichuo-sta.html", "東柴崎": "station/higashishibasaki-sta.html", "新松原": "station/shinmatsubara-sta.html", "南台": "station/minamidai-sta.html", "ゆめが丘": "station/yumegaoka-sta.html", "村神": "station/murakami-sta.html", "平方": "station/heiho-sta.html", "今急八柱": "station/imakyuyahashira-sta.html", "今急五香": "station/imakyugoko-sta.html", "今急元山": "station/imakyumotoyama-sta.html", "赤井大学前": "station/akaidaigakumae-sta.html", "白山": "station/hakusan-sta.html", "新竹橋": "station/shinchikuhashi-sta.html", "上田": "station/ueda-sta.html", "小台": "station/odai-sta.html", "栄町": "station/sakaemachi-sta.html", "大杉": "station/osugi-sta.html", "伊豆美": "station/izumi-sta.html", "清瀬": "station/kiyose-sta.html", "東清瀬": "station/toshinse-sta.html", "今急中島": "station/imakyunakajima-sta.html", "新正丸": "station/shinshomaru-sta.html", "山川": "station/yamakawa-sta.html", "船町": "station/funamachi-sta.html", "今急北川": "station/imakyukitagawa-sta.html", "池山": "station/ikeyama-sta.html", "和泉": "station/waizumi-sta.html", "柴崎学園前": "station/shibasakigakuenmae-sta.html", "松代": "station/matsushiro-sta.html", "有田": "station/arita-sta.html", "高田": "station/takada-sta.html", "梅本": "station/umemoto-sta.html", "松草": "station/matsukusa-sta.html", "両石": "station/ryoishi-sta.html", "八田": "station/hatta-sta.html", "平城山": "station/narayama-sta.html", "高白野": "station/takashirono-sta.html", "北小岩": "station/kitakoiwa-sta.html", "筒枝": "station/tsutsueda-sta.html", "藪境": "station/yabusakai-sta.html", "笹谷ダム": "station/sasayadamu-sta.html", "奥陽湖": "station/okuyomizumi-sta.html", "坂倉台瑞穂峠": "station/sakakuradaimizuhotoge-sta.html", "南北倉": "station/nanbokukura-sta.html", "瑞矢通": "station/zuiyatori-sta.html", "笹沢": "station/sasazawa-sta.html", "北吉野": "station/kitayoshino-sta.html", "西平田": "station/nishihirata-sta.html", "黒浜台": "station/kurohamadai-sta.html", "石川": "station/ishikawa-sta.html", "新田辺": "station/shintanabe-sta.html", "牧田": "station/makita-sta.html", "西吉下": "station/seikichishita-sta.html", "永野": "station/nagano-sta.html", "東田原": "station/higashidahara-sta.html", "平田": "station/hirata-sta.html", "外山市": "station/toyamashi-sta.html", "志摩村": "station/shimamura-sta.html", "水無川": "station/minagawa-sta.html", "篠白": "station/shinoshiro-sta.html", "個佐塚": "station/kosazuka-sta.html", "岐蔵寺": "station/shikuratera-sta.html", "大崎": "station/osaki-sta.html", "鈴賀": "station/suzuga-sta.html", "城村": "station/shiromura-sta.html", "西田町": "station/nishidamachi-sta.html", "原川": "station/harakawa-sta.html", "西中田": "station/nishinakata-sta.html", "中田市": "station/nakadashi-sta.html", "中谷": "station/nakatani-sta.html", "富士街": "station/fujimachi-sta.html", "松根": "station/shokon-sta.html", "吉川くつろぎの郷": "station/yoshikawakutsuroginosato-sta.html", "今急坂戸": "station/imakyusakako-sta.html", "畔川": "station/azekawa-sta.html", "道見台": "station/michimidai-sta.html", "西大泉": "station/nishioizumi-sta.html", "山谷": "station/yamatani-sta.html", "和内": "station/wanai-sta.html", "南池谷": "station/minamiketani-sta.html", "大袋": "station/obukuro-sta.html", "小橋": "station/kobashi-sta.html", "三輪山": "station/miwayama-sta.html", "真橋": "station/makotohashi-sta.html", "白州": "station/shirasu-sta.html", "白宮市": "station/shiromiyashi-sta.html", "丸川": "station/marukawa-sta.html", "湊屋": "station/minatoya-sta.html", "大口公園": "station/oguchikoen-sta.html", "東一宮": "station/toichimiya-sta.html", "今急黒磯": "station/imakyukuroiso-sta.html", "水森": "station/mizumori-sta.html", "土川": "station/tsuchikawa-sta.html", "今急小杉": "station/imakyukosugi-sta.html", "布林": "station/nunohayashi-sta.html", "石崎": "station/ishizaki-sta.html", "上岡": "station/kamioka-sta.html", "杵築": "station/kitsuki-sta.html", "山岳寺": "station/sangakutera-sta.html", "谷津ヶ丘": "station/yatsukeoka-sta.html", "今急吉田": "station/imakyuyoshida-sta.html", "西吉田": "station/seikichita-sta.html", "西岡境": "station/nishiokasakai-sta.html", "中山滝": "station/nakayamataki-sta.html", "霧谷": "station/kiritani-sta.html", "南霧谷": "station/minamikiritani-sta.html", "古谷": "station/furuya-sta.html", "新古谷": "station/shinkotani-sta.html", "十六夜": "station/izayoi-sta.html", "博雨": "station/hiroshiame-sta.html", "須賀橋": "station/sugahashi-sta.html", "南須賀": "station/minamisuga-sta.html", "北飛鳥": "station/kitasuka-sta.html", "明日香高校前": "station/asukakokomae-sta.html", "郡原": "station/gunhara-sta.html", "新郡原": "station/shingunhara-sta.html", "井川仙石": "station/ikawasengoku-sta.html", "井川公園前": "station/ikawakoenmae-sta.html", "木籠": "station/kikago-sta.html", "雫石": "station/shizukuishi-sta.html", "井川富崎": "station/ikawatomisaki-sta.html", "畑川": "station/hatakekawa-sta.html", "井川瀬川": "station/ikawasegawa-sta.html", "井川倉山": "station/ikawakurayama-sta.html", "新鶴巻": "station/nitsurukan-sta.html", "井川鶴巻": "station/ikawatsurumaki-sta.html", "瀬潮谷": "station/seshiotani-sta.html", "花園": "station/hanazono-sta.html", "大川": "station/okawa-sta.html", "龍ケ崎": "station/ryukesaki-sta.html", "北赤羽": "station/kitakabane-sta.html", "赤羽根": "station/akabane-sta.html", "飯山赤羽根": "station/iyamakabane-sta.html", "北新城": "station/kitashinshiro-sta.html", "飯山新城": "station/iyamashinjo-sta.html", "飯山有原": "station/iyamarihara-sta.html", "土気台": "station/tsuchikedai-sta.html", "南橋": "station/nankyo-sta.html", "門星": "station/monhoshi-sta.html", "赤川": "station/akagawa-sta.html", "今急新田": "station/imakyunitta-sta.html", "南赤堀": "station/minamiakahori-sta.html", "新町": "station/shinmachi-sta.html", "北上田": "station/kitakamita-sta.html"};
+  function go(){
+    var v = document.getElementById('station-search-input').value.trim().replace(/駅$/,'');
+    if(MAP[v]){ location.href = MAP[v]; }
+    else { location.href = 'timetable.html?station=' + encodeURIComponent(v); }
+  }
+  document.getElementById('station-search-button').addEventListener('click', go);
+  document.getElementById('station-search-input').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') go();
+  });
+})();
+</script>
+</body>

@@ -113,7 +113,7 @@
     <div class="tt-controls tt-date-row">
         <label for="ttDate">ご利用日</label>
         <input id="ttDate" type="date">
-        <span class="tt-date-note">臨時列車・運休は日付で切り替わります</span>
+        <span class="tt-date-note">平日／休日ダイヤ・臨時列車・運休は日付で切り替わります</span>
     </div>
 
     <p class="tt-status" id="ttStatus">読み込み中…</p>
@@ -135,24 +135,15 @@
         </div>
 
         <div class="footer-links">
-            <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
 
             <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="timetable.html">時刻表</a>
+                <a href="route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -171,7 +162,7 @@
 const LINE_FILES = [
     { file: "中央高速線.json", color: "#e60012" },
     { file: "今宮高速線.json", color: "#7f3f98" },
-    { file: "中央線.json", color: "#ffaa00" },
+    { file: "中倉線.json", color: "#ffaa00" },
     { file: "黒崎小岩ライン.json", color: "#004A99" },
     { file: "今宮本線.json", color: "#004A99" },
     { file: "松代線.json", color: "#00b050" },
@@ -184,7 +175,6 @@ const LINE_FILES = [
     { file: "水上線・西田線.json", color: "#00b7b7" },
     { file: "青山線.json", color: "#3050c0" },
     { file: "秋川本線.json", color: "#b03060" },
-    { file: "田原線.json", color: "#008080" },
     { file: "北倉線.json", color: "#607d8b" },
     { file: "多田本線.json", color: "#795548" },
     { file: "山北線.json", color: "#558b2f" },
@@ -212,7 +202,7 @@ const TYPE_COLORS = {
     "すいせい": "#d9001b", "てんりゅう": "#009b8f", "うみかぜ": "#1b9bd8", "しまなみ": "#f08300",
     "うみ": "#1b9bd8", "きぼ": "#f08300",
     "各停": "#5b7a99", "普通": "#5b7a99", "臨時": "#8d6e63",
-    "準急": "#7ab648", "急行": "#3f9e4d", "通急": "#e07b00", "快急": "#a05fc0",
+    "準急": "#7ab648", "急行": "#3f9e4d", "通急": "#e07b00", "快急": "#a05fc0", "通快": "#9333ea", "空快": "#f97316",
     "特急": "#d9001b", "臨特急": "#d9001b", "ライ": "#d9001b", "ライナー": "#d9001b",
     "寝特": "#7f3f98", "臨寝特": "#7f3f98"
 };
@@ -288,7 +278,69 @@ function opsDateMatch(dates, dateStr) {
     }
     return false;
 }
+// ===== 平日／休日ダイヤ判定 =====
+// 列車データの day（"平日"／"休日"）と日付を照合する。土日と日本の祝日
+// （振替休日・国民の休日を含む）は休日ダイヤ扱い。day の無い列車は毎日運転。
+const _jpHolidayCache = {};
+function jpHolidaySet(year) {
+    if (_jpHolidayCache[year]) return _jpHolidayCache[year];
+    const set = new Set();
+    const key = (m, d) => m + "/" + d;
+    const add = (m, d) => set.add(key(m, d));
+    const nthMonday = (m, n) => {
+        const w = new Date(year, m - 1, 1).getDay();
+        return 1 + ((8 - w) % 7) + (n - 1) * 7;
+    };
+    add(1, 1);
+    add(1, nthMonday(1, 2));
+    add(2, 11);
+    add(2, 23);
+    add(3, Math.floor(20.8431 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(4, 29);
+    add(5, 3); add(5, 4); add(5, 5);
+    add(7, nthMonday(7, 3));
+    add(8, 11);
+    add(9, nthMonday(9, 3));
+    add(9, Math.floor(23.2488 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(10, nthMonday(10, 2));
+    add(11, 3);
+    add(11, 23);
+    const base = new Set(set);
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const date = new Date(year, m - 1, d);
+        if (date.getDay() === 0) {
+            const next = new Date(date);
+            do { next.setDate(next.getDate() + 1); } while (set.has(key(next.getMonth() + 1, next.getDate())));
+            set.add(key(next.getMonth() + 1, next.getDate()));
+        }
+    }
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const mid = new Date(year, m - 1, d + 1);
+        const after = new Date(year, m - 1, d + 2);
+        if (base.has(key(after.getMonth() + 1, after.getDate()))) {
+            const w = mid.getDay();
+            if (w !== 0 && w !== 6 && !set.has(key(mid.getMonth() + 1, mid.getDate()))) {
+                set.add(key(mid.getMonth() + 1, mid.getDate()));
+            }
+        }
+    }
+    _jpHolidayCache[year] = set;
+    return set;
+}
+function dayTypeOfDate(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    if (dow === 0 || dow === 6) return "休日";
+    return jpHolidaySet(y).has(m + "/" + d) ? "休日" : "平日";
+}
+function trainDayMatches(train, dateStr) {
+    if (!train.day) return true;
+    return train.day === dayTypeOfDate(dateStr);
+}
 function trainRunsOnLine(train, lineName, dateStr) {
+    if (!trainDayMatches(train, dateStr)) return false;
     let onlyDates = null;
     for (const rule of OPS.rules || []) {
         if (rule.line && rule.line !== lineName) continue;

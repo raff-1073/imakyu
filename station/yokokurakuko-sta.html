@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>今急公式サイト</title>
+    <title>横倉空港駅｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -33,30 +33,69 @@
 
 <section class="station-page">
 
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../line/yokokurakuko.html">横倉スカイアクセス線</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">横倉空港駅</span>
+    </nav>
+
     <div class="station-hero">
+        <div class="station-code-box number-yk">
+          <span class="station-code-line">YK</span>
+          <span class="station-code-number">01</span>
+        </div>
+        <div class="station-code-box number-wk">
+          <span class="station-code-line">WK</span>
+          <span class="station-code-number">03</span>
+        </div>
         <div class="station-code-box number-is">
           <span class="station-code-line">IS</span>
-          <span class="station-code-number">11</span>
+          <span class="station-code-number">17</span>
         </div>
         <div>
-            <a href="../line/yokokurakuko.html" class="station-line-name">横倉空港線</a>
+            <div class="station-line-links">
+              <a href="../line/yokokura-kuko-yokokura.html" class="station-line-name line-yk">横倉空港線</a> <a href="../line/kawazu-kyoten-kosoku.html" class="station-line-name line-default">河津高速線・拠点高速線</a> <a href="../line/yokokurakuko.html" class="station-line-name line-is">横倉スカイアクセス線</a>
+            </div>
             <h2>横倉空港</h2>
             <p class="station-reading">よこくらくうこう / Yokokura Airport</p>
 
             <div class="station-stop-types">
-                <span class="train-type local">各停</span>
-                <span class="train-type airport-rapid">空港快速</span>
+                <span class="train-type local">各停</span><span class="train-type rapid">快速</span><span class="train-type airport-rapid">空港快速✈</span><span class="train-type special-rapid">特別快速</span><span class="train-type limited-express">特急</span>
             </div>
         </div>
     </div>
 
     <div class="station-action-buttons">
         <a href="../timetable.html?station=%E6%A8%AA%E5%80%89%E7%A9%BA%E6%B8%AF">時刻表</a>
-        <a href="#">駅構内図</a>
-        <a href="#">バリアフリー情報</a>
     </div>
 
-    <section class="station-info-block">
+    <section class="station-neighbor-nav">
+        <h3>隣の駅</h3>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/yokokura-kuko-yokokura.html">横倉空港線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><span>横電学校前</span></span>
+                <span class="neighbor-current">横倉空港</span>
+                <span class="neighbor-next"><span class="neighbor-none" aria-label="終点">—</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/kawazu-kyoten-kosoku.html">河津高速線・拠点高速線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><span>横倉</span></span>
+                <span class="neighbor-current">横倉空港</span>
+                <span class="neighbor-next"><span>山下</span><span class="neighbor-arrow" aria-hidden="true">→</span></span>
+            </div>
+        </div>
+        <div class="neighbor-row">
+            <a class="neighbor-line" href="../line/yokokurakuko.html">横倉スカイアクセス線</a>
+            <div class="neighbor-stations">
+                <span class="neighbor-prev"><span class="neighbor-arrow" aria-hidden="true">←</span><a href="../station/rinku-wingpark-sta.html">臨空ウィングパーク</a><span class="neighbor-kana">りんくうウィングパーク</span></span>
+                <span class="neighbor-current">横倉空港</span>
+                <span class="neighbor-next"><span class="neighbor-none" aria-label="終点">—</span></span>
+            </div>
+        </div>
+    </section>
+
+<section class="station-info-block">
         <h3>のりば案内</h3>
 
         <table>
@@ -78,8 +117,7 @@
             </tr>
         </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>駅設備</h3>
 
 <table class="facility-check-table">
@@ -118,8 +156,7 @@
     </tr>
 </table>
     </section>
-
-    <section class="station-info-block">
+<section class="station-info-block">
         <h3>周辺情報</h3>
 <table class="nearby-table">
     <thead>
@@ -159,7 +196,6 @@
     </tbody>
 </table>
     </section>
-
 </section>
 
 <footer class="site-footer">
@@ -173,23 +209,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="../timetable.html?station=%E6%A8%AA%E5%80%89%E7%A9%BA%E6%B8%AF">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -205,7 +231,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -213,3 +238,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

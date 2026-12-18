@@ -488,254 +488,6 @@
    "direction": "下り"
   },
   {
-   "id": "2201Y",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "03:10"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "03:11"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "03:15"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "03:19"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "03:23"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "03:27"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "03:31"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "03:35"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "03:39"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "03:43"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "03:47"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "03:51"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "03:55"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "03:59"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "04:03"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "04:07"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "04:11"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "04:15"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "04:19"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "04:23"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "04:27"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "04:31"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "04:35"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "04:39"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "04:43"
-    },
-    {
-     "station": "松浦",
-     "kind": "着",
-     "time": "04:47"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
    "id": "421L",
    "type": "普通",
    "name": "",
@@ -969,254 +721,6 @@
      "station": "新熱川",
      "kind": "着",
      "time": "06:20"
-    },
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
-   "id": "2203Y",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "03:40"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "03:41"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "03:45"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "03:49"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "03:53"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "03:57"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "04:01"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "04:05"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "04:09"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "04:13"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "04:17"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "04:21"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "04:25"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "04:29"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "04:33"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "04:37"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "04:41"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "04:45"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "04:49"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "04:53"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "04:57"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "05:01"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "05:05"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "05:09"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "05:13"
-    },
-    {
-     "station": "松浦",
-     "kind": "着",
-     "time": "05:17"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
     },
     {
      "station": "西秋川",
@@ -1703,254 +1207,6 @@
      "station": "新熱川",
      "kind": "着",
      "time": "06:50"
-    },
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    }
-   ],
-   "direction": "下り"
-  },
-  {
-   "id": "2205Y",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "04:10"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "04:11"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "04:15"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "04:19"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "04:23"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "04:27"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "04:31"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "04:35"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "04:39"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "04:43"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "04:47"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "04:51"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "04:55"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "04:59"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "05:03"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "05:07"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "05:11"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "05:15"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "05:19"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "05:23"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "05:27"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "05:31"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "05:35"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "05:39"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "05:43"
-    },
-    {
-     "station": "松浦",
-     "kind": "着",
-     "time": "05:47"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
     },
     {
      "station": "西秋川",
@@ -47477,254 +46733,6 @@
    "direction": "上り"
   },
   {
-   "id": "2202E",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "松浦",
-     "kind": "発",
-     "time": "22:45"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "22:49"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "22:53"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "22:57"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "23:01"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "23:05"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "23:09"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "23:13"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "23:17"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "23:21"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "23:25"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "23:29"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "23:33"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "23:37"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "23:41"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "23:45"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "23:49"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "23:53"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "23:57"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "00:00"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "00:04"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "00:08"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "00:12"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "00:16"
-    },
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "00:20"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "00:27"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
    "id": "2310L",
    "type": "普通",
    "name": "",
@@ -47963,254 +46971,6 @@
      "station": "今宮",
      "kind": "着",
      "time": "00:38"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
-   "id": "2304E",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "松浦",
-     "kind": "発",
-     "time": "23:15"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "23:19"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "23:23"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "23:27"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "23:31"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "23:35"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "23:39"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "23:43"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "23:47"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "23:51"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "23:55"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "23:59"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "00:03"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "00:07"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "00:11"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "00:15"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "00:19"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "00:23"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "00:27"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "00:30"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "00:34"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "00:38"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "00:42"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "00:46"
-    },
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "00:50"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "00:57"
     }
    ],
    "direction": "上り"
@@ -48697,254 +47457,6 @@
      "station": "今宮",
      "kind": "着",
      "time": "01:08"
-    }
-   ],
-   "direction": "上り"
-  },
-  {
-   "id": "2306E",
-   "type": "普通",
-   "name": "ナイトライナー拠点",
-   "stops": [
-    {
-     "station": "西秋川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "新熱川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "石崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "布林",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "友田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "高内",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "南小川",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "横芝",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "秋山前",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "槍が原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "三和",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "関原",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "東上田",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "夏目",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "鈴鹿",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "羽島",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "御崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "豊音",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "岩崎",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "亀山",
-     "kind": "発",
-     "time": "||"
-    },
-    {
-     "station": "松浦",
-     "kind": "発",
-     "time": "23:45"
-    },
-    {
-     "station": "三内湯本",
-     "kind": "発",
-     "time": "23:49"
-    },
-    {
-     "station": "井川",
-     "kind": "発",
-     "time": "23:53"
-    },
-    {
-     "station": "石上",
-     "kind": "発",
-     "time": "23:57"
-    },
-    {
-     "station": "小坂",
-     "kind": "発",
-     "time": "00:01"
-    },
-    {
-     "station": "二ツ井",
-     "kind": "発",
-     "time": "00:05"
-    },
-    {
-     "station": "岩見",
-     "kind": "発",
-     "time": "00:09"
-    },
-    {
-     "station": "鷹崎台",
-     "kind": "発",
-     "time": "00:13"
-    },
-    {
-     "station": "桜川",
-     "kind": "発",
-     "time": "00:17"
-    },
-    {
-     "station": "西川",
-     "kind": "発",
-     "time": "00:21"
-    },
-    {
-     "station": "勝田",
-     "kind": "発",
-     "time": "00:25"
-    },
-    {
-     "station": "台東",
-     "kind": "発",
-     "time": "00:29"
-    },
-    {
-     "station": "大磯",
-     "kind": "発",
-     "time": "00:33"
-    },
-    {
-     "station": "日野",
-     "kind": "発",
-     "time": "00:37"
-    },
-    {
-     "station": "藤手",
-     "kind": "発",
-     "time": "00:41"
-    },
-    {
-     "station": "羽丘",
-     "kind": "発",
-     "time": "00:45"
-    },
-    {
-     "station": "岩間",
-     "kind": "発",
-     "time": "00:49"
-    },
-    {
-     "station": "広戸",
-     "kind": "発",
-     "time": "00:53"
-    },
-    {
-     "station": "木野",
-     "kind": "発",
-     "time": "00:57"
-    },
-    {
-     "station": "日田",
-     "kind": "発",
-     "time": "01:00"
-    },
-    {
-     "station": "多田",
-     "kind": "発",
-     "time": "01:04"
-    },
-    {
-     "station": "村山",
-     "kind": "発",
-     "time": "01:08"
-    },
-    {
-     "station": "高藤",
-     "kind": "発",
-     "time": "01:12"
-    },
-    {
-     "station": "松本",
-     "kind": "発",
-     "time": "01:16"
-    },
-    {
-     "station": "今宮",
-     "kind": "着",
-     "time": "01:20"
-    },
-    {
-     "station": "今宮",
-     "kind": "発",
-     "time": "01:27"
     }
    ],
    "direction": "上り"
@@ -51388,6 +49900,277 @@
     }
    ],
    "direction": "上り"
+  },
+  {
+   "id": "422Y",
+   "type": "普通",
+   "name": "ナイトライナー拠点",
+   "direction": "下り",
+   "stops": [
+    {
+     "station": "今宮",
+     "kind": "着",
+     "time": "04:17"
+    },
+    {
+     "station": "今宮",
+     "kind": "発",
+     "time": "04:22"
+    },
+    {
+     "station": "松本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "高藤",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "村山",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "多田",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "日田",
+     "kind": "発",
+     "time": "04:37"
+    },
+    {
+     "station": "木野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "広戸",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "岩間",
+     "kind": "発",
+     "time": "04:46"
+    },
+    {
+     "station": "羽丘",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "藤手",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "日野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "大磯",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "台東",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "勝田",
+     "kind": "発",
+     "time": "05:04"
+    },
+    {
+     "station": "西川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "桜川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "鷹崎台",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "岩見",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "二ツ井",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "小坂",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "石上",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "井川",
+     "kind": "発",
+     "time": "05:27"
+    },
+    {
+     "station": "三内湯本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "松浦",
+     "kind": "着",
+     "time": "05:33"
+    }
+   ]
+  },
+  {
+   "id": "045E",
+   "type": "普通",
+   "name": "ナイトライナー拠点",
+   "direction": "上り",
+   "stops": [
+    {
+     "station": "松浦",
+     "kind": "発",
+     "time": "00:45"
+    },
+    {
+     "station": "三内湯本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "井川",
+     "kind": "発",
+     "time": "00:51"
+    },
+    {
+     "station": "石上",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "小坂",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "二ツ井",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "岩見",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "鷹崎台",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "桜川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "西川",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "勝田",
+     "kind": "発",
+     "time": "01:14"
+    },
+    {
+     "station": "台東",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "大磯",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "日野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "藤手",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "羽丘",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "岩間",
+     "kind": "発",
+     "time": "01:32"
+    },
+    {
+     "station": "広戸",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "木野",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "日田",
+     "kind": "発",
+     "time": "01:41"
+    },
+    {
+     "station": "多田",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "村山",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "高藤",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "松本",
+     "kind": "発",
+     "time": "ﾚ"
+    },
+    {
+     "station": "今宮",
+     "kind": "着",
+     "time": "01:56"
+    }
+   ]
   }
  ]
 }

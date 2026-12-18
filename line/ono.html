@@ -31,8 +31,11 @@
 
 </header>
 
-
 <section class="line-page">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">大野線</span>
+    </nav>
 
     <div class="line-header route-io">
         <span>IO</span>
@@ -45,188 +48,81 @@
     <div class="line-summary">
         <div>
             <strong>区間</strong>
-            <p>本小岩 - 南大野</p>
+            <p>西小岩 - 南大野</p>
         </div>
 
         <div>
             <strong>駅数</strong>
-            <p>11</p>
+            <p>9</p>
         </div>
 
         <div>
             <strong>路線延長</strong>
-            <p>16.9km</p>
+            <p>24.0km</p>
         </div>
     </div>
 
     <div class="line-station-list">
         <h3>駅一覧</h3>
-
+        <div class="table-scroll">
         <table>
             <thead>
                 <tr>
-                    <th>駅番号</th>
-                    <th>駅名</th>
-                    <th>停車種別</th>
-                    <th>乗り換え</th>
+                    <th class="col-station-number">駅番号</th>
+                    <th class="col-station-name">駅名</th>
+                    <th class="col-transfer">乗り換え</th>
                 </tr>
             </thead>
+
             <tbody>
-             <tr>
-                    <td><span class="station-number number-io">IO-01</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">本小岩</span>
-                        <span class="station-kana">ほんこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>黒崎小岩ライン・磯急電鉄線・拠点小岩ライン</td>
-                </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-02</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">東小岩</span>
-                        <span class="station-kana">ひがしこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>黒崎小岩ライン</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-03</span></td>
+                    <td class="col-station-name"><a href="../station/nishikoiwa-sta.html" class="station-name"><span class="station-kanji">西小岩</span><span class="station-kana">にしこいわ</span></a></td>
+                    <td class="col-transfer"><a href="kurosakikoiwa.html">黒崎小岩ライン</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-03</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">西小岩</span>
-                        <span class="station-kana">にしこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>黒崎小岩ライン</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-04</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">那木</span><span class="station-kana">なぎ</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-04</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">那木</span>
-                        <span class="station-kana">なぎ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">月見橋</span><span class="station-kana">つきみばし</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-05 </span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">月見橋</span>
-                        <span class="station-kana">つきみばし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-06</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">那木高校前</span><span class="station-kana">なぎこうこうまえ</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-06</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">那木高校前</span>
-                        <span class="station-kana">なぎこうこうまえ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-07</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">南都</span><span class="station-kana">なんと</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-07</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">南都</span>
-                        <span class="station-kana">なんと</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-08</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">北柿橋</span><span class="station-kana">きたがきばし</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-08</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">北柿橋</span>
-                        <span class="station-kana">きたがきばし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-09</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">町ヶ谷</span><span class="station-kana">まちがや</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-09</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">町ヶ谷</span>
-                        <span class="station-kana">まちがや</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-10</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">伊達</span><span class="station-kana">だて</span></span></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-io">IO-10</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">伊達</span>
-                        <span class="station-kana">だて</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>-</td>
-                </tr>
-
-                <tr>
-                    <td><span class="station-number number-io">IO-11</span></td>
-                     <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">南大野</span>
-                        <span class="station-kana">みなみおおの</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                     </td>
-                    <td>中央線</td>
+                    <td class="col-station-number"><span class="station-number number-io">IO-11</span></td>
+                    <td class="col-station-name"><span class="station-name"><span class="station-kanji">南大野</span><span class="station-kana">みなみおおの</span></span></td>
+                    <td class="col-transfer"><a href="chuo.html">中央線</a></td>
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
 </section>
@@ -242,23 +138,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -274,7 +160,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -282,3 +167,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

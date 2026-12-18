@@ -31,11 +31,14 @@
 
 </header>
 
-
 <section class="line-page">
 
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">黒崎小岩ライン</span>
+    </nav>
+
     <div class="line-header route-ik">
-        <span>IS</span>
+        <span>IK</span>
         <div>
             <h2>黒崎小岩ライン</h2>
             <p>横倉県有坂市から柚子山県秋津市を結ぶ路線です。</p>
@@ -55,725 +58,317 @@
 
         <div>
             <strong>路線延長</strong>
-            <p>9999km</p>
+            <p>145.0km</p>
         </div>
     </div>
 
     <div class="line-station-list">
         <h3>駅一覧</h3>
-
+        <p class="line-note">新赤倉〜有坂は横倉電鉄赤倉都市線、東秋津〜今宮は今宮線です。</p>
+        <div class="table-scroll">
         <table>
             <thead>
                 <tr>
-                    <th>駅番号</th>
-                    <th>駅名</th>
-                    <th>停車種別</th>
-                    <th>乗り換え</th>
+                    <th class="col-station-number">駅番号</th>
+                    <th class="col-station-name">駅名</th>
+                    <th class="col-transfer">乗り換え</th>
                 </tr>
             </thead>
 
             <tbody>
                 <tr>
-                    <td></td>
-                    <td></td>
-                     <td>↑横倉電鉄赤倉都市線へ直通運転</td>
-                    <td></td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-21</span></td>
+                    <td class="col-station-name"><a href="../station/arisaka-sta.html" class="station-name"><span class="station-kanji">有坂</span><span class="station-kana">ありさか</span></a></td>
+                    <td class="col-transfer"><a href="chuo.html">中央線</a>・<a href="chuo-kosoku.html">中央高速線</a>・<a href="imamiya-kosoku.html">今宮高速線</a>・<a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-21</span></td>
-                    <td>
-                      <a href="../station/arisaka-sta.html" class="station-name">
-                        <span class="station-kanji">有坂</span>
-                        <span class="station-kana">ありさか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>中央線・拠点小岩ライン・高速線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-22</span></td>
+                    <td class="col-station-name"><a href="../station/higashikobayashi-sta.html" class="station-name"><span class="station-kanji">東小林</span><span class="station-kana">ひがしこばやし</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-22</span></td>
-                    <td>
-                      <a href="../station/higashikobayashi-sta.html" class="station-name">
-                        <span class="station-kanji">東小林</span>
-                        <span class="station-kana">ひがしこばやし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"></td>
+                    <td class="col-station-name"><a href="../station/shinkobayashi-sta.html" class="station-name"><span class="station-kanji">新小林</span></a></td>
+                    <td class="col-transfer"><a href="mizukami-nishida.html">水上線・西田線</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-23</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">小林</span>
-                        <span class="station-kana">こばやし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>西田線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-24</span></td>
+                    <td class="col-station-name"><a href="../station/kokubu-sta.html" class="station-name"><span class="station-kanji">国分</span><span class="station-kana">こくぶ</span></a></td>
+                    <td class="col-transfer"><a href="mizukami-nishida.html">水上線・西田線</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-24</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">国分</span>
-                        <span class="station-kana">こくぶ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                         <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>西田線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-25</span></td>
+                    <td class="col-station-name"><a href="../station/yamanaka-sta.html" class="station-name"><span class="station-kanji">山中</span><span class="station-kana">やまなか</span></a></td>
+                    <td class="col-transfer"><a href="mizukami-nishida.html">水上線・西田線</a>・<a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-25</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">山中</span>
-                        <span class="station-kana">やまなか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行</span>
-                    </td>
-                    <td>西田線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-26</span></td>
+                    <td class="col-station-name"><a href="../station/okobakoen-sta.html" class="station-name"><span class="station-kanji">大畑公園</span><span class="station-kana">おこばこうえん</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-26</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">大畑公園</span>
-                        <span class="station-kana">おこばこうえん</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-27</span></td>
+                    <td class="col-station-name"><a href="../station/hasugaike-sta.html" class="station-name"><span class="station-kanji">蓮ヶ池</span><span class="station-kana">はすがいけ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-27</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">蓮ヶ池</span>
-                        <span class="station-kana">はすがいけ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-28</span></td>
+                    <td class="col-station-name"><a href="../station/misakigaoka-sta.html" class="station-name"><span class="station-kanji">美咲ヶ丘</span><span class="station-kana">みさきがおか</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-28</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">美咲ヶ丘</span>
-                        <span class="station-kana">みさきがおか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-29</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">新沼川</span>
-                        <span class="station-kana">しんぬまかわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-30</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">梅ヶ谷</span>
-                        <span class="station-kana">うめがや</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-31</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">沼川</span>
-                        <span class="station-kana">ぬまかわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-32</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">中澤</span>
-                        <span class="station-kana">なかざわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-29</span></td>
+                    <td class="col-station-name"><a href="../station/shinnumakawa-sta.html" class="station-name"><span class="station-kanji">新沼川</span><span class="station-kana">しんぬまかわ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-33</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">今急平田</span>
-                        <span class="station-kana">いまきゅうひらた</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-30</span></td>
+                    <td class="col-station-name"><a href="../station/umegaya-sta.html" class="station-name"><span class="station-kanji">梅ヶ谷</span><span class="station-kana">うめがや</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-34</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">西木戸</span>
-                        <span class="station-kana">にしきど</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-31</span></td>
+                    <td class="col-station-name"><a href="../station/numakawa-sta.html" class="station-name"><span class="station-kanji">沼川</span><span class="station-kana">ぬまかわ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-35</span></td>
-                    <td>
-                      <a href="../station/matsukawabashi-sta.html" class="station-name">
-                        <span class="station-kanji">松川橋</span>
-                        <span class="station-kana">まつかわばし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>横倉空港線・拠点小岩ライン・高速線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-32</span></td>
+                    <td class="col-station-name"><a href="../station/nakazawa-sta.html" class="station-name"><span class="station-kanji">中澤</span><span class="station-kana">なかざわ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-36</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">中央学園前</span>
-                        <span class="station-kana">ちゅうおうがくえんまえ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-33</span></td>
+                    <td class="col-station-name"><a href="../station/imakyuhirata-sta.html" class="station-name"><span class="station-kanji">今急平田</span><span class="station-kana">いまきゅうひらた</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-37</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">大西</span>
-                        <span class="station-kana">おおにし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-34</span></td>
+                    <td class="col-station-name"><a href="../station/nishikido-sta.html" class="station-name"><span class="station-kanji">西木戸</span><span class="station-kana">にしきど</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-38</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">北島町</span>
-                        <span class="station-kana">きたじまちょう</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-35</span></td>
+                    <td class="col-station-name"><a href="../station/matsukawabashi-sta.html" class="station-name"><span class="station-kanji">松川橋</span><span class="station-kana">まつかわばし</span></a></td>
+                    <td class="col-transfer"><a href="imamiya-kosoku.html">今宮高速線</a>・<a href="yokokura-skyaccess.html">横倉スカイアクセス線</a>・<a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-                
                 <tr>
-                    <td><span class="station-number number-ik">IK-39</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">白根</span>
-                        <span class="station-kana">しらね</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-36</span></td>
+                    <td class="col-station-name"><a href="../station/chuogakuenmae-sta.html" class="station-name"><span class="station-kanji">中央学園前</span><span class="station-kana">ちゅうおうがくえんまえ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-40</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">新白根</span>
-                        <span class="station-kana">しんしらね</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                    </td>
-                    <td>拠点小岩ライン</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-37</span></td>
+                    <td class="col-station-name"><a href="../station/onishi-sta.html" class="station-name"><span class="station-kanji">大西</span><span class="station-kana">おおにし</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-41</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">上山田</span>
-                        <span class="station-kana">かみやまだ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
-                 <tr>
-                    <td><span class="station-number number-ik">IK-42</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">下山田</span>
-                        <span class="station-kana">しもやまだ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-43</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">朝日ヶ丘</span>
-                        <span class="station-kana">あさひがおか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                         <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-38</span></td>
+                    <td class="col-station-name"><a href="../station/kitajimacho-sta.html" class="station-name"><span class="station-kanji">北島町</span><span class="station-kana">きたじまちょう</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-44</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">本田ヶ谷</span>
-                        <span class="station-kana">ほんだがや</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-39</span></td>
+                    <td class="col-station-name"><a href="../station/shirane-sta.html" class="station-name"><span class="station-kanji">白根</span><span class="station-kana">しらね</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-45</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">上崎</span>
-                        <span class="station-kana">かみざき</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-40</span></td>
+                    <td class="col-station-name"><a href="../station/shinshirane-sta.html" class="station-name"><span class="station-kanji">新白根</span><span class="station-kana">しんしらね</span></a></td>
+                    <td class="col-transfer"><a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-46</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">細見</span>
-                        <span class="station-kana">ほそみ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-41</span></td>
+                    <td class="col-station-name"><a href="../station/kamiyamada-sta.html" class="station-name"><span class="station-kanji">上山田</span><span class="station-kana">かみやまだ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
-                  <tr>
-                    <td><span class="station-number number-ik">IK-47</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">本小岩</span>
-                        <span class="station-kana">ほんこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                         <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>磯急電鉄線・拠点小岩ライン</td>
-                </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-48</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">東小岩</span>
-                        <span class="station-kana">ひがしこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>大野線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-42</span></td>
+                    <td class="col-station-name"><a href="../station/shimoyamada-sta.html" class="station-name"><span class="station-kanji">下山田</span><span class="station-kana">しもやまだ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                
                 <tr>
-                    <td><span class="station-number number-ik">IK-49</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">西小岩</span>
-                        <span class="station-kana">にしこいわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>大野線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-43</span></td>
+                    <td class="col-station-name"><a href="../station/asahigaoka-sta.html" class="station-name"><span class="station-kanji">朝日ヶ丘</span><span class="station-kana">あさひがおか</span></a></td>
+                    <td class="col-transfer"><a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-                
-                  <tr>
-                    <td><span class="station-number number-ik">IK-50</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">市ヶ原</span>
-                        <span class="station-kana">いちがはら</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
-                </tr>
-                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-51</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">砂川資料館前</span>
-                        <span class="station-kana">すながわしりょうかんまえ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-44</span></td>
+                    <td class="col-station-name"><a href="../station/hondagaya-sta.html" class="station-name"><span class="station-kanji">本田ヶ谷</span><span class="station-kana">ほんだがや</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-52</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">砂原</span>
-                        <span class="station-kana">すなばら</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type pass">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-45</span></td>
+                    <td class="col-station-name"><a href="../station/kamizaki-sta.html" class="station-name"><span class="station-kanji">上崎</span><span class="station-kana">かみざき</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-54</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">今急山口</span>
-                        <span class="station-kana">いまきゅうやまぐち</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-46</span></td>
+                    <td class="col-station-name"><a href="../station/hosomi-sta.html" class="station-name"><span class="station-kanji">細見</span><span class="station-kana">ほそみ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-55</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">東大和</span>
-                        <span class="station-kana">ひがしやまと</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-47</span></td>
+                    <td class="col-station-name"><a href="../station/honkoiwa-sta.html" class="station-name"><span class="station-kanji">本小岩</span><span class="station-kana">ほんこいわ</span></a></td>
+                    <td class="col-transfer"><a href="kyotenkoiwa.html">拠点小岩ライン</a></td>
                 </tr>
-                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-56</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">白糸</span>
-                        <span class="station-kana">しらいと</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-48</span></td>
+                    <td class="col-station-name"><a href="../station/higashikoiwa-sta.html" class="station-name"><span class="station-kanji">東小岩</span><span class="station-kana">ひがしこいわ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-57</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">新小室</span>
-                        <span class="station-kana">しんこむろ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type pass">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-49</span></td>
+                    <td class="col-station-name"><a href="../station/nishikoiwa-sta.html" class="station-name"><span class="station-kanji">西小岩</span><span class="station-kana">にしこいわ</span></a></td>
+                    <td class="col-transfer"><a href="ono.html">大野線</a></td>
                 </tr>
-                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-58</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">黒本</span>
-                        <span class="station-kana">くろもと</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-50</span></td>
+                    <td class="col-station-name"><a href="../station/ichigahara-sta.html" class="station-name"><span class="station-kanji">市ヶ原</span><span class="station-kana">いちがはら</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-59</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">あゆみ野</span>
-                        <span class="station-kana">あゆみの</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type pass">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-51</span></td>
+                    <td class="col-station-name"><a href="../station/sunagawashiryokanmae-sta.html" class="station-name"><span class="station-kanji">砂川資料館前</span><span class="station-kana">すながわしりょうかんまえ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-60</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">鶴原</span>
-                        <span class="station-kana">つるはら</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-52</span></td>
+                    <td class="col-station-name"><a href="../station/sunabara-sta.html" class="station-name"><span class="station-kanji">砂原</span><span class="station-kana">すなばら</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-61</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">黒平</span>
-                        <span class="station-kana">くろたい</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-54</span></td>
+                    <td class="col-station-name"><a href="../station/imakyuyamaguchi-sta.html" class="station-name"><span class="station-kanji">今急山口</span><span class="station-kana">いまきゅうやまぐち</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                                                                                
                 <tr>
-                    <td><span class="station-number number-ik">IK-62</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">村和</span>
-                        <span class="station-kana">むらわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type pass">急行</span>
-                        <span class="train-type pass">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-55</span></td>
+                    <td class="col-station-name"><a href="../station/higashiyamato-sta.html" class="station-name"><span class="station-kanji">東大和</span><span class="station-kana">ひがしやまと</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-63</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">柴崎中央</span>
-                        <span class="station-kana">しばさきちゅうおう</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type pass">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-56</span></td>
+                    <td class="col-station-name"><a href="../station/shiraito-sta.html" class="station-name"><span class="station-kanji">白糸</span><span class="station-kana">しらいと</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-64</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">東柴崎</span>
-                        <span class="station-kana">ひがししばさき</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-57</span></td>
+                    <td class="col-station-name"><a href="../station/shinkomuro-sta.html" class="station-name"><span class="station-kanji">新小室</span><span class="station-kana">しんこむろ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-ik">IK-65</span></td>
-                    <td>
-                      <a href="#" class="station-name">
-                        <span class="station-kanji">新松原</span>
-                        <span class="station-kana">しんまつばら</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type semi-express">準急</span>
-                        <span class="train-type express">急行</span>
-                        <span class="train-type airport-rapid">快速急行/空港快速</span>
-                        <span class="train-type commuter-rapid">通勤快速</span>
-                    </td>
-                    <td>松代線</td>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-58</span></td>
+                    <td class="col-station-name"><a href="../station/kuromoto-sta.html" class="station-name"><span class="station-kanji">黒本</span><span class="station-kana">くろもと</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-59</span></td>
+                    <td class="col-station-name"><a href="../station/ayumino-sta.html" class="station-name"><span class="station-kanji">あゆみ野</span><span class="station-kana">あゆみの</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-60</span></td>
+                    <td class="col-station-name"><a href="../station/tsuruhara-sta.html" class="station-name"><span class="station-kanji">鶴原</span><span class="station-kana">つるはら</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-61</span></td>
+                    <td class="col-station-name"><a href="../station/kurotai-sta.html" class="station-name"><span class="station-kanji">黒平</span><span class="station-kana">くろたい</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-62</span></td>
+                    <td class="col-station-name"><a href="../station/murawa-sta.html" class="station-name"><span class="station-kanji">村和</span><span class="station-kana">むらわ</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-63</span></td>
+                    <td class="col-station-name"><a href="../station/shibasakichuo-sta.html" class="station-name"><span class="station-kanji">柴崎中央</span><span class="station-kana">しばさきちゅうおう</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-64</span></td>
+                    <td class="col-station-name"><a href="../station/higashishibasaki-sta.html" class="station-name"><span class="station-kanji">東柴崎</span><span class="station-kana">ひがししばさき</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-65</span></td>
+                    <td class="col-station-name"><a href="../station/shinmatsubara-sta.html" class="station-name"><span class="station-kanji">新松原</span><span class="station-kana">しんまつばら</span></a></td>
+                    <td class="col-transfer"><a href="matsushiro.html">松代線</a></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-66</span></td>
+                    <td class="col-station-name"><a href="../station/minamidai-sta.html" class="station-name"><span class="station-kanji">南台</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-67</span></td>
+                    <td class="col-station-name"><a href="../station/yumegaoka-sta.html" class="station-name"><span class="station-kanji">ゆめが丘</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-68</span></td>
+                    <td class="col-station-name"><a href="../station/murakami-sta.html" class="station-name"><span class="station-kanji">村神</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-69</span></td>
+                    <td class="col-station-name"><a href="../station/heiho-sta.html" class="station-name"><span class="station-kanji">平方</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-70</span></td>
+                    <td class="col-station-name"><a href="../station/imakyuyahashira-sta.html" class="station-name"><span class="station-kanji">今急八柱</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-71</span></td>
+                    <td class="col-station-name"><a href="../station/imakyugoko-sta.html" class="station-name"><span class="station-kanji">今急五香</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-72</span></td>
+                    <td class="col-station-name"><a href="../station/imakyumotoyama-sta.html" class="station-name"><span class="station-kanji">今急元山</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-73</span></td>
+                    <td class="col-station-name"><a href="../station/akaidaigakumae-sta.html" class="station-name"><span class="station-kanji">赤井大学前</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-74</span></td>
+                    <td class="col-station-name"><a href="../station/hakusan-sta.html" class="station-name"><span class="station-kanji">白山</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-75</span></td>
+                    <td class="col-station-name"><a href="../station/shinchikuhashi-sta.html" class="station-name"><span class="station-kanji">新竹橋</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-76</span></td>
+                    <td class="col-station-name"><a href="../station/ueda-sta.html" class="station-name"><span class="station-kanji">上田</span></a></td>
+                    <td class="col-transfer"><a href="hamada-honsen.html">浜田本線</a></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-77</span></td>
+                    <td class="col-station-name"><a href="../station/odai-sta.html" class="station-name"><span class="station-kanji">小台</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-78</span></td>
+                    <td class="col-station-name"><a href="../station/sakaemachi-sta.html" class="station-name"><span class="station-kanji">栄町</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-79</span></td>
+                    <td class="col-station-name"><a href="../station/higashiakitsu-sta.html" class="station-name"><span class="station-kanji">東秋津</span></a></td>
+                    <td class="col-transfer"><a href="imamiya-kosoku.html">今宮高速線</a>・<a href="asahi-koide.html">朝日線・小出線</a>・<a href="kawazu-kyoten-kosoku.html">河津高速線・拠点高速線</a></td>
+                </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
 </section>
@@ -789,23 +384,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -821,7 +406,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -829,3 +413,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>

@@ -160,24 +160,15 @@
         </div>
 
         <div class="footer-links">
-            <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
 
             <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="timetable.html">時刻表</a>
+                <a href="route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -200,7 +191,7 @@
 const LINE_FILES = [
     { file: "中央高速線.json", color: "#e60012" },
     { file: "今宮高速線.json", color: "#7f3f98" },
-    { file: "中央線.json", color: "#ffaa00" },
+    { file: "中倉線.json", color: "#ffaa00" },
     { file: "黒崎小岩ライン.json", color: "#004A99" },
     { file: "今宮本線.json", color: "#004A99" },
     { file: "松代線.json", color: "#00b050" },
@@ -213,7 +204,6 @@ const LINE_FILES = [
     { file: "水上線・西田線.json", color: "#00b7b7" },
     { file: "青山線.json", color: "#3050c0" },
     { file: "秋川本線.json", color: "#b03060" },
-    { file: "田原線.json", color: "#008080" },
     { file: "北倉線.json", color: "#607d8b" },
     { file: "多田本線.json", color: "#795548" },
     { file: "山北線.json", color: "#558b2f" },
@@ -310,7 +300,69 @@ function opsDateMatch(dates, dateStr) {
     }
     return false;
 }
+// ===== 平日／休日ダイヤ判定 =====
+// 列車データの day（"平日"／"休日"）と日付を照合する。土日と日本の祝日
+// （振替休日・国民の休日を含む）は休日ダイヤ扱い。day の無い列車は毎日運転。
+const _jpHolidayCache = {};
+function jpHolidaySet(year) {
+    if (_jpHolidayCache[year]) return _jpHolidayCache[year];
+    const set = new Set();
+    const key = (m, d) => m + "/" + d;
+    const add = (m, d) => set.add(key(m, d));
+    const nthMonday = (m, n) => {
+        const w = new Date(year, m - 1, 1).getDay();
+        return 1 + ((8 - w) % 7) + (n - 1) * 7;
+    };
+    add(1, 1);
+    add(1, nthMonday(1, 2));
+    add(2, 11);
+    add(2, 23);
+    add(3, Math.floor(20.8431 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(4, 29);
+    add(5, 3); add(5, 4); add(5, 5);
+    add(7, nthMonday(7, 3));
+    add(8, 11);
+    add(9, nthMonday(9, 3));
+    add(9, Math.floor(23.2488 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(10, nthMonday(10, 2));
+    add(11, 3);
+    add(11, 23);
+    const base = new Set(set);
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const date = new Date(year, m - 1, d);
+        if (date.getDay() === 0) {
+            const next = new Date(date);
+            do { next.setDate(next.getDate() + 1); } while (set.has(key(next.getMonth() + 1, next.getDate())));
+            set.add(key(next.getMonth() + 1, next.getDate()));
+        }
+    }
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const mid = new Date(year, m - 1, d + 1);
+        const after = new Date(year, m - 1, d + 2);
+        if (base.has(key(after.getMonth() + 1, after.getDate()))) {
+            const w = mid.getDay();
+            if (w !== 0 && w !== 6 && !set.has(key(mid.getMonth() + 1, mid.getDate()))) {
+                set.add(key(mid.getMonth() + 1, mid.getDate()));
+            }
+        }
+    }
+    _jpHolidayCache[year] = set;
+    return set;
+}
+function dayTypeOfDate(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    if (dow === 0 || dow === 6) return "休日";
+    return jpHolidaySet(y).has(m + "/" + d) ? "休日" : "平日";
+}
+function trainDayMatches(train, dateStr) {
+    if (!train.day) return true;
+    return train.day === dayTypeOfDate(dateStr);
+}
 function trainRunsOnLine(train, lineName, dateStr) {
+    if (!trainDayMatches(train, dateStr)) return false;
     let onlyDates = null;
     for (const rule of OPS.rules || []) {
         if (rule.line && rule.line !== lineName) continue;
@@ -462,6 +514,8 @@ function chainLegs(lineName, train) {
     return legs;
 }
 function canonicalStations(trains) {
+    // 銀鳥の吉野〜石津リンク（中倉線.json格納）は駅並びの対象外
+    trains = trains.filter(t => !(t.name === "銀鳥" && t.stops.some(s => s.station === "石津")));
     let best = null;
     for (const t of trains) {
         if (t.direction === "下り" && (!best || t.stops.length > best.stops.length)) best = t;
@@ -483,7 +537,7 @@ function canonicalStations(trains) {
     const rows = seqOf(best);
     if (reversed) rows.reverse();
     // 最長列車だけでは全駅をカバーできない路線がある（扶桑本線は区間別ファイルの
-    // 断片列車が混ざり、最長列車=特急の停車駅しか並ばない／田原線は直通リンク列車が最長）。
+    // 断片列車が混ざり、最長列車=特急の停車駅しか並ばない）。
     // 他の列車にしか出てこない駅を、各列車の運行順序と矛盾しない位置へ差し込んで全駅を並べる。
     const inRows = new Set(rows);
     let idxOf = new Map();
@@ -639,7 +693,18 @@ function carCountFor(train) {
     if (nm === "銀鳥") return 10;
     if (nm === "天空") return 10;
     if (nm === "黒崎ライナー" || nm === "Mライナー") return 8;
-    if (nm.includes("ナイトライナー")) return 5;
+    if (nm.includes("ナイトライナー")) {
+        // 2026-12-17決定: 中央・拠点・朝日の3系統併結（各5両）
+        if (lineName === "黒崎小岩ライン") {
+            if (train.direction === "下り") {
+                if (nm === "ナイトライナー朝日") return "5両（新赤倉〜有坂は併結10両、有坂〜東秋津は併結15両）";
+                return "5両（有坂〜東秋津は併結15両、東秋津〜今宮は併結10両）";
+            }
+            if (nm === "ナイトライナー中央") return "5両（単独運転）";
+            return "5両（東秋津〜新赤倉は併結10両）";
+        }
+        return 5;
+    }
     switch (lineName) {
         case "中央高速線":
             if (nm === "すいせい" || nm === "うみかぜ") return 12;
@@ -647,7 +712,7 @@ function carCountFor(train) {
             return null;
         case "今宮高速線":
             return 12;
-        case "中央線":
+        case "中倉線":
             if (type === "各停") return hits("有坂", "高山") ? 10 : 6;
             return null;
         case "黒崎小岩ライン":
@@ -656,7 +721,7 @@ function carCountFor(train) {
                 const tod = evs[0].t % 1440;
                 return (tod < 480 || tod >= 1260) ? 7 : 14;
             }
-            if (["準急", "急行", "通急", "快急"].includes(type)) return 15;
+            if (["準急", "急行", "通急", "快急", "通快", "空快"].includes(type)) return 15;
             if (type === "普通") return 5;
             if (type === "各停") {
                 if (hits("新赤倉", "有坂")) return 15;
@@ -698,8 +763,6 @@ function carCountFor(train) {
         case "河田線":
             return type === "普通" ? 8 : null;
         case "山北線":
-            return type === "各停" ? 5 : null;
-        case "田原線":
             return type === "各停" ? 5 : null;
         case "秋川本線":
             return (type === "回送" || type === "試運転") ? null : 10;
@@ -790,7 +853,7 @@ function buildCard(train) {
         meta += "<div><span>直通運転</span>" + hops.join("、") + "</div>";
     }
     const cars = carCountFor(train);
-    if (cars) meta += "<div><span>両数</span>" + cars + "両</div>";
+    if (cars) meta += "<div><span>両数</span>" + cars + (String(cars).includes("両") ? "" : "両") + "</div>";
     meta += "<div><span>現在位置</span>" + (pos ? pos.state : "運転を終了しました") + "</div>";
     document.getElementById("tcMeta").innerHTML = meta;
     // 停車駅一覧は直通先までつなげて表示する（接続駅は着・発を1行にまとめる）

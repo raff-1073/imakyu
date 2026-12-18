@@ -1,5 +1,9 @@
 console.log("乗換検索JS起動！");
 
+// 運賃アイコン（Lucide風SVG。絵文字は使わない: design.md §4）
+const FARE_ICON = `<span class="pictogram" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>`;
+
+
 let trains = [];
 
 // 運転日（臨時列車・運休）の設定。同梱の operations.json と、この端末で
@@ -35,6 +39,68 @@ function opsDateMatch(dates, dateStr){
     return false;
 }
 
+// ===== 平日／休日ダイヤ判定 =====
+// 列車データの day（"平日"／"休日"）と日付を照合する。土日と日本の祝日
+// （振替休日・国民の休日を含む）は休日ダイヤ扱い。day の無い列車は毎日運転。
+const _jpHolidayCache = {};
+function jpHolidaySet(year) {
+    if (_jpHolidayCache[year]) return _jpHolidayCache[year];
+    const set = new Set();
+    const key = (m, d) => m + "/" + d;
+    const add = (m, d) => set.add(key(m, d));
+    const nthMonday = (m, n) => {
+        const w = new Date(year, m - 1, 1).getDay();
+        return 1 + ((8 - w) % 7) + (n - 1) * 7;
+    };
+    add(1, 1);
+    add(1, nthMonday(1, 2));
+    add(2, 11);
+    add(2, 23);
+    add(3, Math.floor(20.8431 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(4, 29);
+    add(5, 3); add(5, 4); add(5, 5);
+    add(7, nthMonday(7, 3));
+    add(8, 11);
+    add(9, nthMonday(9, 3));
+    add(9, Math.floor(23.2488 + 0.242194 * (year - 1980)) - Math.floor((year - 1980) / 4));
+    add(10, nthMonday(10, 2));
+    add(11, 3);
+    add(11, 23);
+    const base = new Set(set);
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const date = new Date(year, m - 1, d);
+        if (date.getDay() === 0) {
+            const next = new Date(date);
+            do { next.setDate(next.getDate() + 1); } while (set.has(key(next.getMonth() + 1, next.getDate())));
+            set.add(key(next.getMonth() + 1, next.getDate()));
+        }
+    }
+    for (const k of [...base]) {
+        const [m, d] = k.split("/").map(Number);
+        const mid = new Date(year, m - 1, d + 1);
+        const after = new Date(year, m - 1, d + 2);
+        if (base.has(key(after.getMonth() + 1, after.getDate()))) {
+            const w = mid.getDay();
+            if (w !== 0 && w !== 6 && !set.has(key(mid.getMonth() + 1, mid.getDate()))) {
+                set.add(key(mid.getMonth() + 1, mid.getDate()));
+            }
+        }
+    }
+    _jpHolidayCache[year] = set;
+    return set;
+}
+function dayTypeOfDate(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    if (dow === 0 || dow === 6) return "休日";
+    return jpHolidaySet(y).has(m + "/" + d) ? "休日" : "平日";
+}
+function trainDayMatches(train, dateStr) {
+    if (!train.day) return true;
+    return train.day === dayTypeOfDate(dateStr);
+}
+
 function opsRuleMatches(rule, train){
     if(rule.line && rule.line !== train.line){
         return false;
@@ -56,6 +122,9 @@ function opsRuleMatches(rule, train){
 
 // その列車が dateStr に運転するかどうか
 function trainRunsOn(train, dateStr){
+    if(!trainDayMatches(train, dateStr)){
+        return false;
+    }
     let onlyDates = null;
     for(const rule of OPS.rules || []){
         if(!opsRuleMatches(rule, train)){
@@ -255,9 +324,9 @@ async function loadTrains(){
     const files = [
 
         {
-            file:"中央線.json",
-            name:"中央線",
-            code:"IC"
+            file:"中倉線.json",
+            name:"中倉線",
+            code:"NK"
         },
 
         {
@@ -342,12 +411,6 @@ async function loadTrains(){
             file:"秋川本線.json",
             name:"秋川本線",
             code:"AW"
-        }
-
-        ,{
-            file:"田原線.json",
-            name:"田原線",
-            code:"TA"
         }
 
         ,{
@@ -724,12 +787,12 @@ function getFare(distanceKm){
 // IC運賃も会社ごとに ×0.99 して合算する。
 // =====================
 const LINE_COMPANY = {
-    "中央線":"今急","今宮本線":"今急","松代線":"今急","中央高速線":"今急",
+    "中倉線":"今急","今宮本線":"今急","松代線":"今急","中央高速線":"今急",
     "今宮高速線":"今急","吉田線":"今急","吉野線":"今急","大川線":"今急",
     "大野線":"今急","朝日線・小出線":"今急","水上線・西田線":"今急","青山線":"今急",
     "秋川本線":"今急","横倉空港線・河合本線・横倉スカイアクセス線":"今急",
     "黒崎小岩ライン":"今急",
-    "田原線":"西中","北倉線":"西中","多田本線":"西中","新沢線":"西中",
+    "北倉線":"西中","多田本線":"西中","新沢線":"西中",
     "河田線":"西中","山北線":"西中",
     "和阪線":"横倉","浜田本線":"横倉","扶桑本線":"横倉","浜見線":"横倉",
     "森浜線":"横倉","赤倉本線":"横倉","赤倉港線":"横倉","新拠点線":"横倉",
@@ -740,13 +803,13 @@ const LINE_COMPANY = {
 };
 
 // 路線の中に会社境界がある路線。
-// sideKm未満（田原線は以下）の駅側が sideCompany、境界駅より先が otherCompany。
+// sideKm未満（sideInclusiveの場合は以下）の駅側が sideCompany、境界駅より先が otherCompany。
 // boundary は距離の分割点になる駅。
 const COMPANY_SPLIT = {
-    // 赤倉都市線区間（新赤倉〜有坂）は横倉電鉄。有坂のkm=59が境界
-    "黒崎小岩ライン": { boundary:"有坂", sideKm:59, sideInclusive:false, sideCompany:"横倉", otherCompany:"今急" },
-    // 田原線（水谷〜田原市）は西中電鉄。田原市より先（吉田線・中央線方面）は今急
-    "田原線": { boundary:"田原市", sideKm:23, sideInclusive:true, sideCompany:"西中", otherCompany:"今急" }
+    // 赤倉都市線区間（新赤倉〜有坂）は横倉電鉄。有坂のkm=32が境界
+    "黒崎小岩ライン": { boundary:"有坂", sideKm:32, sideInclusive:false, sideCompany:"横倉", otherCompany:"今急" },
+    // 吉田線の田原市〜水谷（旧田原線区間）は西中電鉄。田原市以西（吉野方面）は今急
+    "吉田線": { boundary:"田原市", sideKm:60, sideInclusive:true, sideCompany:"今急", otherCompany:"西中" }
 };
 
 function companySideOf(split, km){
@@ -781,7 +844,7 @@ function legCompanyKm(leg){
     }
     const parts = rangeCompanyKm(line, leg.from, leg.to);
     if(!parts) return null;
-    // km軸の分解合計がレグ距離とずれる場合（田原線の軸の折り返し等）は
+    // km軸の分解合計がレグ距離とずれる場合は
     // レグ距離に合わせて按分せず、境界までの距離を優先して残りをもう一方にする
     const sum = parts.reduce((acc, x) => acc + x.km, 0);
     if(sum !== d && parts.length === 2){
@@ -833,7 +896,7 @@ function fareChips(legs){
         if(!parts){
 
             return `<span class="summary-chip">
-💴 ---
+${FARE_ICON}---
 </span>`;
 
         }
@@ -853,7 +916,7 @@ function fareChips(legs){
     if(!breakdown){
 
         return `<span class="summary-chip">
-💴 ---
+${FARE_ICON}---
 </span>`;
 
     }
@@ -865,7 +928,7 @@ function fareChips(legs){
         breakdown.reduce((acc, b) => acc + b.icFare, 0);
 
     return `<span class="summary-chip">
-💴 ${fare.toLocaleString()}円
+${FARE_ICON}${fare.toLocaleString()}円
 </span>
 
 <span class="summary-chip">
@@ -992,7 +1055,7 @@ const ORDINARY_NOBLE_TABLE = [
 ];
 
 const ORDINARY_NOBLE_TYPES = [
-    "準急", "急行", "通急", "快急"
+    "準急", "急行", "通急", "快急", "通快", "空快"
 ];
 
 // ライナー（黒崎ライナー・Mライナー）は一律料金
@@ -1167,6 +1230,11 @@ function legLineCode(leg) {
 
 // 乗車区間が跨ぐ正式路線名を進行方向順に返す。複数なら末尾に「直通」を付ける。
 function legLineLabel(leg) {
+    // 銀鳥の吉野〜石津は貨物線経由のリンク区間（データ上は中倉線.jsonに格納）
+    if (leg.train.name === "銀鳥" && leg.train.line === "中倉線" &&
+        ((leg.from === "吉野" && leg.to === "石津") || (leg.from === "石津" && leg.to === "吉野"))) {
+        return "貨物線経由";
+    }
     if (leg.train.line === "磯電線・技輪ドーム線・拠点小岩ライン") {
         const cls = isoSegClass(leg);
         const names = [];
@@ -1624,12 +1692,12 @@ const SPLIT_STATION_GROUPS = {
     "石川": [["吉田線"], ["水上線・西田線"]],
     "西吉田": [["大川線"], ["水上線・西田線"]],
     "小島": [["朝日線・小出線"], ["水上線・西田線"]],
-    "飯田": [["中央線"], ["中央高速線"], ["浜田本線"]],
+    "飯田": [["中倉線"], ["中央高速線"], ["浜田本線"]],
     "亀山": [["今宮本線"], ["新沢線"]],
     "中野": [["水上線・西田線"], ["吹雪環状線"]],
-    "川内": [["中央線"], ["扶桑本線", "浜田本線"]],
-    "倉田": [["中央線"], ["小岩線・小阪線"]],
-    "小川町": [["中央線"], ["拠点本線"]],
+    "川内": [["中倉線"], ["扶桑本線", "浜田本線"]],
+    "倉田": [["中倉線"], ["小岩線・小阪線"]],
+    "小川町": [["中倉線"], ["拠点本線"]],
     "森山": [["水上線・西田線"], ["横倉空港線（横倉）"]],
     "森田": [["水上線・西田線"], ["浜田本線"]],
     "多田": [["今宮本線"], ["浜田本線"]],
@@ -1641,7 +1709,7 @@ const SPLIT_STATION_GROUPS = {
     "山下": [["北倉線"], ["河津高速線・拠点高速線", "赤津線"]],
     "新川": [["多田本線"], ["吹雪環状線"]],
     "田中": [["河田線"], ["赤津線"]],
-    "関原": [["中央線"], ["今宮本線"]]
+    "関原": [["中倉線"], ["今宮本線"]]
 };
 
 const SPLIT_STATIONS =
@@ -2526,7 +2594,7 @@ function createRouteCard(result){
     if(summary===null){
 
         fareHtml =
-            `<div class="rc-fare-detail">💴 運賃は表示できません</div>`;
+            `<div class="rc-fare-detail">${FARE_ICON}運賃は表示できません</div>`;
 
     }
     else if(!summary.hasExpress && !summary.hasLimited && summary.linerFee===0){

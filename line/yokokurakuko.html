@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>横倉空港線｜路線・駅情報｜今急電鉄</title>
+    <title>横倉スカイアクセス線｜路線・駅情報｜今急電鉄</title>
         <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -31,14 +31,17 @@
 
 </header>
 
-
 <section class="line-page">
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">ホーム</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><a href="../route.html">路線・駅</a><span class="breadcrumb-sep" aria-hidden="true">＞</span><span aria-current="page">横倉スカイアクセス線</span>
+    </nav>
 
     <div class="line-header route-is">
         <span>IS</span>
         <div>
-            <h2>横倉空港線</h2>
-            <p>松川市・松川橋と横倉市・横倉空港を結ぶ空港アクセス路線です。</p>
+            <h2>横倉スカイアクセス線</h2>
+            <p>松川橋〜横倉空港を結ぶ路線です。横倉空港から第一拠点方面は横倉空港線です。</p>
         </div>
     </div>
 
@@ -50,194 +53,116 @@
 
         <div>
             <strong>駅数</strong>
-            <p>11</p>
+            <p>17</p>
         </div>
 
         <div>
             <strong>路線延長</strong>
-            <p>16.8km</p>
+            <p>33.0km</p>
         </div>
     </div>
 
     <div class="line-station-list">
         <h3>駅一覧</h3>
-
+        <div class="table-scroll">
         <table>
             <thead>
                 <tr>
-                    <th>駅番号</th>
-                    <th>駅名</th>
-                    <th>停車種別</th>
-                    <th>乗り換え</th>
+                    <th class="col-station-number">駅番号</th>
+                    <th class="col-station-name">駅名</th>
+                    <th class="col-transfer">乗り換え</th>
                 </tr>
             </thead>
 
             <tbody>
-                 <tr>
-                    <td></td>
-                    <td></td>
-                     <td>↑黒崎小岩ラインに直通運転</td>
-                    <td></td>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-ik">IK-35</span></td>
+                    <td class="col-station-name"><a href="../station/matsukawabashi-sta.html" class="station-name"><span class="station-kanji">松川橋</span><span class="station-kana">まつかわばし</span></a></td>
+                    <td class="col-transfer"><a href="imamiya-kosoku.html">今宮高速線</a>・<a href="kyotenkoiwa.html">拠点小岩ライン</a>・<a href="kurosakikoiwa.html">黒崎小岩ライン</a></td>
                 </tr>
                 <tr>
-                    <td><span class="station-number number-is">IS-01</span></td>
-                     <td>
-                      <a href="../station/matsukawabashi-sta.html" class="station-name">
-                        <span class="station-kanji">松川橋</span>
-                        <span class="station-kana">まつかわばし</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type airport-rapid">空港快速</span>
-                     </td>
-                    <td>黒崎小岩ライン・拠点小岩ライン・高速線</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-02</span></td>
+                    <td class="col-station-name"><a href="../station/nitta-sta.html" class="station-name"><span class="station-kanji">新田</span><span class="station-kana">にった</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-02</span></td>
-                    <td>
-                      <a href="../station/nitta-sta.html" class="station-name">
-                        <span class="station-kanji">新田</span>
-                        <span class="station-kana">にった</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-03</span></td>
+                    <td class="col-station-name"><a href="../station/itsugaoka-sta.html" class="station-name"><span class="station-kanji">五ヶ岡</span><span class="station-kana">いつがおか</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-03</span></td>
-                    <td>
-                      <a href="../station/itsugaoka-sta.html" class="station-name">
-                        <span class="station-kanji">五ヶ岡</span>
-                        <span class="station-kana">いつがおか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-04</span></td>
+                    <td class="col-station-name"><a href="../station/sakawa-sta.html" class="station-name"><span class="station-kanji">酒川</span><span class="station-kana">さかわ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-04</span></td>
-                    <td>
-                      <a href="../station/sakawa-sta.html" class="station-name">
-                        <span class="station-kanji">酒川</span>
-                        <span class="station-kana">さかわ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-05</span></td>
+                    <td class="col-station-name"><a href="../station/senjyumizube-sta.html" class="station-name"><span class="station-kanji">千住水戸</span><span class="station-kana">せんじゅうみずべ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-05</span></td>
-                    <td>
-                      <a href="../station/senjyumizube-sta.html" class="station-name">
-                        <span class="station-kanji">千住水戸</span>
-                        <span class="station-kana">せんじゅうみずべ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-06</span></td>
+                    <td class="col-station-name"><a href="../station/minamimizube-sta.html" class="station-name"><span class="station-kanji">南水戸</span><span class="station-kana">みなみみずべ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-06</span></td>
-                    <td>
-                      <a href="../station/minamimizube-sta.html" class="station-name">
-                        <span class="station-kanji">南水戸</span>
-                        <span class="station-kana">みなみみずべ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-07</span></td>
+                    <td class="col-station-name"><a href="../station/sakuradai-sta.html" class="station-name"><span class="station-kanji">桜台</span><span class="station-kana">さくらだい</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-07</span></td>
-                    <td>
-                      <a href="../station/sakuradai-sta.html" class="station-name">
-                        <span class="station-kanji">桜台</span>
-                        <span class="station-kana">さくらだい</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type airport-rapid">空港快速</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-08</span></td>
+                    <td class="col-station-name"><a href="../station/shinsakuradai-sta.html" class="station-name"><span class="station-kanji">新桜台</span><span class="station-kana">しんさくらだい</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-08</span></td>
-                    <td>
-                      <a href="../station/shinsakuradai-sta.html" class="station-name">
-                        <span class="station-kanji">新桜台</span>
-                        <span class="station-kana">しんさくらだい</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-09</span></td>
+                    <td class="col-station-name"><a href="../station/chikusa-sta.html" class="station-name"><span class="station-kanji">築佐</span><span class="station-kana">ちくさ</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-09</span></td>
-                    <td>
-                      <a href="../station/chikusa-sta.html" class="station-name">
-                        <span class="station-kanji">築佐</span>
-                        <span class="station-kana">ちくさ</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-10</span></td>
+                    <td class="col-station-name"><a href="../station/yokosaka-sta.html" class="station-name"><span class="station-kanji">横坂</span><span class="station-kana">よこさか</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-10</span></td>
-                    <td>
-                      <a href="../station/yokosaka-sta.html" class="station-name">
-                        <span class="station-kanji">横坂</span>
-                        <span class="station-kana">よこさか</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                    </td>
-                    <td>-</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-11</span></td>
+                    <td class="col-station-name"><a href="../station/kunibunshinden-sta.html" class="station-name"><span class="station-kanji">国分新田</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-
                 <tr>
-                    <td><span class="station-number number-is">IS-11</span></td>
-                    <td>
-                      <a href="../station/yokokurakuko-sta.html" class="station-name">
-                        <span class="station-kanji">横倉空港</span>
-                        <span class="station-kana">よこくらくうこう</span>
-                      </a>
-                     </td>
-                     <td>
-                        <span class="train-type local">各停</span>
-                        <span class="train-type airport-rapid">空港快速</span>
-                    </td>
-                    <td>横倉空港線(横倉電鉄)・河津高速線</td>
+                    <td class="col-station-number"><span class="station-number number-is">IS-12</span></td>
+                    <td class="col-station-name"><a href="../station/umenokidai-sta.html" class="station-name"><span class="station-kanji">梅の木台</span></a></td>
+                    <td class="col-transfer"></td>
                 </tr>
-                
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-is">IS-13</span></td>
+                    <td class="col-station-name"><a href="../station/minamikobayashi-sta.html" class="station-name"><span class="station-kanji">南小林</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-is">IS-14</span></td>
+                    <td class="col-station-name"><a href="../station/hiwamochi-sta.html" class="station-name"><span class="station-kanji">檜持</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-is">IS-15</span></td>
+                    <td class="col-station-name"><a href="../station/yakuzen-sta.html" class="station-name"><span class="station-kanji">薬膳</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-is">IS-16</span></td>
+                    <td class="col-station-name"><a href="../station/rinku-wingpark-sta.html" class="station-name"><span class="station-kanji">臨空ウィングパーク</span></a></td>
+                    <td class="col-transfer"></td>
+                </tr>
+                <tr>
+                    <td class="col-station-number"><span class="station-number number-is">IS-17</span></td>
+                    <td class="col-station-name"><a href="../station/yokokurakuko-sta.html" class="station-name"><span class="station-kanji">横倉空港</span><span class="station-kana">よこくらくうこう</span></a></td>
+                    <td class="col-transfer"><a href="yokokura-kuko-yokokura.html">横倉空港線</a>・<a href="kawazu-kyoten-kosoku.html">河津高速線・拠点高速線</a></td>
+                </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
 </section>
@@ -253,23 +178,13 @@
 
         <div class="footer-links">
             <div>
-                <h3>企業情報</h3>
-                <a href="#">会社情報</a>
-                <a href="#">採用情報</a>
-                <a href="#">ニュースリリース</a>
-            </div>
-
-            <div>
                 <h3>ご利用案内</h3>
-                <a href="#">運賃・きっぷ</a>
-                <a href="#">時刻表</a>
-                <a href="#">駅情報</a>
+                <a href="../timetable.html">時刻表</a>
+                <a href="../route.html">駅情報</a>
             </div>
 
             <div>
                 <h3>サイトについて</h3>
-                <a href="#">利用規約</a>
-                <a href="#">プライバシーポリシー</a>
                 <a href="../contact.html">お問い合わせ</a>
             </div>
         </div>
@@ -285,7 +200,6 @@
 <script>
 window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (window.scrollY > 100) {
         header.classList.add("shrink");
     } else {
@@ -293,3 +207,5 @@ window.addEventListener("scroll", function () {
     }
 });
 </script>
+</body>
+</html>
