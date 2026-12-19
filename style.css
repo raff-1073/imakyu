@@ -2723,3 +2723,68 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .station-line-name{ color:var(--color-text-faint); }
 .seat.reserved, .select-train-button.disabled{ color:#E8E8E8; }
 .room.reserved{ color:#E8E8E8; }
+
+/* === スマホ表レイアウト修正 2026-12-19 ===
+   旧モバイル指定（.station-info-block th/td{display:block}）が
+   駅設備（2列）・周辺情報（3列）のセルまで縦積みにしていたため、
+   表形式のものは table-cell に戻し、文字と余白をスマホ向けに縮める */
+@media (max-width: 768px){
+    .station-page, .line-page{ width:94%; }
+    .station-info-block{ padding:18px 14px; }
+    .station-info-block h3{ font-size:20px; margin-bottom:12px; }
+
+    .facility-check-table th, .facility-check-table td,
+    .nearby-table th, .nearby-table td,
+    .platform-table th, .platform-table td{
+        display:table-cell;
+        width:auto;
+    }
+
+    /* 駅設備：2列のまま収める */
+    .facility-check-table{ table-layout:fixed; }
+    .facility-check-table th{ font-size:13px; padding:8px 4px 4px; }
+    .facility-check-table td{ padding:4px 4px 10px; }
+    .facility-check-table .available,
+    .facility-check-table .unavailable{ font-size:15px; }
+
+    /* 周辺情報：施設・出口・所要時間の3列 */
+    .nearby-table{ table-layout:fixed; }
+    .nearby-table th{ font-size:12.5px; padding:8px 6px; }
+    .nearby-table td{
+        font-size:13.5px; padding:9px 6px;
+        line-height:1.5; overflow-wrap:anywhere;
+    }
+    .nearby-table th:nth-child(1), .nearby-table td:nth-child(1){ width:50%; }
+    .nearby-table th:nth-child(2), .nearby-table td:nth-child(2){ width:20%; }
+    .nearby-table th:nth-child(3), .nearby-table td:nth-child(3){ width:30%; }
+
+    /* のりば案内：番線＋方面の2列 */
+    .platform-table th{ width:64px; font-size:14px; padding:10px 8px; }
+    .platform-table td{ font-size:14px; padding:10px 8px; line-height:1.55; }
+
+    /* 路線ページ駅一覧：乗り換え列を広く、文字は小さく */
+    .line-station-list{ padding:16px 12px; }
+    .line-station-list h3{ font-size:22px; margin-bottom:12px; }
+    .line-station-list th{ font-size:13px; padding:9px 6px; }
+    .line-station-list td{ font-size:13.5px; padding:9px 6px; }
+    .line-station-list th.col-station-number,
+    .line-station-list td.col-station-number{ width:74px; }
+    .line-station-list th.col-station-name,
+    .line-station-list td.col-station-name{ width:30%; }
+    .line-station-list td.col-transfer{ line-height:1.55; }
+    .line-station-list .station-number{ font-size:12px; padding:4px 6px; }
+    .line-station-list .station-kanji{ font-size:17px; }
+    .line-station-list .station-kana{ font-size:11.5px; }
+
+    /* 路線・駅ページの主要駅一覧：横スクロールなしで収める */
+    .station-list{ overflow-x:visible; }
+    .station-list table{ min-width:0; font-size:13.5px; }
+    .station-list th{ padding:9px 8px; }
+    .station-list td{ padding:10px 8px; line-height:1.55; }
+    .station-list .station-number{ font-size:11.5px; padding:3px 5px; }
+
+    /* セレストクラス料金表 */
+    .celeste-fare-table th, .celeste-fare-table td{
+        font-size:13px; padding:10px 8px; line-height:1.5;
+    }
+}

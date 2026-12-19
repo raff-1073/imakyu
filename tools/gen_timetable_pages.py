@@ -65,9 +65,35 @@ NAMED_EXPRESS_TYPES = {"秋津", "すいせい", "横倉", "うみ", "きぼ", "
 NAME_HEAD_KANA = {"秋津": "あ", "横倉": "よ", "空港": "く", "赤城": "あ",
                   "加賀": "か", "春": "は", "天空": "て", "銀鳥": "ぎ"}
 LOCAL_TYPES = {"各停", "普通"}
+# 時刻表に出さない種別。臨時列車（臨時・臨特急・臨寝特・臨横倉など
+# 種別が「臨」で始まるもの）は出さない（2026-12-19悠征指示）
+HIDDEN_TYPES = {"回送", "試運転", "試", "貨物"}
+
+def is_hidden(train):
+    ty = train.get("type") or ""
+    return ty in HIDDEN_TYPES or ty.startswith("臨")
 # 高速線（2026-12-18悠征指示: 下線なし、特〇ではなく〇のみ。
 # 例: す＝すいせい）
 HIGH_SPEED_LINES = {"中央高速線", "今宮高速線", "河津高速線・拠点高速線"}
+# 高速線は列車名ごとに色分け（2026-12-19悠征指示）。
+# 中央・今宮は列車位置ページ（location.html）の既存色に合わせる
+HIGH_SPEED_NAME_COLORS = {
+    "すいせい": "#d9001b", "てんりゅう": "#009b8f",
+    "うみかぜ": "#1b9bd8", "しまなみ": "#f08300",
+    "うみくら": "#1b9bd8", "きぼう": "#f08300",
+    "秋津": "#d9001b", "横倉": "#7c3aed", "空港": "#0284c7",
+}
+# 種別の正式名称（列車情報ページの表示名用。2026-12-19悠征指示）
+FORMAL_TYPE_NAMES = {
+    "各停": "各駅停車", "普通": "普通", "準急": "準急", "急行": "急行",
+    "快速": "快速", "快急": "快速急行", "空快": "空港快速",
+    "通快": "通勤快速", "特快": "特別快速", "ホ快速": "ホーム快速",
+    "ホリ快": "ホリデー快速", "休快速": "休日快速",
+    "特急": "特急", "臨特急": "臨時特急",
+    "寝特": "寝台特急", "臨寝特": "臨時寝台特急",
+    "ライ": "ライナー", "ライナー": "ライナー",
+    "臨時": "臨時", "フェリー": "フェリー",
+}
 
 
 def is_high_speed(line, label):
@@ -195,6 +221,8 @@ def build_through_maps(by_line):
             evs = [(st, m) for st, m in evs if m is not None]
             if line == "和阪線" and t.get("name") == "天空":
                 continue
+            if is_hidden(t):
+                continue
             if len(evs) >= 2:
                 items.append(dict(line=line, idx=idx, train=t,
                                   fs=evs[0][0], fm=evs[0][1],
@@ -273,17 +301,25 @@ def canonical_stations(trains):
 
 
 def train_label(train, line):
+    """列車情報ページ等の表示名。種別は正式名称（快急→快速急行など）、
+    高速線は列車名＋号数、ライナーは名前のみ（「ライ 黒崎ライナー」にしない）。
+    2026-12-19悠征指示。"""
     ty, nm = train.get("type") or "", train.get("name") or ""
-    if line == "中央高速線":
-        try:
-            tid = int(train.get("id"))
-        except (TypeError, ValueError):
-            tid = None
-        if tid is not None and 1000 <= tid <= 4999:
-            return f"{nm}{tid % 1000}号"
-    if nm and ty and not nm.startswith(ty):
-        return f"{ty} {nm}"
-    return nm or ty
+    if line in HIGH_SPEED_LINES and nm:
+        m = re.match(r"(\d+)", str(train.get("id") or ""))
+        if m:
+            num = int(m.group(1))
+            if line == "中央高速線" and 1000 <= num <= 4999:
+                num %= 1000
+            prefix = "臨時" if ty.startswith("臨") else ""
+            return f"{prefix}{nm}{num}号"
+        return nm
+    if nm and "ライナー" in nm:
+        return nm
+    formal = FORMAL_TYPE_NAMES.get(ty, ty)
+    if nm and formal and not nm.startswith(formal) and nm != ty:
+        return f"{formal}{nm}"
+    return nm or formal
 
 
 def is_limited(train):
@@ -291,7 +327,11 @@ def is_limited(train):
         train.get("type") in ("特急", "臨特急")
 
 
-def type_color(train):
+def type_color(train, high_speed=False):
+    if high_speed:
+        c = HIGH_SPEED_NAME_COLORS.get(train.get("name") or "")
+        if c:
+            return c
     if is_limited(train):
         return TYPE_COLORS["特急"]
     return TYPE_COLORS.get(train.get("type")) or "#607d8b"
@@ -376,7 +416,7 @@ def departures_all(by_line, nxt, prv, line, orig_map):
     out = {"下り": defaultdict(list), "上り": defaultdict(list)}
     for idx, t in enumerate(by_line[line]):
         direction = t.get("direction")
-        if direction not in out or t.get("type") in ("回送", "試運転"):
+        if direction not in out or is_hidden(t):
             continue
         timed = [(ri, s) for ri, s in enumerate(t["stops"])
                  if parse_time(s["time"]) is not None]
@@ -434,13 +474,50 @@ FOOTER = """<footer class="site-footer">
 </footer>"""
 
 
+def representative_terminals(boards, fallback, station):
+    """方向ごとの方面代表駅を行先から生成する。
+
+    区分終端駅（fallback）行きが実際にあればそれを代表とし、無ければ
+    最も多い行先（同数なら所要時間が長い方）を代表とする。
+    boards: {day: {方向: [発車...]}}、fallback: {方向: 区分終端駅}
+    """
+    out = {}
+    for direction in ("下り", "上り"):
+        deps = [d for day in boards for d in boards[day][direction]]
+        fb = fallback.get(direction) or ""
+        if not deps:
+            out[direction] = fb
+            continue
+        dests = Counter(d["dest"] for d in deps if d["dest"] != station)
+        if fb and fb != station and fb in dests:
+            out[direction] = fb
+        elif dests:
+            def longest(dest):
+                best = 0
+                for d in deps:
+                    if d["dest"] != dest:
+                        continue
+                    times = [parse_time(s["time"]) for s in d["train"]["stops"]]
+                    times = [t for t in times if t is not None]
+                    if times:
+                        dur = (times[-1] - d["sort_min"] % 1440) % 1440
+                        best = max(best, dur)
+                return best
+            out[direction] = max(dests, key=lambda x: (dests[x], longest(x)))
+        else:
+            out[direction] = fb
+    return out
+
+
 def board_html(line, station, direction, terminal, deps, day_label,
                label_override=None):
     label = label_override or board_label(line, station, direction)
     high_speed = is_high_speed(line, label)
     color = LABEL_COLORS.get(label, LINE_COLOR[line])
     if not deps:
-        return (f'<div class="tt-empty">{esc(direction)}（{esc(terminal)}方面）に'
+        where = (f"（{esc(terminal)}方面）"
+                 if terminal and terminal != station else "")
+        return (f'<div class="tt-empty">{esc(direction)}{where}に'
                 f'発車する列車はありません。</div>')
     dest_count = Counter(d["dest"] for d in deps)
     primary = dest_count.most_common(1)[0][0]
@@ -464,7 +541,7 @@ def board_html(line, station, direction, terminal, deps, day_label,
         for d in by_hour[hour]:
             t = d["train"]
             is_local = t.get("type") in LOCAL_TYPES
-            mc = "" if is_local else type_color(t)
+            mc = "" if is_local else type_color(t, high_speed)
             # 時刻の上: 種別文字（種別色）＋行先マーク（灰色）。
             # 各停は行先のみ（2026-12-18悠征指定）
             tmark, dmark = type_mark(t, high_speed), mark_of(d["dest"])
@@ -519,7 +596,7 @@ def board_html(line, station, direction, terminal, deps, day_label,
             mark = type_mark(t, high_speed)
             label = f"{mark}＝{tag}" if mark and mark != tag else tag
         if label not in type_set:
-            type_set[label] = type_color(t)
+            type_set[label] = type_color(t, high_speed)
     legend = ['<div class="board-legend"><div class="bl-row">'
               + ('<span><b>●</b>＝当駅始発</span>'
                  if any(station == (d["origin"] or d["leg_from"]) for d in deps)
@@ -540,29 +617,59 @@ def board_html(line, station, direction, terminal, deps, day_label,
     return "".join(parts)
 
 
-def page_html(label, station, boards, other_labels):
-    """other_labels: [(正式区分名, 色), ...]"""
-    """boards: {day_label: {direction: board_html}} day_label は '毎日' or '平日'/'休日'"""
+def page_html(label, station, boards, other_labels, color="#004A99",
+              terminal=None, has_deps=None):
+    """other_labels: [(正式区分名, 色), ...]
+    boards: {day_label: {direction: board_html}} day_label は '毎日' or '平日'/'休日'
+    terminal: {方向: 代表行先駅}（方面表示用）。has_deps: {方向: 発車有無}。
+    ページ最上部に路線名と下り／上りの方面を表示し、方面タブにも付ける
+    （2026-12-18悠征希望）。発車が無い方向はタブ自体を出さない
+    （2026-12-19悠征指示。上りしかない駅は下りを出さない、逆も同じ）。
+    """
+    terminal = terminal or {}
+    has_deps = has_deps or {}
+    avail_dirs = [d for d in ("下り", "上り") if has_deps.get(d)] or ["下り"]
+    default_dir = avail_dirs[0]
+
+    def dir_name(direction):
+        term = terminal.get(direction) or ""
+        if term:
+            return f"{direction} {term}方面"
+        return direction
+
+    summary_dirs = [dir_name(d) for d in avail_dirs]
+    summary = ('<div class="tt-summary">'
+               f'<span class="tt-summary-line" style="background:{color}">'
+               f'{esc(label)}</span>'
+               + "".join(f'<span class="tt-summary-dir">{esc(x)}</span>'
+                         for x in summary_dirs)
+               + "</div>")
     day_labels = list(boards.keys())
     tabs = []
     if len(day_labels) > 1:
         tabs.append('<div class="tt-tabs" role="tablist">' + "".join(
             f'<button type="button" class="tt-tab" data-day="{esc(d)}">{esc(d)}ダイヤ</button>'
             for d in day_labels) + "</div>")
-    # 上り／下り切替（2026-12-18悠征指示で復活。既定は下り）
+    # 上り／下り切替（2026-12-18悠征指示で復活。既定は発車のある方向。
+    # 発車が無い方向のタブは出さない 2026-12-19悠征指示）
     dir_tabs = ('<div class="tt-tabs tt-dir-tabs" role="tablist" aria-label="方面">'
-                '<button type="button" class="tt-tab tt-dir-tab selected" '
-                'data-dir="下り">下り</button>'
-                '<button type="button" class="tt-tab tt-dir-tab" '
-                'data-dir="上り">上り</button></div>')
+                + "".join(
+                    '<button type="button" class="tt-tab tt-dir-tab'
+                    + (" selected" if d == default_dir else "")
+                    + f'" data-dir="{d}">{esc(dir_name(d))}</button>'
+                    for d in avail_dirs)
+                + "</div>")
     sections = []
     for day in day_labels:
         hidden = "" if day == day_labels[0] else " hidden"
         sections.append(
             f'<div class="tt-day" data-day="{esc(day)}"{hidden}>'
-            f'<div class="tt-dir" data-dir="下り">{boards[day]["下り"]}</div>'
-            f'<div class="tt-dir" data-dir="上り" hidden>{boards[day]["上り"]}</div>'
-            "</div>")
+            + "".join(
+                f'<div class="tt-dir" data-dir="{d}"'
+                + ("" if d == default_dir else " hidden")
+                + f'>{boards[day][d]}</div>'
+                for d in avail_dirs)
+            + "</div>")
     others = ""
     if other_labels:
         links = "".join(
@@ -587,6 +694,7 @@ def page_html(label, station, boards, other_labels):
 <section class="tt-page" data-station="{esc(station)}">
 <p class="tt-crumb"><a href="../../timetable.html">時刻表</a> ＞ {esc(label)} ＞ {esc(station)}駅</p>
 <h2 class="tt-title">{esc(station)}駅　{esc(label)}</h2>
+{summary}
 {''.join(tabs)}
 {dir_tabs}
 {''.join(sections)}
@@ -604,6 +712,9 @@ def page_html(label, station, boards, other_labels):
 TT_CSS = """/* 駅時刻表（事前生成ページ＋検索ページ共通） */
 .tt-page{max-width:920px;margin:0 auto;padding:28px 16px 56px;}
 .tt-title{color:#004A99;font-size:26px;margin:0 0 6px;}
+.tt-summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:8px 0 2px;}
+.tt-summary-line{color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:4px 12px;}
+.tt-summary-dir{background:#eef2f7;border:1px solid #c9d4e2;border-radius:999px;padding:4px 13px;font-size:14px;font-weight:700;color:#10243e;}
 .tt-lead{color:#445;font-size:14px;margin:0 0 18px;}
 .tt-crumb{font-size:13px;color:#678;margin:0 0 8px;}
 .tt-crumb a{color:#004A99;}
@@ -626,7 +737,7 @@ TT_CSS = """/* 駅時刻表（事前生成ページ＋検索ページ共通） *
 .tt-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #c9d4e2;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;color:#10243e;cursor:pointer;text-decoration:none;}
 .tt-chip:hover{border-color:#004A99;}
 .tt-chip .tt-chip-dot{width:12px;height:12px;border-radius:50%;flex:none;}
-.tt-tabs{display:flex;gap:8px;margin:14px 0 4px;}
+.tt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
 .tt-dir-tabs{margin-top:8px;}
 .tt-tab{background:#eef2f7;border:2px solid #c9d4e2;border-radius:999px;padding:7px 20px;font-size:14.5px;font-weight:700;color:#10243e;cursor:pointer;}
 .tt-tab.selected{background:#004A99;border-color:#004A99;color:#fff;}
@@ -945,7 +1056,7 @@ def write_train_details(raw, by_day, orig_map, through, station_labels):
             return link_idx[href]
 
         for orig, t in enumerate(raw[line]):
-            if t.get("type") in ("回送", "試運転"):
+            if is_hidden(t):
                 continue
             if len(_leg_stops(t)) < 2:
                 continue
@@ -1094,26 +1205,34 @@ def main():
                                      if x["section"] == label]
                                  for d in ("下り", "上り")}
                            for day in boards}
+                    terminal = representative_terminals(
+                        sub, KURO_TERMINALS[label], name)
                     rendered = render_boards(line, name, sub,
-                                             KURO_TERMINALS[label], label)
+                                             terminal, label)
+                    has_deps = {d: any(sub[day][d] for day in sub)
+                                for d in ("下り", "上り")}
                     made.append((label, LABEL_COLORS.get(label,
                                                          LINE_COLOR[line]),
-                                 rendered))
+                                 rendered, terminal, has_deps))
                     seen_labels.add(label)
             else:
                 label = page_label(line, name)
                 if label in seen_labels:
                     continue
-                terminal = {"下り": rows[line][-1] if rows[line] else "",
+                fallback = {"下り": rows[line][-1] if rows[line] else "",
                             "上り": rows[line][0] if rows[line] else ""}
+                terminal = representative_terminals(boards, fallback, name)
                 rendered = render_boards(line, name, boards, terminal)
+                has_deps = {d: any(boards[day][d] for day in boards)
+                            for d in ("下り", "上り")}
                 made.append((label,
                              LABEL_COLORS.get(label, LINE_COLOR[line]),
-                             rendered))
+                             rendered, terminal, has_deps))
                 seen_labels.add(label)
-        for label, color, rendered in made:
-            others = [(lb, c) for lb, c, _ in made if lb != label]
-            page = page_html(label, name, rendered, others)
+        for label, color, rendered, terminal, has_deps in made:
+            others = [(lb, c) for lb, c, *_ in made if lb != label]
+            page = page_html(label, name, rendered, others, color,
+                             terminal, has_deps)
             d = os.path.join(OUT_DIR, label)
             os.makedirs(d, exist_ok=True)
             path = os.path.join(d, name + ".html")
@@ -1121,7 +1240,7 @@ def main():
                 f.write(page)
             page_count += 1
             total_bytes += len(page.encode("utf-8"))
-        index[name] = [lb for lb, _, _ in made]
+        index[name] = [lb for lb, *_ in made]
     index = {k: v for k, v in index.items() if v}
 
     # 列車情報ページ（共通1ページ＋クエリ）と列車詳細JS。
