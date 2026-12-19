@@ -622,9 +622,10 @@ def page_html(label, station, boards, other_labels, color="#004A99",
     """other_labels: [(正式区分名, 色), ...]
     boards: {day_label: {direction: board_html}} day_label は '毎日' or '平日'/'休日'
     terminal: {方向: 代表行先駅}（方面表示用）。has_deps: {方向: 発車有無}。
-    ページ最上部に路線名と下り／上りの方面を表示し、方面タブにも付ける
-    （2026-12-18悠征希望）。発車が無い方向はタブ自体を出さない
-    （2026-12-19悠征指示。上りしかない駅は下りを出さない、逆も同じ）。
+    下り／上りの方面は方面タブ（ボタン）だけに書く（2026-12-19悠征指示。
+    上部の路線バッジ＋方面チップはスマホで崩れるため廃止）。
+    発車が無い方向はタブ自体を出さない（上りしかない駅は下りを出さない、逆も同じ）。
+    路線選択（他の路線チップ）は駅名のすぐ下に置く（2026-12-19悠征指示）。
     """
     terminal = terminal or {}
     has_deps = has_deps or {}
@@ -637,13 +638,6 @@ def page_html(label, station, boards, other_labels, color="#004A99",
             return f"{direction} {term}方面"
         return direction
 
-    summary_dirs = [dir_name(d) for d in avail_dirs]
-    summary = ('<div class="tt-summary">'
-               f'<span class="tt-summary-line" style="background:{color}">'
-               f'{esc(label)}</span>'
-               + "".join(f'<span class="tt-summary-dir">{esc(x)}</span>'
-                         for x in summary_dirs)
-               + "</div>")
     day_labels = list(boards.keys())
     tabs = []
     if len(day_labels) > 1:
@@ -676,7 +670,7 @@ def page_html(label, station, boards, other_labels, color="#004A99",
             f'<a class="tt-chip" href="../{quote(lb)}/{quote(station)}.html">'
             f'<span class="tt-chip-dot" style="background:{c}"></span>{esc(lb)}</a>'
             for lb, c in other_labels)
-        others = (f'<div class="tt-step"><div class="tt-step-label">{esc(station)}駅の'
+        others = (f'<div class="tt-step tt-others"><div class="tt-step-label">{esc(station)}駅の'
                   f'他の路線</div><div class="tt-chips">{links}</div></div>')
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -694,11 +688,10 @@ def page_html(label, station, boards, other_labels, color="#004A99",
 <section class="tt-page" data-station="{esc(station)}">
 <p class="tt-crumb"><a href="../../timetable.html">時刻表</a> ＞ {esc(label)} ＞ {esc(station)}駅</p>
 <h2 class="tt-title">{esc(station)}駅　{esc(label)}</h2>
-{summary}
+{others}
 {''.join(tabs)}
 {dir_tabs}
 {''.join(sections)}
-{others}
 <p class="tt-note">※掲載時刻はダイヤに基づく発車時刻です。通過列車は掲載していません。時刻をタップするとその列車の情報ページへ移動します。</p>
 </section>
 </main>
@@ -730,6 +723,7 @@ TT_CSS = """/* 駅時刻表（事前生成ページ＋検索ページ共通） *
 #ttBtn{background:#004A99;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14.5px;cursor:pointer;}
 #ttBtn:hover{background:#0a5cbd;}
 .tt-step{margin-top:18px;}
+.tt-others{margin:12px 0 2px;}
 .tt-step:empty{display:none;}
 .tt-step-label{font-size:13px;font-weight:700;color:#004A99;margin-bottom:8px;}
 .tt-step-label .tt-step-station{color:#10243e;font-size:15px;}

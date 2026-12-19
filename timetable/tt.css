@@ -19,6 +19,7 @@
 #ttBtn{background:#004A99;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14.5px;cursor:pointer;}
 #ttBtn:hover{background:#0a5cbd;}
 .tt-step{margin-top:18px;}
+.tt-others{margin:12px 0 2px;}
 .tt-step:empty{display:none;}
 .tt-step-label{font-size:13px;font-weight:700;color:#004A99;margin-bottom:8px;}
 .tt-step-label .tt-step-station{color:#10243e;font-size:15px;}
