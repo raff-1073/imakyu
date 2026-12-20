@@ -1495,8 +1495,23 @@ _FAC_OKAWA_STAFFED = ("改札外","改札外","〇","×","×","×","×","〇","�
 _FAC_UNMANNED = ("×","×","×","×","×","×","×","×","×","×")
 _FAC_UNMANNED_TOILET = ("改札外","×","×","×","×","×","×","×","×","×")
 _AUTO_TIER_OVERRIDE = {"新松原": "major", "大崎": "mid", "上田": "mid"}
+# 笹山線は笹沢・瑞矢通・北小岩・高白野・平城山以外はド田舎（2026-12-19悠征）。
+# 筒枝〜南北倉の6駅は無人駅で、周辺もダム・湖・峠など名前どおりのものだけ
+SASAYAMA_RURAL_STATIONS = {"筒枝", "藪境", "笹谷ダム", "奥陽湖",
+                           "坂倉台瑞穂峠", "南北倉"}
+SASAYAMA_RURAL_SURROUNDING = {
+    "筒枝": [("バス停", "駅前", "徒歩1分")],
+    "藪境": [("バス停", "駅前", "徒歩1分")],
+    "笹谷ダム": [("笹谷ダム", "駅前", "徒歩5分"), ("バス停", "駅前", "徒歩1分")],
+    "奥陽湖": [("奥陽湖（湖畔）", "駅前", "徒歩3分"), ("バス停", "駅前", "徒歩1分")],
+    "坂倉台瑞穂峠": [("瑞穂峠（登山口）", "駅前", "徒歩10分"),
+                     ("バス停", "駅前", "徒歩1分")],
+    "南北倉": [("バス停", "駅前", "徒歩1分")],
+}
 
 def _auto_tier(name):
+    if name in SASAYAMA_RURAL_STATIONS:
+        return "unmanned"
     if name in _AUTO_TIER_OVERRIDE:
         return _AUTO_TIER_OVERRIDE[name]
     src = PLATFORM_DATA.get(name, {})
@@ -1561,6 +1576,8 @@ OKAWA_MOUNTAIN_STATIONS = set(OKAWA_STATION_ORDER[
     OKAWA_STATION_ORDER.index("畑川"):OKAWA_STATION_ORDER.index("北新城") + 1])
 
 def _auto_surrounding(name):
+    if name in SASAYAMA_RURAL_SURROUNDING:
+        return SASAYAMA_RURAL_SURROUNDING[name]
     if name in OKAWA_MOUNTAIN_STATIONS:
         return [("バス停", "駅前", "徒歩1分")]
     tier = _auto_tier(name)
