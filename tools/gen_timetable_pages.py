@@ -212,6 +212,35 @@ def load_json(name):
         return json.load(f)
 
 
+# ---------- ナイトエクスプレス秋川（定期10号・11号）の明示チェーン ----------
+# 2026-12-20悠征指摘で判明した表示崩れの根本修正。
+# この2本はフラグメント境界が旅客停車駅で接続しないため、下の通常ルール
+# （同名・接続駅一致・30分以内・一意）では連結できない:
+#   10号: 秋川本線1010Mは新熱川（運転停車）で終わり、今宮本線1010Mは
+#         西秋川始発で秋川区間と重複し新熱川〜今宮は全駅通過、
+#         黒崎7009は今宮・新松原・鶴原通過で本小岩が最初の時刻付き停車。
+#         → 対応付けが成立せず、7009が本小岩始発表示になっていた。
+#   11号: 黒崎7006→今宮本線1011Mは今宮で接続するが、今宮本線側は
+#         新熱川（運転停車）を含む秋川区間が全駅通過で西秋川に直行し、
+#         秋川本線1011M（門前台〜西秋川）が孤立していた。
+# そのため列番で明示的に対応付ける（列番は変更しない、2026-12-20確定）。
+# 新熱川は両方向とも運転停車（旅客扱いなし）。10号は0:35発の時刻付き、
+# 11号は時刻なしで「運転停車」と表示する。
+NEXA_NAME = "ナイトエクスプレス秋川"
+NEXA_CHAINS = [
+    [("秋川本線", "1010M"), ("今宮本線", "1010M"),
+     ("黒崎小岩ライン", "7009")],   # 10号 西秋川→有坂
+    [("黒崎小岩ライン", "7006"), ("今宮本線", "1011M"),
+     ("秋川本線", "1011M")],        # 11号 有坂→西秋川
+]
+NEXA_FRAGMENTS = {frag for chain in NEXA_CHAINS for frag in chain}
+
+
+def is_nexa_regular(line, train):
+    return ((line, train.get("id")) in NEXA_FRAGMENTS
+            and (train.get("name") or "") == NEXA_NAME)
+
+
 # ---------- 直通対応付け（旧 timetable.html の buildThroughMaps と同一ルール） ----------
 def build_through_maps(by_line):
     items = []
@@ -221,6 +250,8 @@ def build_through_maps(by_line):
             evs = [(st, m) for st, m in evs if m is not None]
             if line == "和阪線" and t.get("name") == "天空":
                 continue
+            if is_nexa_regular(line, t):
+                continue  # 明示チェーンで対応付ける（通常ルール対象外）
             if is_hidden(t):
                 continue
             if len(evs) >= 2:
@@ -264,6 +295,22 @@ def build_through_maps(by_line):
         if len(cs) == 1:
             nxt[key(a)] = key(cs[0])
             prv[key(cs[0])] = key(a)
+    # ナイトエクスプレス秋川定期2本の明示チェーン（冒頭のNEXA_CHAINS参照）。
+    # フラグメントが見つからない場合は表示崩れが再発するので停止する。
+    for chain in NEXA_CHAINS:
+        keys = []
+        for line, tid in chain:
+            found = [i for i, t in enumerate(by_line.get(line, []))
+                     if t.get("id") == tid
+                     and (t.get("name") or "") == NEXA_NAME]
+            if len(found) != 1:
+                raise ValueError(
+                    f"ナイトエクスプレス秋川フラグメント {line}|{tid} が"
+                    f"{len(found)}本（1本のはず）。列番・データを確認すること")
+            keys.append((line, found[0]))
+        for a, b in zip(keys, keys[1:]):
+            nxt[a] = b
+            prv[b] = a
     return nxt, prv
 
 
@@ -418,6 +465,12 @@ def departures_all(by_line, nxt, prv, line, orig_map):
         direction = t.get("direction")
         if direction not in out or is_hidden(t):
             continue
+        if line == "今宮本線" and t.get("id") == "1010M" \
+                and is_nexa_regular(line, t):
+            # 10号の今宮本線フラグメントは秋川本線区間と重複する西秋川発と
+            # 運転停車の新熱川しか時刻がなく、発車標には出さない
+            # （西秋川発は秋川本線側の発車標に表示される）
+            continue
         timed = [(ri, s) for ri, s in enumerate(t["stops"])
                  if parse_time(s["time"]) is not None]
         events = [s for _, s in timed]
@@ -430,6 +483,8 @@ def departures_all(by_line, nxt, prv, line, orig_map):
         for i in range(len(events) - 1):
             seen[events[i]["station"]] = i
         for station, i in seen.items():
+            if station == "新熱川" and is_nexa_regular(line, t):
+                continue  # 運転停車のため旅客発車として出さない
             mins = parse_time(events[i]["time"])
             raw_idx = timed[i][0]
             # 分岐駅の次には入らない枝線の || エントリが並ぶため飛ばす
@@ -926,9 +981,15 @@ TRAIN_JS = """// 列車情報ページ：停車駅と着/発時刻、駅名タ�
       // 着時刻が無い中間停車駅は発時刻と同じ時刻で表示
       if (arr < 0 && dep >= 0 && i > 0 && i < stops.length - 1) arr = dep;
       var times = "";
-      if (arr >= 0) times += fmt(arr) + "<small>着</small>";
-      if (dep >= 0) times += (times ? "<br>" : "") + fmt(dep) +
-        "<small>発</small>";
+      if (s[4]) {
+        // 運転停車（旅客扱いなし）。時刻があれば発時刻を併記する
+        if (dep >= 0) times += fmt(dep) + "<small>発</small><br>";
+        times += "<small>運転停車</small>";
+      } else {
+        if (arr >= 0) times += fmt(arr) + "<small>着</small>";
+        if (dep >= 0) times += (times ? "<br>" : "") + fmt(dep) +
+          "<small>発</small>";
+      }
       var marker = i === stops.length - 1
         ? '<span class="tr-term">着</span>' : '<span class="tr-dot"></span>';
       var name = escHtml(data.stations[s[0]]);
@@ -1007,6 +1068,8 @@ def write_train_details(raw, by_day, orig_map, through, station_labels):
     直通列車は対応付けチェーン全体の停車駅を連結する。
     形式: {"stations": [駅名...], "links": [時刻表への相対リンク...],
            "trains": {"元index": [表示名, [[駅index, 着, 発, リンクindex]...]]}}
+    運転停車（旅客扱いなし）は5要素目に1を付ける
+    （ナイトエクスプレス秋川の新熱川。着・発は-1の場合がある）。
     駅名タップでその駅の時刻表へ飛べるよう、停車駅ごとに
     timetable/<正式区分>/<駅>.html へのリンク（train.htmlからの相対）を付ける。
     """
@@ -1069,11 +1132,31 @@ def write_train_details(raw, by_day, orig_map, through, station_labels):
                     legs.append((cur[0], orig_map["平日"][cur[0]][cur[1]]))
             stops = []
             for leg_line, leg_orig in legs:
-                leg_stops = _leg_stops(raw[leg_line][leg_orig])
+                leg_train = raw[leg_line][leg_orig]
+                leg_stops = _leg_stops(leg_train)
+                # ナイトエクスプレス秋川: 今宮本線フラグメントは秋川区間と
+                # 重複する停車（西秋川）を含むため、旅客停車と運転停車の
+                # 新熱川だけを残す。11号の新熱川は時刻なし運転停車を補う。
+                operational = set()
+                if is_nexa_regular(leg_line, leg_train):
+                    if leg_line == "今宮本線" and leg_train.get("id") == "1010M":
+                        leg_stops = [x for x in leg_stops
+                                     if x[0] == "新熱川"]
+                        operational = {"新熱川"}
+                    elif leg_line == "今宮本線" \
+                            and leg_train.get("id") == "1011M":
+                        leg_stops = [x for x in leg_stops
+                                     if x[0] == "今宮"] \
+                            + [["新熱川", -1, -1]]
+                        operational = {"新熱川"}
+                    elif leg_line == "秋川本線" \
+                            and leg_train.get("id") == "1010M":
+                        operational = {"新熱川"}
                 for i, (st, arr, dep) in enumerate(leg_stops):
                     next_st = leg_stops[i + 1][0] if i + 1 < len(leg_stops) else ""
                     prev_st = leg_stops[i - 1][0] if i > 0 else ""
                     lk = lidx(leg_line, st, next_st, prev_st)
+                    is_operational = st in operational
                     if stops and stops[-1][0] == st:
                         if arr >= 0 and stops[-1][1] < 0:
                             stops[-1][1] = arr
@@ -1081,16 +1164,21 @@ def write_train_details(raw, by_day, orig_map, through, station_labels):
                             stops[-1][2] = dep
                         if stops[-1][3] < 0:
                             stops[-1][3] = lk
+                        stops[-1][4] = stops[-1][4] or is_operational
                     else:
-                        stops.append([st, arr, dep, lk])
+                        stops.append([st, arr, dep, lk, is_operational])
             # 着時刻が無い中間停車駅は発時刻と同じ時刻で表示する
-            # （2026-12-18悠征指示。始発駅は発のみ、終着駅は着のみ）
+            # （2026-12-18悠征指示。始発駅は発のみ、終着駅は着のみ。
+            # 運転停車は除く）
             for i in range(1, len(stops) - 1):
-                if stops[i][1] < 0 and stops[i][2] >= 0:
+                if stops[i][1] < 0 and stops[i][2] >= 0 \
+                        and not stops[i][4]:
                     stops[i][1] = stops[i][2]
             trains[str(orig)] = [train_label(t, line),
                                  [[sidx(st), arr, dep, lk]
-                                  for st, arr, dep, lk in stops]]
+                                  + ([1] if operational else [])
+                                  for st, arr, dep, lk, operational
+                                  in stops]]
         data = json.dumps({"stations": stations, "links": links,
                            "trains": trains},
                           ensure_ascii=False, separators=(",", ":"))

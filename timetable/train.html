@@ -93,9 +93,15 @@
       // 着時刻が無い中間停車駅は発時刻と同じ時刻で表示
       if (arr < 0 && dep >= 0 && i > 0 && i < stops.length - 1) arr = dep;
       var times = "";
-      if (arr >= 0) times += fmt(arr) + "<small>着</small>";
-      if (dep >= 0) times += (times ? "<br>" : "") + fmt(dep) +
-        "<small>発</small>";
+      if (s[4]) {
+        // 運転停車（旅客扱いなし）。時刻があれば発時刻を併記する
+        if (dep >= 0) times += fmt(dep) + "<small>発</small><br>";
+        times += "<small>運転停車</small>";
+      } else {
+        if (arr >= 0) times += fmt(arr) + "<small>着</small>";
+        if (dep >= 0) times += (times ? "<br>" : "") + fmt(dep) +
+          "<small>発</small>";
+      }
       var marker = i === stops.length - 1
         ? '<span class="tr-term">着</span>' : '<span class="tr-dot"></span>';
       var name = escHtml(data.stations[s[0]]);
