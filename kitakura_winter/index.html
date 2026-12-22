@@ -22,6 +22,9 @@
   .note{font-size:13px;color:#5b6a7a}
   footer{text-align:center;padding:28px;color:#5b6a7a;font-size:13px;letter-spacing:.2em}
 @media (min-width:900px){.hero{height:100vh}.hero img{object-fit:cover}}
+.hero{background:#000}
+.hero img{opacity:0;transition:opacity 1.8s ease}
+.hero.loaded img{opacity:1}
 </style>
 </head>
 <body>
@@ -33,21 +36,21 @@
     <a href="#calendar" style="margin:0 10px;color:#16283f">運転日カレンダー</a>
     <a href="#ticket" style="margin:0 10px;color:#16283f">おトクなきっぷ</a>
       </nav>
-  <p class="lead">雪の降る海と、雪に閉ざされた山。<br>冬の北倉には、たくさんの魅力があります。。</p>
+  <p class="lead">雪の降る海と、雪に閉ざされた山。<br>魅力溢れる冬の北倉へ。</p>
 
   <h2>冬の北倉の見どころ</h2>
   <p>北倉は、横倉島の北部に広がる山と海の地域です。冬は雪の降る海と、雪に覆われた山々、夕暮れに灯る集落の明かりが、静かで澄んだ景色をつくります。</p>
-  <p>海岸沿いを走る多田本線からは冬の海を、内陸を走る路線からは雪山と集落を、それぞれ違った表情でお楽しみいただけます。そして新楽温泉・峰針温泉・麓鏡温泉など、雪見温泉の温泉地も北倉の大きな魅力です。</p>
+  <p>海岸沿いを走る多田本線からは冬の海を、内陸を走る路線からは雪山と集落を、それぞれ違った表情でお楽しみいただけます。そして新楽温泉・峰針温泉・麓鏡温泉など、雪見風呂が楽しめる温泉地も北倉の大きな魅力です。</p>
 
   <h2>観光列車「北倉雪あかり号」で巡る</h2>
   <img class="wide" src="train_winter.webp" alt="雪景色を走る北倉雪あかり号">
-  <p>大きな窓が特徴の観光列車が、北倉の冬景色の中を走ります。窓際の温風で曇りを防ぐ寒冷地仕様のため、雪の日でも景色をそのままお楽しみいただけます。</p>
+  <p>大きな窓が特徴の観光列車「北倉雪あかり」が、北倉の美しい冬景色の中を走ります。北倉県の伝統工芸品「菊丁組木」を模したデザインを採用し、お食事には北倉ならではの食材を使ったお料理をご用意しております。また、車両は窓際の温風で曇りを防ぐ寒冷地仕様が特徴で、雪の日でも景色をそのままお楽しみいただけます。</p>
 
   <h2 id="calendar">運転日カレンダー</h2>
   <p>観光列車「北倉雪あかり号」は水谷〜新楽温泉間を、海ルートと山ルートを交互に一日一往復運転します。</p>
   <p><strong>海ルート</strong>：水谷〜新楽温泉間を多田本線で結ぶ、海沿いのルートです。</p>
   <p><strong>山ルート</strong>：水谷〜新楽温泉間を美山線、刈谷線、多田本線で結ぶ、山あいのルートです。</p>
-  <p class="note">12月は土・日・祝日と12月25日から毎日運転、1月は11日まで毎日運転・以降は土・日・祝日、2月は土・日・祝日に運転します。時刻は決定次第お知らせします。</p>
+  <p class="note">12月は土・日・祝日に運転し、12月25日からは毎日運転、1月は11日まで毎日運転・以降は土・日・祝日、2月は土・日・祝日に運転します。時刻は決定次第お知らせします。</p>
   <p><span style="display:inline-block;width:14px;height:14px;background:#dce8f5;border:1px solid #c9d2de;vertical-align:-2px"></span> 海ルート運転日　
 <span style="display:inline-block;width:14px;height:14px;background:#e3ecdc;border:1px solid #c9d2de;vertical-align:-2px"></span> 山ルート運転日</p>
 <h3 style="letter-spacing:.14em">2026年12月</h3>
@@ -192,24 +195,26 @@
   <p>北倉の魅力溢れる温泉地へお得に旅していただける切符「きたくら湯けむり冬旅パス」を今急オンラインチケットサービス「I-net」で発売します。</p>
   <p>購入した横倉島の各駅から各温泉駅への往復乗車券と温泉での宿泊、他にも現地で使えるクーポンが複数ついたお得なきっぷです。</p>
   <ul>
-    <li>購入した各駅から各温泉駅までの往復きっぷ<br>
+    <li>購入駅から各温泉駅までの往復乗車券<br>
     <span class="note">対象となる温泉駅：神原温泉口駅、新楽温泉駅、鏡上峡温泉駅、笹山滑川温泉駅、横倉山口駅（麓鏡温泉）、峰針温泉駅、船窪温泉駅、龍山温泉駅、魚止温泉口駅</span></li>
     <li>温泉地での宿泊（1泊）</li>
     <li>日帰り温泉入浴券2枚</li>
     <li>対象店舗で使えるお食事・お土産クーポン</li>
     <li>温泉周遊バス2日間乗り放題（新楽温泉駅、横倉山口駅のみ対象）</li>
   </ul>
-  <p>また、「きたくら湯けむり冬旅パス」と同時に特急「きたくら」の特急券をセットで予約すると特急料金が半額に。早くて便利な特急列車のきっぷもぜひお買い求めください。</p>
+  <p>また、「きたくら湯けむり冬旅パス」と同時に特急「きたくら」の往復特急券をセットで予約すると特急料金が半額に。早くて便利な特急列車のきっぷもぜひお買い求めください。</p>
   <p>ご予約はI-net限定で受け付けます。</p>
   <p><a href="https://raff-1073.github.io/Imakyu-ticket/" style="display:inline-block;background:#16283f;color:#fff;padding:12px 32px;border-radius:4px;text-decoration:none;letter-spacing:.14em">I-netで予約する</a></p>
-  <p>ご利用開始日：ご購入時に指定<br>
+  <p>ご利用開始日：ご購入時に2026年12月1日から2026年2月27日の中から指定<br>
   ご利用期間：利用開始日から連続2日間<br>
   発売期間：2026年11月1日〜2027年2月27日</p>
   <p class="note">※予約受付開始日はご利用開始日の1か月前です。<br>
   ※価格は購入駅と宿泊地によって異なります。</p>
 </main>
 <footer>今坂急行電鉄</footer>
-<script>document.documentElement.classList.add("js");
+<script>
+addEventListener('load',()=>{document.querySelector('.hero').classList.add('loaded');setTimeout(()=>document.querySelector('.hero img').style.transition='none',1900);});
+document.documentElement.classList.add("js");
 const hero=document.querySelector('.hero img');
 addEventListener('scroll',()=>{const y=scrollY,h=innerHeight;hero.style.opacity=Math.max(0,1-y/(h*0.85));hero.style.transform='scale('+(1+y/h*0.06)+')';},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:0.12});
